@@ -1,0 +1,170 @@
+"use client";
+import { motion } from "framer-motion";
+import { Tv } from "lucide-react";
+import Link from "next/link";
+import MatchStatus from "./MatchStatus";
+
+export default function MatchRow({
+  match,
+  index,
+  isSelected,
+  onClick,
+  tournamentLogo,
+  selectedDate,
+}) {
+  // Calculate isLive and isFinished based on time if status is not explicit
+  console.log(match);
+  let isLive = match.status === "LIVE";
+  let isFinished = match.status === "ENDED" || match.status === "finished";
+
+  if (!isLive && !isFinished && match.startTime) {
+      const now = new Date();
+      let start = new Date(match.startTime);
+      
+      // Fallback if startTime is invalid
+      if (isNaN(start.getTime()) && selectedDate && match.time) {
+          const dateStr = selectedDate.toISOString().split('T')[0];
+          start = new Date(`${dateStr}T${match.time}:00`);
+      }
+
+      if (!isNaN(start.getTime())) {
+         const duration = 180; // default duration in minutes
+         const end = new Date(start.getTime() + duration * 60 * 1000);
+         
+         if (now >= start && now <= end) {
+             isLive = true;
+         } else if (now > end) {
+             isFinished = true;
+         }
+      }
+  }
+
+  const content = (
+    <div className="flex items-center justify-between gap-3 relative z-10 w-full">
+        {/* Home */}
+        <div className="flex flex-col md:flex-row items-center md:items-center justify-start gap-3 flex-1 min-w-0">
+          <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center p-1 bg-white rounded-full border border-slate-100 shadow-sm">
+            <img
+              src={match.home.logo}
+              alt={match.home.name}
+              className="w-full h-full object-contain"
+              onError={(e) => {
+                e.target.style.display = "none";
+                e.target.parentElement.innerHTML = '<span class="text-xs">⚽</span>';
+              }}
+            />
+          </div>
+          <span className="text-slate-800 font-semibold text-sm truncate text-center md:text-left transition-colors group-hover:text-black">
+            {match.home.name}
+          </span>
+        </div>
+
+        {/* Center - Score/Time */}
+        <div className="flex flex-col items-center justify-center shrink-0 w-24 md:w-32">
+          <div className="mb-1">
+            {isLive || isFinished ? ( // Use local isFinished to show score if available or just force score view layout
+              <div className="flex items-center justify-center gap-3">
+                <span className="text-2xl font-bold text-[#5c2d91]">{match.home.score ?? 0}</span>
+                <span className="text-slate-300 text-lg mx-1">:</span>
+                <span className="text-2xl font-bold text-[#5c2d91]">{match.away.score ?? 0}</span>
+              </div>
+            ) : (
+              <div className="text-lg font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-md group-hover:bg-slate-200 transition-colors">
+                {match.time}
+              </div>
+            )}
+          </div>
+          <MatchStatus
+            startTime={match.startTime}
+            matchTime={match.time}
+            matchDate={selectedDate}
+            status={match.status}
+          />
+        </div>
+
+        {/* Away */}
+        <div className="flex flex-col-reverse md:flex-row items-center md:items-center justify-end gap-3 flex-1 min-w-0">
+          <span className="text-slate-800 font-semibold text-sm truncate text-center md:text-right transition-colors group-hover:text-black">
+            {match.away.name}
+          </span>
+           <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center p-1 bg-white rounded-full border border-slate-100 shadow-sm">
+            <img
+              src={match.away.logo}
+              alt={match.away.name}
+              className="w-full h-full object-contain"
+              onError={(e) => {
+                e.target.style.display = "none";
+                e.target.parentElement.innerHTML = '<span class="text-xs">⚽</span>';
+              }}
+            />
+          </div>
+        </div>
+      </div>
+  );
+
+  const classes = `relative p-4 rounded-xl border transition-all duration-300 group
+    bg-white
+    ${isSelected ? "border-[#5c2d91] ring-1 ring-[#5c2d91] shadow-md" : "border-slate-200 shadow-sm hover:shadow-lg hover:border-slate-300"}
+    cursor-pointer
+  `;
+
+  // Staggering is handled by parent variants, but we can add hover/tap here
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  };
+
+  const interactiveProps = {
+    variants: itemVariants,
+    whileHover: { scale: 1.02, backgroundColor: "rgba(255, 255, 255, 1)" },
+    whileTap: { scale: 0.98 },
+    className: classes,
+    layout: true // Allow smooth layout transitions if list reorders
+  };
+
+  if (onClick) {
+    return (
+      <motion.div {...interactiveProps} onClick={onClick}>
+        {content}
+      </motion.div>
+    );
+  }
+
+  return (
+    <a
+      href={match.streamPageUrl || "#"}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block mb-3"
+    >
+      <motion.div {...interactiveProps} className={`${interactiveProps.className} overflow-hidden`}>
+           {/* Minimal Meta Info Overlay - Top Left */}
+           <div className="absolute top-2 left-3 md:top-auto md:bottom-2 md:left-4 flex items-center gap-2 text-[10px] text-slate-400 z-10">
+                {match.tournamentId && tournamentLogo ? (
+                    <img src={tournamentLogo} alt="" className="w-3 h-3 object-contain opacity-60 grayscale group-hover:grayscale-0 transition-all" />
+                ) : null}
+                <span className="uppercase tracking-wider font-semibold">{match.league}</span>
+           </div>
+           
+           {/* Channel Info - Top Right */}
+           {match.channel && (
+               <div className="absolute top-2 right-3 md:top-auto md:bottom-2 md:right-4 flex items-center gap-1 text-[10px] text-slate-400 z-10">
+                   <Tv className="w-3 h-3 group-hover:text-blue-500 transition-colors" /> {match.channel}
+               </div>
+           )}
+
+           <div className="pb-4 md:pb-0">{content}</div>
+
+           {/* Hover Overlay - Watch Now */}
+           <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-[3px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center z-50">
+                <span className={`
+                  ${isLive ? "bg-[#e50b0b] hover:bg-[#c90a0a]" : "bg-slate-800 hover:bg-slate-900"} 
+                  text-white font-bold py-2 px-8 rounded-lg shadow-2xl transform scale-90 group-hover:scale-100 transition-transform duration-300 ring-1 ring-white/20 whitespace-nowrap
+                `}>
+                  {isLive ? "شاهد المباراة الان" : isFinished ? "انتهت" : "لم تبدأ بعد"}
+                </span>
+           </div>
+      </motion.div>
+    </a>
+  );
+}
