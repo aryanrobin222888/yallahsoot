@@ -32,7 +32,7 @@ html {
 body {
   background: var(--bg-base);
   color: var(--text-1);
-  font-family: "Cairo", "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-cairo), var(--font-ibm), "Inter", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
   direction: rtl;

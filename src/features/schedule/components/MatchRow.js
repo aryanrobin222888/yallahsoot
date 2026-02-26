@@ -49,6 +49,7 @@ export default function MatchRow({
                 src={match.home.logo}
                 alt={match.home.name || "Home Team"}
                 fill
+                priority={index < 3}
                 className="object-contain p-1"
                 sizes="(max-width: 768px) 40px, 48px"
                 onError={(e) => {
@@ -99,6 +100,7 @@ export default function MatchRow({
                 src={match.away.logo}
                 alt={match.away.name || "Away Team"}
                 fill
+                priority={index < 3}
                 className="object-contain p-1"
                 sizes="(max-width: 768px) 40px, 48px"
                 onError={(e) => {
