@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import { Tv } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import MatchStatus from "./MatchStatus";
 
 export default function MatchRow({
@@ -42,16 +43,22 @@ export default function MatchRow({
     <div className="flex items-center justify-between gap-3 relative z-10 w-full">
         {/* Home */}
         <div className="flex flex-col md:flex-row items-center md:items-center justify-start gap-3 flex-1 min-w-0">
-          <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center p-1 bg-white rounded-full border border-slate-100 shadow-sm">
-            <img
-              src={match.home.logo}
-              alt={match.home.name}
-              className="w-full h-full object-contain"
-              onError={(e) => {
-                e.target.style.display = "none";
-                e.target.parentElement.innerHTML = '<span class="text-xs">⚽</span>';
-              }}
-            />
+          <div className="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center p-1 bg-white rounded-full border border-slate-100 shadow-sm overflow-hidden">
+            {match.home?.logo ? (
+              <Image
+                src={match.home.logo}
+                alt={match.home.name || "Home Team"}
+                fill
+                className="object-contain p-1"
+                sizes="(max-width: 768px) 40px, 48px"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                  e.currentTarget.parentElement.innerHTML = '<span class="text-xs">⚽</span>';
+                }}
+              />
+            ) : (
+              <span className="text-xs">⚽</span>
+            )}
           </div>
           <span className="text-slate-800 font-semibold text-sm truncate text-center md:text-left transition-colors group-hover:text-black">
             {match.home.name}
@@ -86,16 +93,22 @@ export default function MatchRow({
           <span className="text-slate-800 font-semibold text-sm truncate text-center md:text-right transition-colors group-hover:text-black">
             {match.away.name}
           </span>
-           <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center p-1 bg-white rounded-full border border-slate-100 shadow-sm">
-            <img
-              src={match.away.logo}
-              alt={match.away.name}
-              className="w-full h-full object-contain"
-              onError={(e) => {
-                e.target.style.display = "none";
-                e.target.parentElement.innerHTML = '<span class="text-xs">⚽</span>';
-              }}
-            />
+           <div className="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center p-1 bg-white rounded-full border border-slate-100 shadow-sm overflow-hidden">
+            {match.away?.logo ? (
+              <Image
+                src={match.away.logo}
+                alt={match.away.name || "Away Team"}
+                fill
+                className="object-contain p-1"
+                sizes="(max-width: 768px) 40px, 48px"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                  e.currentTarget.parentElement.innerHTML = '<span class="text-xs">⚽</span>';
+                }}
+              />
+            ) : (
+              <span className="text-xs">⚽</span>
+            )}
           </div>
         </div>
       </div>
@@ -140,7 +153,15 @@ export default function MatchRow({
            {/* Minimal Meta Info Overlay - Top Left */}
            <div className="absolute top-2 left-3 md:top-auto md:bottom-2 md:left-4 flex items-center gap-2 text-[10px] text-slate-400 z-10">
                 {match.tournamentId && tournamentLogo ? (
-                    <img src={tournamentLogo} alt="" className="w-3 h-3 object-contain opacity-60 grayscale group-hover:grayscale-0 transition-all" />
+                    <div className="relative w-3 h-3">
+                      <Image 
+                        src={tournamentLogo} 
+                        alt="Tournament Logo" 
+                        fill 
+                        className="object-contain opacity-60 grayscale group-hover:grayscale-0 transition-all" 
+                        sizes="12px"
+                      />
+                    </div>
                 ) : null}
                 <span className="uppercase tracking-wider font-semibold">{match.league}</span>
            </div>

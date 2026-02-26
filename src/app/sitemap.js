@@ -1,7 +1,12 @@
-export default function sitemap() {
-  const baseUrl = 'https://yalashout.com'; // Replace with actual domain
+import connectDB from "@/lib/db";
+import LiveMatch from "@/models/LiveMatch";
 
-  return [
+export const dynamic = "force-dynamic";
+
+export default async function sitemap() {
+  const baseUrl = 'https://yalashout.com';
+
+  const staticRoutes = [
     {
       url: baseUrl,
       lastModified: new Date(),
@@ -33,4 +38,32 @@ export default function sitemap() {
       priority: 0.3,
     },
   ];
+
+  let dynamicRoutes = [];
+  try {
+    await connectDB();
+    // Only fetch matches that are present in the LiveMatch documents
+    const liveMatches = await LiveMatch.find({}).lean();
+    
+    // Extract unique matches from all documents
+    const matchUrls = new Set();
+    liveMatches.forEach(record => {
+      record.matches.forEach(match => {
+        if (match.id) {
+          matchUrls.add(match.id);
+        }
+      });
+    });
+
+    dynamicRoutes = Array.from(matchUrls).map(id => ({
+      url: `${baseUrl}/${id}`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    }));
+  } catch (error) {
+    console.error("Failed to generate dynamic sitemap routes:", error);
+  }
+
+  return [...staticRoutes, ...dynamicRoutes];
 }
