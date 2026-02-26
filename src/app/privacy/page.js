@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Zap, ArrowLeft } from "lucide-react";
 
 export const metadata = {
-  title: "سياسة الخصوصية — YallaTir",
-  description: "سياسة الخصوصية الخاصة بموقع كووورة بريس",
+  title: "سياسة الخصوصية — Yalashout",
+  description: "سياسة الخصوصية الخاصة بموقع YallaShoot",
 };
 
 export default function PrivacyPage() {
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
               <Zap className="w-4 h-4 text-white" />
             </div>
             <span className="text-lg font-bold tracking-tight text-[#5c2d91]">
-              كورة<span className="text-slate-400">بريس</span>
+              Yalla<span className="text-slate-400">Shoot</span>
             </span>
           </Link>
           <Link href="/" className="flex items-center gap-1.5 text-slate-500 hover:text-[#5c2d91] text-sm transition-colors font-medium">

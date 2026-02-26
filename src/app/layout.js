@@ -3,13 +3,13 @@ import { Toaster } from "sonner";
 import QueryProvider from "@/providers/QueryProvider";
 
 export const metadata = {
-  metadataBase: new URL("https://yallatir.com"), // Replace with actual domain when deployed
+  metadataBase: new URL("https://yalashout.com"), // Replace with actual domain when deployed
   title: {
-    default: "YallaTir - جدول مباريات اليوم وبث مباشر",
-    template: "%s | YallaTir",
+    default: "Yalashout - جدول مباريات اليوم وبث مباشر",
+    template: "%s | Yalashout",
   },
   description:
-    "تابع أحدث نتائج مباريات كرة القدم، البث المباشر، وجداول المباريات للدوريات العالمية والمحلية في كووورة بريس.",
+    "تابع أحدث نتائج مباريات كرة القدم، البث المباشر، وجداول المباريات للدوريات العالمية والمحلية في YallaShoot.",
   keywords: [
     "مباريات اليوم",
     "كورة",
@@ -20,17 +20,17 @@ export const metadata = {
     "دوري روشن",
     "Live Football",
     "Match Schedule",
-    "YallaTir",
+    "Yalashout",
   ],
-  authors: [{ name: "YallaTir Team" }],
-  creator: "YallaTir",
-  publisher: "YallaTir",
+  authors: [{ name: "Yalashout Team" }],
+  creator: "Yalashout",
+  publisher: "Yalashout",
   openGraph: {
-    title: "YallaTir - جدول مباريات اليوم وبث مباشر",
+    title: "Yalashout - جدول مباريات اليوم وبث مباشر",
     description:
       "تابع أحدث نتائج مباريات كرة القدم، البث المباشر، وجداول المباريات للدوريات العالمية والمحلية.",
-    url: "https://yallatir.com",
-    siteName: "YallaTir",
+    url: "https://yalashout.com",
+    siteName: "Yalashout",
     locale: "ar_SA",
     type: "website",
     images: [
@@ -38,13 +38,13 @@ export const metadata = {
         url: "/og-image.jpg", // Ensure this image exists or is added later
         width: 1200,
         height: 630,
-        alt: "YallaTir - Live Matches",
+        alt: "Yalashout - Live Matches",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "YallaTir - جدول مباريات اليوم",
+    title: "Yalashout - جدول مباريات اليوم",
     description: "تابع نتائج المباريات وجداول البطولات العالمية والمحلية.",
     images: ["/og-image.jpg"],
   },

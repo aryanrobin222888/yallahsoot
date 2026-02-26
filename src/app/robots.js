@@ -5,6 +5,6 @@ export default function robots() {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: 'https://yallatir.com/sitemap.xml',
+    sitemap: 'https://yalashout.com/sitemap.xml',
   };
 }

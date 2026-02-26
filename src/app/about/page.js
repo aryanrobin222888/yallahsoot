@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Zap, ArrowLeft, Target, Eye, Users } from "lucide-react";
 
 export const metadata = {
-  title: "من نحن — YallaTir",
-  description: "تعرف على فريق كووورة بريس ورؤيتنا",
+  title: "من نحن — Yalashout",
+  description: "تعرف على فريق YallaShoot ورؤيتنا",
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
               <Zap className="w-4 h-4 text-white" />
             </div>
             <span className="text-lg font-bold tracking-tight text-[#5c2d91]">
-              كورة<span className="text-slate-400">بريس</span>
+              Yalla<span className="text-slate-400">Shoot</span>
             </span>
           </Link>
           <Link href="/" className="flex items-center gap-1.5 text-slate-500 hover:text-[#5c2d91] text-sm transition-colors font-medium">
@@ -30,12 +30,12 @@ export default function AboutPage() {
       {/* Content */}
       <div className="max-w-3xl mx-auto px-6 py-12">
         <h1 className="text-3xl font-black text-[#5c2d91] mb-2">من نحن</h1>
-        <p className="text-slate-500 text-sm mb-10">تعرف على كورة بريس ورؤيتنا لمستقبل الإعلام الرياضي</p>
+        <p className="text-slate-500 text-sm mb-10">تعرف على YallaShoot ورؤيتنا لمستقبل الإعلام الرياضي</p>    
 
         {/* Intro */}
         <div className="bg-white border border-slate-200 rounded-2xl p-8 mb-8 shadow-sm">
           <p className="text-slate-600 leading-loose">
-            كورة بريس هي منصة رقمية متخصصة في تقديم جداول المباريات والنتائج المباشرة لكرة القدم. نهدف إلى توفير
+            YallaShoot هي منصة رقمية متخصصة في تقديم جداول المباريات والنتائج المباشرة لكرة القدم. نهدف إلى توفير
             تجربة مستخدم سلسة وحديثة تمكّن عشاق الرياضة من متابعة أحدث المباريات في مختلف الدوريات والبطولات العالمية
             لحظة بلحظة، مع التركيز على السرعة والدقة في نقل المعلومة.
           </p>

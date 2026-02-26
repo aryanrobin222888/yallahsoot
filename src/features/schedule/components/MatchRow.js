@@ -13,7 +13,6 @@ export default function MatchRow({
   selectedDate,
 }) {
   // Calculate isLive and isFinished based on time if status is not explicit
-  console.log(match);
   let isLive = match.status === "LIVE";
   let isFinished = match.status === "ENDED" || match.status === "finished";
 

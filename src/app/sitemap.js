@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const baseUrl = 'https://yallatir.com'; // Replace with actual domain
+  const baseUrl = 'https://yalashout.com'; // Replace with actual domain
 
   return [
     {
