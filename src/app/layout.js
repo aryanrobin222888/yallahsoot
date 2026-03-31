@@ -17,7 +17,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://Yallashoot.com"),
+  metadataBase: new URL("https://yalashout.com"),
   title: {
     default: "Yallashoot - جدول مباريات اليوم وبث مباشر",
     template: "%s | Yallashoot",
@@ -40,7 +40,7 @@ export const metadata = {
   creator: "Yallashoot",
   publisher: "Yallashoot",
   alternates: {
-    canonical: "https://Yallashoot.com",
+    canonical: "https://yalashout.com",
   },
   verification: {
     google: "a_BdI3p-yHYsUxcVQ_4PdB9iVR98xbnTf0aHEhhe47w", // Replace with your actual Google Search Console verification code
@@ -49,7 +49,7 @@ export const metadata = {
     title: "Yallashoot - جدول مباريات اليوم وبث مباشر",
     description:
       "تابع أحدث نتائج مباريات كرة القدم، البث المباشر، وجداول المباريات للدوريات العالمية والمحلية.",
-    url: "https://Yallashoot.com",
+    url: "https://yalashout.com",
     siteName: "يلا شوت",
     locale: "ar_AR",
     type: "website",
@@ -87,10 +87,10 @@ const websiteJsonLd = {
   "@type": "WebSite",
   name: "يلا شوت",
   alternateName: "Yallashoot",
-  url: "https://Yallashoot.com",
+  url: "https://yalashout.com",
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://Yallashoot.com/?q={search_term_string}",
+    target: "https://yalashout.com/?q={search_term_string}",
     "query-input": "required name=search_term_string",
   },
 };
@@ -100,12 +100,12 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "يلا شوت",
   alternateName: "Yallashoot",
-  url: "https://Yallashoot.com",
-  logo: "https://Yallashoot.com/logo.png",
+  url: "https://yalashout.com",
+  logo: "https://yalashout.com/logo.png",
   sameAs: [
     "https://www.facebook.com/profile.php?id=61584373584701",
     "https://t.me/+kDM7uK-Kq20wODlk",
-    "https://www.tiktok.com/@Yallashoot.com",
+    "https://www.tiktok.com/@yalashout.com",
     "https://x.com/six1398361",
   ],
 };

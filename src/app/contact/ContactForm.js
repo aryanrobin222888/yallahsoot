@@ -8,20 +8,22 @@ export default function ContactForm() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans transition-colors duration-300" dir="rtl">
       {/* Header */}
-      <div className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 transition-colors duration-300">
+      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 transition-colors duration-300">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <Logo />
           </Link>
-          <Link href="/" className="flex items-center gap-1.5 text-slate-300 hover:text-[#0aa674] text-sm transition-colors font-medium">
-            العودة للرئيسية
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
+          <nav>
+            <Link href="/" className="flex items-center gap-1.5 text-slate-300 hover:text-[#0aa674] text-sm transition-colors font-medium">
+              العودة للرئيسية
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+          </nav>
         </div>
-      </div>
+      </header>
 
       {/* Content */}
-      <div className="max-w-3xl mx-auto px-6 py-12">
+      <main className="max-w-3xl mx-auto px-6 py-12">
         <div className="animate-[fadeIn_0.4s_ease_forwards]">
           <h1 className="text-3xl font-black text-[#0aa674] mb-2">اتصل بنا</h1>
           <p className="text-slate-300 text-sm mb-10">نسعد بتواصلك معنا. اختر الطريقة المناسبة لك.</p>
@@ -32,7 +34,7 @@ export default function ContactForm() {
             {
               icon: Mail,
               title: "البريد الإلكتروني",
-              value: "contact@Yallashoot.com",
+              value: "contact@yalashout.com",
             },
             {
               icon: Phone,
@@ -106,7 +108,7 @@ export default function ContactForm() {
             </button>
           </form>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

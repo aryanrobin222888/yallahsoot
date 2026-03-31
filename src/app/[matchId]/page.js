@@ -85,7 +85,7 @@ export async function generateMetadata({ params }) {
       images: images.map((img) => img.url || img),
     },
     alternates: {
-      canonical: `https://Yallashoot.com/match/${generateMatchSlug(match)}`,
+      canonical: `https://yalashout.com/match/${generateMatchSlug(match)}`,
     },
   };
 }

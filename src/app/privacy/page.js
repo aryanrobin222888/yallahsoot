@@ -3,28 +3,48 @@ import { ArrowLeft } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 
 export const metadata = {
-  title: "سياسة الخصوصية — Yallashoot",
-  description: "سياسة الخصوصية الخاصة بموقع Yallashoot",
+  title: "سياسة الخصوصية — يلا شوت",
+  description: "سياسة الخصوصية الخاصة بموقع يلا شوت (Yallashoot). تعرف على كيفية جمع واستخدام وحماية معلوماتك.",
+  alternates: {
+    canonical: "https://yalashout.com/privacy",
+  },
+  openGraph: {
+    title: "سياسة الخصوصية — يلا شوت",
+    description: "سياسة الخصوصية الخاصة بموقع يلا شوت",
+    url: "https://yalashout.com/privacy",
+    images: ["/og-image.jpg"],
+    type: "website",
+    siteName: "يلا شوت",
+    locale: "ar_AR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "سياسة الخصوصية — يلا شوت",
+    description: "سياسة الخصوصية الخاصة بموقع يلا شوت",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans transition-colors duration-300" dir="rtl">
       {/* Header */}
-      <div className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 transition-colors duration-300">
+      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 transition-colors duration-300">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <Logo />
           </Link>
-          <Link href="/" className="flex items-center gap-1.5 text-slate-300 hover:text-[#0aa674] text-sm transition-colors font-medium">
-            العودة للرئيسية
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
+          <nav>
+            <Link href="/" className="flex items-center gap-1.5 text-slate-300 hover:text-[#0aa674] text-sm transition-colors font-medium">
+              العودة للرئيسية
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+          </nav>
         </div>
-      </div>
+      </header>
 
       {/* Content */}
-      <div className="max-w-3xl mx-auto px-6 py-12">
+      <main className="max-w-3xl mx-auto px-6 py-12">
         <h1 className="text-3xl font-black text-[#0aa674] mb-2">سياسة الخصوصية</h1>
         <p className="text-slate-300 text-sm mb-10">آخر تحديث: فبراير 2026</p>
 
@@ -71,7 +91,7 @@ export default function PrivacyPage() {
             </p>
           </section>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import { format, addDays, subDays, startOfToday } from "date-fns";
 import { m, LazyMotion, domAnimation, AnimatePresence } from "framer-motion";
 import { Zap, AlertCircle, Clock } from "lucide-react";
@@ -10,20 +9,7 @@ import Logo from "@/components/ui/Logo";
 import Footer from "@/features/schedule/components/Footer";
 import { FacebookIcon, TelegramIcon, TikTokIcon, XIcon } from "@/features/schedule/components/SocialIcons";
 import { useMatches } from "@/features/schedule/api/useMatches";
-
-const CompetitionGroup = dynamic(
-  () => import("@/features/schedule/components/CompetitionGroup"),
-  {
-    loading: () => (
-      <div className="space-y-4 animate-pulse">
-        {[...Array(3)].map((_, i) => (
-          <div key={i} className="h-20 bg-slate-800/60 rounded-xl" />
-        ))}
-      </div>
-    ),
-    ssr: false,
-  }
-);
+import CompetitionGroup from "@/features/schedule/components/CompetitionGroup";
 
 export default function ScheduleClient({ initialMatches }) {
   const [selectedDate, setSelectedDate] = useState(startOfToday());
@@ -56,7 +42,7 @@ export default function ScheduleClient({ initialMatches }) {
                <a href="https://t.me/+kDM7uK-Kq20wODlk" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="text-white hover:text-[#0aa674] transition-colors duration-300 p-2 hover:bg-slate-800 rounded-full">
                   <TelegramIcon className="w-5 h-5" />
                </a>
-               <a href="https://www.tiktok.com/@goolza.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-white hover:text-[#0aa674] transition-colors duration-300 p-2 hover:bg-slate-800 rounded-full">
+               <a href="https://www.tiktok.com/@yalashout.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-white hover:text-[#0aa674] transition-colors duration-300 p-2 hover:bg-slate-800 rounded-full">
                   <TikTokIcon className="w-5 h-5" />
                </a>
                <a href="https://x.com/six1398361" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="text-white hover:text-[#0aa674] transition-colors duration-300 p-2 hover:bg-slate-800 rounded-full">

@@ -7,7 +7,6 @@ export default function robots() {
         disallow: ['/api/', '/_next/', '/private/'],
       },
     ],
-    sitemap: 'https://Yallashoot.com/sitemap.xml',
-    host: 'https://Yallashoot.com',
+    sitemap: 'https://yalashout.com/sitemap.xml',
   };
 }

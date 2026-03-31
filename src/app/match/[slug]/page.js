@@ -112,7 +112,7 @@ export async function generateMetadata({ params }) {
       images: images.map((img) => img.url),
     },
     alternates: {
-      canonical: `https://Yallashoot.com/match/${slug}`,
+      canonical: `https://yalashout.com/match/${slug}`,
     },
     // Expose the clean slug for structured data
     other: {
@@ -165,12 +165,12 @@ export default async function MatchPage({ params }) {
     "@type": "SportsEvent",
     name: `بث مباشر مباراة ${home} و${away}`,
     sport: "Football",
-    url: `https://Yallashoot.com/match/${slug}`,
+    url: `https://yalashout.com/match/${slug}`,
     startDate: match.startTime || new Date().toISOString(),
     organizer: {
       "@type": "Organization",
       name: "Yallashoot",
-      url: "https://Yallashoot.com"
+      url: "https://yalashout.com"
     },
     homeTeam: { "@type": "SportsTeam", name: home },
     awayTeam: { "@type": "SportsTeam", name: away },
@@ -192,19 +192,45 @@ export default async function MatchPage({ params }) {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://Yallashoot.com/",
+        item: "https://yalashout.com/",
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: comp,
-        item: `https://Yallashoot.com/?league=${encodeURIComponent(comp)}`,
+        name: `بث مباشر مباراة ${home} و${away}`,
+        item: `https://yalashout.com/match/${slug}`,
+      },
+    ],
+  };
+
+  // ── JSON-LD FAQPage Schema ──
+  const matchFaqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `ما هي القناة الناقلة لمباراة ${home} و${away}؟`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `يمكنك مشاهدة مباراة ${home} ضد ${away} عبر قناة ${match.channel || "غير محدد"} أو عبر البث المباشر على يلا شوت.`,
+        },
       },
       {
-        "@type": "ListItem",
-        position: 3,
-        name: `بث مباشر مباراة ${home} و${away}`,
-        item: `https://Yallashoot.com/match/${slug}`,
+        "@type": "Question",
+        name: `ما هو موعد مباراة ${home} و${away}؟`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `تنطلق مباراة ${home} ضد ${away} في تمام الساعة ${match.time || "—"} ضمن بطولة ${comp}.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `أين أشاهد مباراة ${home} و${away} بث مباشر؟`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `يمكنك متابعة مباراة ${home} ضد ${away} بث مباشر مجاناً عبر موقع يلا شوت yalashout.com بجودة عالية HD بدون تقطيع.`,
+        },
       },
     ],
   };
@@ -220,6 +246,10 @@ export default async function MatchPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(matchFaqJsonLd) }}
+      />
 
       {/* ── Header ── */}
       <header className="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 transition-colors duration-300">
@@ -227,13 +257,15 @@ export default async function MatchPage({ params }) {
           <Link href="/" className="flex items-center gap-2 group">
             <Logo />
           </Link>
-          <Link
-            href="/"
-            className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-[#0aa674] transition-colors font-medium"
-          >
-            الجدول الكامل
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
+          <nav>
+            <Link
+              href="/"
+              className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-[#0aa674] transition-colors font-medium"
+            >
+              الجدول الكامل
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+          </nav>
         </div>
       </header>
 
@@ -285,12 +317,11 @@ export default async function MatchPage({ params }) {
                 {match.home?.logo ? (
                   <Image
                     src={match.home.logo}
-                    alt={`شعار ${home} - بث مباشر مباراة اليوم عبر موقع يلا شوت Yallashoot`}
+                    alt={`شعار ${home} - بث مباشر مباراة اليوم عبر يلا شوت`}
                     width={80}
                     height={80}
                     priority={true}
                     className="w-full h-full object-contain p-2"
-                    unoptimized
                   />
                 ) : (
                   <div className="w-full h-full rounded-full flex items-center justify-center text-2xl">⚽</div>
@@ -321,12 +352,11 @@ export default async function MatchPage({ params }) {
                 {match.away?.logo ? (
                   <Image
                     src={match.away.logo}
-                    alt={`شعار ${away} - بث مباشر مباراة اليوم عبر موقع يلا شوت Yallashoot`}
+                    alt={`شعار ${away} - بث مباشر مباراة اليوم عبر يلا شوت`}
                     width={80}
                     height={80}
                     priority={false}
                     className="w-full h-full object-contain p-2"
-                    unoptimized
                   />
                 ) : (
                   <div className="w-full h-full rounded-full flex items-center justify-center text-2xl">⚽</div>

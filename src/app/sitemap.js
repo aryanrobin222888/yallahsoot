@@ -5,7 +5,7 @@ import { generateMatchSlug } from "@/lib/matchSlug";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
-  const baseUrl = "https://Yallashoot.com";
+  const baseUrl = "https://yalashout.com";
   const now = new Date();
 
   const staticRoutes = [
@@ -17,25 +17,25 @@ export default async function sitemap() {
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: now,
+      lastModified: new Date("2026-02-01"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: now,
+      lastModified: new Date("2026-02-01"),
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: now,
+      lastModified: new Date("2026-02-01"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: now,
+      lastModified: new Date("2026-02-01"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

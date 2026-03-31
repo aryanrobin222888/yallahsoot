@@ -51,6 +51,10 @@ export default function MatchRow({
               <img
                 src={match.home.logo}
                 alt={match.home.name || "Home Team"}
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain p-1"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -100,6 +104,10 @@ export default function MatchRow({
               <img
                 src={match.away.logo}
                 alt={match.away.name || "Away Team"}
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain p-1"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -158,6 +166,10 @@ export default function MatchRow({
                     <img 
                        src={tournamentLogo} 
                        alt="Tournament Logo" 
+                       width={16}
+                       height={16}
+                       loading="lazy"
+                       decoding="async"
                        className="w-full h-full object-contain p-0.5" 
                        referrerPolicy="no-referrer"
                      />
@@ -180,6 +192,10 @@ export default function MatchRow({
                      <img 
                         src={tournamentLogo} 
                         alt="Tournament Logo" 
+                        width={20}
+                        height={20}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-contain p-0.5" 
                         referrerPolicy="no-referrer"
                       />

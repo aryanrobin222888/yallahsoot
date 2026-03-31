@@ -3,42 +3,62 @@ import { ArrowLeft, Target, Eye, Users } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 
 export const metadata = {
-  title: "من نحن — Yallashoot",
-  description: "تعرف على فريق Yallashoot ورؤيتنا",
+  title: "من نحن — يلا شوت",
+  description: "تعرف على فريق يلا شوت (Yallashoot) ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة رقمية متخصصة في جداول المباريات والنتائج المباشرة.",
+  alternates: {
+    canonical: "https://yalashout.com/about",
+  },
+  openGraph: {
+    title: "من نحن — يلا شوت",
+    description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي",
+    url: "https://yalashout.com/about",
+    images: ["/og-image.jpg"],
+    type: "website",
+    siteName: "يلا شوت",
+    locale: "ar_AR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "من نحن — يلا شوت",
+    description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans transition-colors duration-300" dir="rtl">
       {/* Header */}
-      <div className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 transition-colors duration-300">
+      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 transition-colors duration-300">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <Logo />
           </Link>
-          <Link href="/" className="flex items-center gap-1.5 text-slate-300 hover:text-[#0aa674] text-sm transition-colors font-medium">
-            العودة للرئيسية
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
+          <nav>
+            <Link href="/" className="flex items-center gap-1.5 text-slate-300 hover:text-[#0aa674] text-sm transition-colors font-medium">
+              العودة للرئيسية
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+          </nav>
         </div>
-      </div>
+      </header>
 
       {/* Content */}
-      <div className="max-w-3xl mx-auto px-6 py-12">
+      <main className="max-w-3xl mx-auto px-6 py-12">
         <h1 className="text-3xl font-black text-[#0aa674] mb-2">من نحن</h1>
-        <p className="text-slate-300 text-sm mb-10">تعرف على Yallashoot ورؤيتنا لمستقبل الإعلام الرياضي</p>    
+        <p className="text-slate-300 text-sm mb-10">تعرف على يلا شوت (Yallashoot) ورؤيتنا لمستقبل الإعلام الرياضي</p>    
 
         {/* Intro */}
-        <div className="bg-[#1e293b] border border-slate-800 rounded-2xl p-8 mb-8 shadow-sm transition-colors duration-300">
+        <section className="bg-[#1e293b] border border-slate-800 rounded-2xl p-8 mb-8 shadow-sm transition-colors duration-300">
           <p className="text-slate-300 leading-loose">
-            Yallashoot هي منصة رقمية متخصصة في تقديم جداول المباريات والنتائج المباشرة لكرة القدم. نهدف إلى توفير
+            يلا شوت (Yallashoot) هي منصة رقمية متخصصة في تقديم جداول المباريات والنتائج المباشرة لكرة القدم. نهدف إلى توفير
             تجربة مستخدم سلسة وحديثة تمكّن عشاق الرياضة من متابعة أحدث المباريات في مختلف الدوريات والبطولات العالمية
             لحظة بلحظة، مع التركيز على السرعة والدقة في نقل المعلومة.
           </p>
-        </div>
+        </section>
 
         {/* Values */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {[
             {
               icon: Target,
@@ -63,14 +83,14 @@ export default function AboutPage() {
               <div className="w-10 h-10 rounded-xl bg-[#0aa674]/10 flex items-center justify-center mb-4">
                 <item.icon className="w-5 h-5 text-[#0aa674]" />
               </div>
-              <h3 className="text-white font-bold mb-2">{item.title}</h3>
+              <h2 className="text-white font-bold mb-2">{item.title}</h2>
               <p className="text-slate-300 text-sm leading-relaxed">{item.text}</p>
             </div>
           ))}
-        </div>
+        </section>
 
         {/* Stats */}
-        <div className="bg-[#1e293b] border border-slate-800 rounded-2xl p-8 transition-colors duration-300">
+        <section className="bg-[#1e293b] border border-slate-800 rounded-2xl p-8 transition-colors duration-300">
           <h2 className="text-lg font-bold text-[#0aa674] mb-6 text-center">أرقامنا</h2>
           <div className="grid grid-cols-3 gap-4 text-center">
             {[
@@ -86,8 +106,8 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }
