@@ -1,25 +1,25 @@
 "use client";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useState } from "react";
 import MatchRow from "./MatchRow";
 import { getArabicName, mapEventToMatch } from "@/features/schedule/utils/mappers";
 
+// Inject Cloudinary transformation params to serve a small WebP
+function cloudinaryOptimized(url, size = 32) {
+  if (!url || !url.includes('res.cloudinary.com')) return url;
+  return url.replace('/upload/', `/upload/w_${size},h_${size},c_fit,f_auto,q_auto/`);
+}
+
 // Internal Component for Logo Fallback
 const TournamentLogo = ({ id, name, defaultLogo }) => {
   const [imgSrc, setImgSrc] = useState(
-    defaultLogo || 
-    `https://res.cloudinary.com/dcssegtok/image/upload/koora-press/competitions/${id}.png`
+    cloudinaryOptimized(defaultLogo) ||
+    cloudinaryOptimized(`https://res.cloudinary.com/dcssegtok/image/upload/koora-press/competitions/${id}.png`)
   );
   
   const [attempt, setAttempt] = useState(0);
 
   const handleError = () => {
-      // Sequence: 
-      // 0. Cloudinary (custom bucket)
-      // 1. Sofascore API (direct)
-      // 2. Sofascore CDN (static)
-      // 3. Give up -> Hide
-      
       const strategies = [
           `https://api.sofascore.app/api/v1/unique-tournament/${id}/image`,
           `https://www.sofascore.com/static/images/unique-tournaments/${id}.png`
@@ -29,18 +29,20 @@ const TournamentLogo = ({ id, name, defaultLogo }) => {
           setImgSrc(strategies[attempt]);
           setAttempt(prev => prev + 1);
       } else {
-          setImgSrc(null); // Hide on final fail
+          setImgSrc(null);
       }
   };
 
   if (!imgSrc) return null;
 
   return (
-    <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center p-1 shadow-inner select-none">
+    <div className="w-8 h-8 rounded-full overflow-hidden bg-slate-800 flex items-center justify-center p-1 shadow-sm select-none shrink-0">
         <img
         src={imgSrc}
         alt={name}
-        className="w-full h-full object-contain mix-blend-multiply"
+        width={32}
+        height={32}
+        className="w-full h-full object-contain"
         onError={handleError}
         />
     </div>
@@ -77,14 +79,14 @@ export default function CompetitionGroup({ competition, index, selectedDate }) {
   };
 
   return (
-    <motion.div
+    <m.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
       className="mb-12"
     >
       {/* Header - Simple & Clean */}
-      <motion.div 
+      <m.div 
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: index * 0.1, duration: 0.5 }}
@@ -98,12 +100,12 @@ export default function CompetitionGroup({ competition, index, selectedDate }) {
              />
           )}
           <div>
-              <h2 className="text-xl font-bold text-[#5c2d91] leading-tight">
+              <h2 className="text-xl font-bold text-white leading-tight">
                 {compName.split(/, Group|، المجموعة|، مجموعة/)[0]}
               </h2>
-              <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">{categoryName}</p>
+              <p className="text-xs text-slate-300 font-medium uppercase tracking-wider">{categoryName}</p>
           </div>
-      </motion.div>
+      </m.div>
 
       {/* Matches Grid */}
       <div className="grid grid-cols-1 gap-x-6 gap-y-0">
@@ -128,6 +130,6 @@ export default function CompetitionGroup({ competition, index, selectedDate }) {
           );
         })}
       </div>
-    </motion.div>
+    </m.div>
   );
 }

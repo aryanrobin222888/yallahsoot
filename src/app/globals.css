@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════
-   YALASHOUT — PREMIUM SPORTS BROADCAST
+   Yallashoot — PREMIUM SPORTS BROADCAST
    Deep black • Emerald green • Gold live
    ═══════════════════════════════════════════ */
 
@@ -30,8 +30,8 @@ html {
 }
 
 body {
-  background: var(--bg-base);
-  color: var(--text-1);
+  background: #020617;
+  color: #f8fafc;
   font-family: var(--font-cairo), var(--font-ibm), "Inter", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;

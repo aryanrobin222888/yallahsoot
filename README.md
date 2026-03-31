@@ -1,8 +1,8 @@
-# Yalashout ⚽
+# Yalla Shoot ⚽
 
 > The ultimate platform for live football scores, match schedules, and real-time updates.
 
-Yalashout is a modern, high-performance web application designed to provide football fans with an immersive experience. Built with Next.js and Tailwind CSS, it features a sleek, futuristic design with a focus on usability and speed.
+Yalla Shoot is a modern, high-performance web application designed to provide football fans with an immersive experience. Built with Next.js and Tailwind CSS, it features a sleek, futuristic design with a focus on usability and speed.
 
 ## ✨ Features
 
@@ -34,8 +34,8 @@ Follow these steps to set up the project locally.
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/your-username/yalashout.git
-    cd yalashout
+    git clone https://github.com/your-username/Yalla Shoot.git
+    cd Yalla Shoot
     ```
 
 2.  Install dependencies:
