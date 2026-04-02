@@ -5,7 +5,7 @@ import Link from "next/link";
 import Footer from "@/features/schedule/components/Footer";
 import { Tv, Mic2, Trophy, CalendarClock, ArrowRight, ArrowLeft } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import Image from "next/image";
+import TeamLogo from "@/components/ui/TeamLogo";
 import { extractIdFromSlug } from "@/lib/matchSlug";
 
 import { fetchSofaScoreEvents } from "@/lib/sofascore";
@@ -313,19 +313,13 @@ export default async function MatchPage({ params }) {
           <div className="flex items-center justify-between gap-4">
             {/* Home */}
             <div className="flex flex-col items-center gap-3 flex-1">
-              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm">
-                {match.home?.logo ? (
-                  <Image
-                    src={match.home.logo}
-                    alt={`شعار ${home} - بث مباشر مباراة اليوم عبر يلا شوت`}
-                    width={80}
-                    height={80}
-                    priority={true}
-                    className="w-full h-full object-contain p-2"
-                  />
-                ) : (
-                  <div className="w-full h-full rounded-full flex items-center justify-center text-2xl">⚽</div>
-                )}
+              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm overflow-hidden flex items-center justify-center">
+                <TeamLogo
+                  src={match.home?.logo}
+                  alt={`شعار ${home} - بث مباشر مباراة اليوم عبر يلا شوت`}
+                  size={80}
+                  className="w-full h-full p-2"
+                />
               </div>
               <span className="font-bold text-sm md:text-base text-center text-white">{home}</span>
             </div>
@@ -348,19 +342,13 @@ export default async function MatchPage({ params }) {
 
             {/* Away */}
             <div className="flex flex-col items-center gap-3 flex-1">
-              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm">
-                {match.away?.logo ? (
-                  <Image
-                    src={match.away.logo}
-                    alt={`شعار ${away} - بث مباشر مباراة اليوم عبر يلا شوت`}
-                    width={80}
-                    height={80}
-                    priority={false}
-                    className="w-full h-full object-contain p-2"
-                  />
-                ) : (
-                  <div className="w-full h-full rounded-full flex items-center justify-center text-2xl">⚽</div>
-                )}
+              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm overflow-hidden flex items-center justify-center">
+                <TeamLogo
+                  src={match.away?.logo}
+                  alt={`شعار ${away} - بث مباشر مباراة اليوم عبر يلا شوت`}
+                  size={80}
+                  className="w-full h-full p-2"
+                />
               </div>
               <span className="font-bold text-sm md:text-base text-center text-white">{away}</span>
             </div>

@@ -19,22 +19,26 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 export const metadata = {
   metadataBase: new URL("https://yalashout.com"),
   title: {
-    default: "Yallashoot - جدول مباريات اليوم وبث مباشر",
-    template: "%s | Yallashoot",
+    default: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
+    template: "%s | Yalla Shoot يلا شوت",
   },
   description:
     "تابع أحدث نتائج مباريات كرة القدم، البث المباشر، وجداول المباريات للدوريات العالمية والمحلية في Yallashoot.",
   keywords: [
+    "yalla shoot",
+    "يلا شوت",
+    "yallashoot",
     "مباريات اليوم",
-    "كورة",
     "بث مباشر",
+    "بث مباشر لايف",
+    "كورة",
     "كرة القدم",
+    "مباريات اليوم بث مباشر",
     "الدوري الانجليزي",
     "الدوري الاسباني",
     "دوري روشن",
     "Live Football",
     "Match Schedule",
-    "Yallashoot",
   ],
   authors: [{ name: "Yallashoot Team" }],
   creator: "Yallashoot",
@@ -46,7 +50,7 @@ export const metadata = {
     google: "a_BdI3p-yHYsUxcVQ_4PdB9iVR98xbnTf0aHEhhe47w", // Replace with your actual Google Search Console verification code
   },
   openGraph: {
-    title: "Yallashoot - جدول مباريات اليوم وبث مباشر",
+    title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
     description:
       "تابع أحدث نتائج مباريات كرة القدم، البث المباشر، وجداول المباريات للدوريات العالمية والمحلية.",
     url: "https://yalashout.com",
@@ -64,7 +68,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yallashoot - جدول مباريات اليوم",
+    title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
     description: "تابع نتائج المباريات وجداول البطولات العالمية والمحلية.",
     site: "@Yallashoot",
     images: ["/og-image-generator"],

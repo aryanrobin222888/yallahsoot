@@ -9,7 +9,7 @@ import { fetchSofaScoreEvents } from "@/lib/sofascore";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "يلا شوت — مباريات اليوم بث مباشر | جدول كرة القدم",
+  title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
   description:
     "شاهد مباريات اليوم بث مباشر مجاناً على يلا شوت. جدول شامل لمباريات كرة القدم اليوم مع القنوات الناقلة والتوقيت العربي — دوري أبطال أوروبا، الدوري السعودي، الإنجليزي، الإسباني والمزيد.",
   keywords: [
