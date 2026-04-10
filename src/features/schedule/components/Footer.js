@@ -3,12 +3,25 @@ import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 import { FacebookIcon, TelegramIcon, TikTokIcon, XIcon } from "./SocialIcons";
 
+// ── Major league links → internal filtered pages ─────────────────────────────
+const LEAGUE_LINKS = [
+  { label: "دوري أبطال أوروبا", href: "/league/champions-league" },
+  { label: "الدوري الإنجليزي", href: "/league/premier-league" },
+  { label: "الدوري الإسباني", href: "/league/la-liga" },
+  { label: "الدوري الألماني", href: "/league/bundesliga" },
+  { label: "الدوري الإيطالي", href: "/league/serie-a" },
+  { label: "الدوري الفرنسي", href: "/league/ligue-1" },
+  { label: "دوري روشن السعودي", href: "/league/saudi-pro-league" },
+  { label: "الدوري المصري", href: "/league/egypt-premier-league" },
+];
+
 export default function Footer() {
   return (
     <footer className="bg-slate-950 border-t border-slate-800 pt-16 pb-8 transition-colors duration-300" dir="rtl">
       <div className="max-w-4xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          <div className="col-span-1 md:col-span-2">
+          {/* Brand */}
+          <div className="col-span-1 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Logo />
             </Link>
@@ -17,6 +30,24 @@ export default function Footer() {
             </p>
           </div>
 
+          {/* ── Semantic League Navigation ── */}
+          <nav aria-label="الدوريات الرئيسية" className="col-span-1">
+            <p className="font-semibold text-white mb-4">الدوريات</p>
+            <ul className="space-y-2.5 text-sm text-slate-300 columns-2">
+              {LEAGUE_LINKS.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="hover:text-[#0aa674] transition-colors duration-300 block truncate"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Company links */}
           <div>
             <p className="font-semibold text-white mb-4">الشركة</p>
             <ul className="space-y-3 text-sm text-slate-300">
@@ -30,9 +61,9 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-slate-300 text-sm">
-            © {new Date().getFullYear()} Yallashoot. جميع الحقوق محفوظة.
+            © {new Date().getFullYear()} Yallashoot — يلا شوت الجديد. جميع الحقوق محفوظة.
           </p>
-          
+
           <div className="flex items-center gap-6">
             <a href="https://www.facebook.com/profile.php?id=61584373584701" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-white hover:text-[#0aa674] transition-colors duration-300" title="Facebook">
               <FacebookIcon className="w-5 h-5" />
@@ -52,3 +83,4 @@ export default function Footer() {
     </footer>
   );
 }
+

@@ -148,7 +148,7 @@ export default async function SchedulePageV2() {
           دون الحاجة إلى اشتراك.
         </p>
 
-        <h2
+        <h3
           style={{
             fontSize: "1.25rem",
             fontWeight: 700,
@@ -157,7 +157,7 @@ export default async function SchedulePageV2() {
           }}
         >
           بث مباشر كرة القدم — القنوات الناقلة وتوقيت المباريات
-        </h2>
+        </h3>
         <p
           style={{
             color: "rgba(203,213,225,0.75)",
@@ -172,7 +172,7 @@ export default async function SchedulePageV2() {
           المباريات للاطلاع على آخر التعديلات في المواعيد والقنوات الناقلة.
         </p>
 
-        <h2
+        <h3
           style={{
             fontSize: "1.25rem",
             fontWeight: 700,
@@ -181,7 +181,7 @@ export default async function SchedulePageV2() {
           }}
         >
           نتائج المباريات ومباريات الغد — كل ما تحتاجه في مكان واحد
-        </h2>
+        </h3>
         <p
           style={{
             color: "rgba(203,213,225,0.75)",

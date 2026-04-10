@@ -72,14 +72,21 @@ export async function generateMetadata({ params }) {
     match.tournament?.uniqueTournament?.name ||
     match.league ||
     "البطولة";
+  const channel = match.channel || null;
+  const matchTime = match.time || null;
 
-  const title = `بث مباشر مباراة ${home} و${away} | ${comp} | يلا شوت`;
-  const description = `مشاهدة مباراة ${home} ضد ${away} بث مباشر اليوم في ${comp}. تابع التغطية الحصرية عبر موقع يلا شوت (Yallashoot) مع سيرفرات يلا شوت وكورة لايف بدون تقطيع. جودة عالية HD تناسب الموبايل والإنترنت الضعيف.`;
-  const ogDescription = `شاهد الآن ${home} و ${away} لايف. موقع يلا شوت - أسرع بث مباشر للمباريات.`;
+  // ── Title: bilingual format captures both Arabic + Latin search intent ──
+  const title = `${home} vs ${away} بث مباشر | يلا شوت الجديد - Yallashoot`;
+
+  // ── Description: injects time + channel for keyword-rich snippet ──
+  const timeStr = matchTime ? `الساعة ${matchTime}` : "اليوم";
+  const channelStr = channel ? `على قناة ${channel}` : "عبر يلا شوت";
+  const description = `شاهد مباراة ${home} ضد ${away} بث مباشر ${timeStr} ${channelStr} ضمن ${comp}. بث HD بدون تقطيع على يلا شوت Yallashoot — أسرع بث مباشر مجاني للمباريات.`;
+  const ogDescription = `${home} ضد ${away} لايف ${timeStr} ${channelStr}. يلا شوت — بث مباشر HD بدون تقطيع.`;
 
   const images = [];
-  if (match.home?.logo) images.push({ url: match.home.logo, alt: `شعار ${home} - بث مباشر مباراة اليوم عبر موقع يلا شوت Yallashoot` });
-  if (match.away?.logo) images.push({ url: match.away.logo, alt: `شعار ${away} - بث مباشر مباراة اليوم عبر موقع يلا شوت Yallashoot` });
+  if (match.home?.logo) images.push({ url: match.home.logo, alt: `شعار ${home} - بث مباشر مباراة اليوم عبر يلا شوت` });
+  if (match.away?.logo) images.push({ url: match.away.logo, alt: `شعار ${away} - بث مباشر مباراة اليوم عبر يلا شوت` });
   if (images.length === 0)
     images.push({ url: "/og-image.jpg", width: 1200, height: 630, alt: "يلا شوت - بث مباشر" });
 
@@ -87,14 +94,16 @@ export async function generateMetadata({ params }) {
     title,
     description,
     keywords: [
+      `${home} vs ${away}`,
       `${home} ضد ${away}`,
       `مباراة ${home} و${away} بث مباشر`,
+      `بث مباشر ${comp}`,
+      ...(channel ? [`${channel} بث مباشر`, channel] : []),
       "يلا شوت",
+      "يلا شوت الجديد",
       "كورة لايف",
       "بث مباشر بدون تقطيع",
       "مباريات اليوم بث مباشر",
-      `${comp} بث مباشر`,
-      "يلا شوت",
       "Yallashoot",
       "مشاهدة مباشرة HD",
     ],
@@ -102,8 +111,9 @@ export async function generateMetadata({ params }) {
       title,
       description: ogDescription,
       images,
-      type: "website",
-      siteName: "يلا شوت - Yallashoot",
+      // video.other tells social crawlers this is a video stream page
+      type: "video.other",
+      siteName: "يلا شوت الجديد - Yallashoot",
       locale: "ar_SA",
     },
     twitter: {
@@ -115,7 +125,6 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: `https://yalashout.com/match/${slug}`,
     },
-    // Expose the clean slug for structured data
     other: {
       "match-slug": slug,
     },
@@ -160,28 +169,112 @@ export default async function MatchPage({ params }) {
     }
   }
 
-  // ── JSON-LD SportsEvent Schema ──
+  // ── Computed dates for schema ──
+  const startDateISO = match.startTime
+    ? new Date(match.startTime).toISOString()
+    : (() => {
+        if (match.time) {
+          const today = new Date().toISOString().split("T")[0];
+          return new Date(`${today}T${match.time}:00`).toISOString();
+        }
+        return new Date().toISOString();
+      })();
+
+  // endDate = startDate + 2 hours (standard football match duration)
+  const endDateISO = new Date(
+    new Date(startDateISO).getTime() + 120 * 60 * 1000
+  ).toISOString();
+
+  const venueName = match.venue || comp;
+
+  // ── JSON-LD SportsEvent Schema ── (isLiveBroadcast triggers LIVE badge in SERP)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
-    name: `بث مباشر مباراة ${home} و${away}`,
+    name: `${home} vs ${away} بث مباشر | يلا شوت`,
     sport: "Football",
     url: `https://yalashout.com/match/${slug}`,
-    startDate: match.startTime || new Date().toISOString(),
+    startDate: startDateISO,
+    endDate: endDateISO,
+    eventStatus: isFinished
+      ? "https://schema.org/EventPostponed"
+      : isLive
+      ? "https://schema.org/EventScheduled"
+      : "https://schema.org/EventScheduled",
     organizer: {
       "@type": "Organization",
       name: "Yallashoot",
-      url: "https://yalashout.com"
+      url: "https://yalashout.com",
     },
-    homeTeam: { "@type": "SportsTeam", name: home },
-    awayTeam: { "@type": "SportsTeam", name: away },
-    location: { "@type": "Place", name: comp },
+    homeTeam: {
+      "@type": "SportsTeam",
+      name: home,
+      ...(match.home?.logo && { logo: match.home.logo }),
+    },
+    awayTeam: {
+      "@type": "SportsTeam",
+      name: away,
+      ...(match.away?.logo && { logo: match.away.logo }),
+    },
+    location: {
+      "@type": "Place",
+      name: venueName,
+    },
+    // BroadcastEvent with isLiveBroadcast flag — key for SERP LIVE badge
     ...(match.channel && {
       broadcastOfEvent: {
         "@type": "BroadcastEvent",
         broadcastDisplayName: match.channel,
+        isLiveBroadcast: isLive,
+        startDate: startDateISO,
+        endDate: endDateISO,
+        publishedOn: {
+          "@type": "BroadcastService",
+          name: match.channel,
+        },
       },
     }),
+    // Score if available
+    ...(isLive || isFinished
+      ? {
+          subEvent: [
+            {
+              "@type": "SportsEvent",
+              name: `Score: ${match.home?.score ?? 0} - ${match.away?.score ?? 0}`,
+            },
+          ],
+        }
+      : {}),
+  };
+
+  // ── JSON-LD VideoObject Schema ── (makes stream discoverable in Google Video)
+  const videoObjectLd = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: `${home} vs ${away} بث مباشر — ${comp} | يلا شوت`,
+    description: `شاهد مباراة ${home} ضد ${away} بث مباشر${match.time ? ` الساعة ${match.time}` : ""} ضمن ${comp}${match.channel ? ` على قناة ${match.channel}` : ""}. بجودة HD بدون تقطيع على يلا شوت.`,
+    thumbnailUrl: [
+      match.home?.logo || "https://yalashout.com/og-image.jpg",
+      match.away?.logo || "https://yalashout.com/og-image.jpg",
+    ].filter(Boolean),
+    uploadDate: startDateISO,
+    duration: "PT2H",
+    embedUrl: match.streamPageUrl || `https://yalashout.com/match/${slug}`,
+    contentUrl: match.streamPageUrl || `https://yalashout.com/match/${slug}`,
+    publication: {
+      "@type": "BroadcastEvent",
+      isLiveBroadcast: isLive,
+      startDate: startDateISO,
+      endDate: endDateISO,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "يلا شوت",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://yalashout.com/logo.png",
+      },
+    },
   };
 
   // ── JSON-LD BreadcrumbList Schema ──
@@ -242,6 +335,10 @@ export default async function MatchPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObjectLd) }}
       />
       <script
         type="application/ld+json"
@@ -392,7 +489,7 @@ export default async function MatchPage({ params }) {
         </div>
 
         {/* ── Match Details Grid ── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <section aria-label="تفاصيل المباراة" className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
             {
               icon: <Tv className="w-4 h-4" />,
@@ -428,7 +525,7 @@ export default async function MatchPage({ params }) {
               <p className="text-sm font-bold text-white truncate">{detail.value}</p>
             </div>
           ))}
-        </div>
+        </section>
 
         {/* ── Match Tabs (Live Details / Lineups / Stats) ── */}
         <MatchTabs eventId={match.id} isLive={isLive} isFinished={isFinished} />

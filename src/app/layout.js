@@ -19,8 +19,8 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 export const metadata = {
   metadataBase: new URL("https://yalashout.com"),
   title: {
-    default: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
-    template: "%s | Yalla Shoot يلا شوت",
+    default: "يلا شوت الجديد | مباريات اليوم بث مباشر لايف | Yallashoot",
+    template: "%s | يلا شوت الجديد - Yallashoot",
   },
   description:
     "تابع أحدث نتائج مباريات كرة القدم، البث المباشر، وجداول المباريات للدوريات العالمية والمحلية في Yallashoot.",
@@ -118,6 +118,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} ${ibmPlexSansArabic.variable}`} suppressHydrationWarning>
       <head>
+        {/* ── Preconnect hints for critical origins (reduce latency) ── */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.sofascore.com" />
+        <link rel="dns-prefetch" href="https://img.sofascore.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}

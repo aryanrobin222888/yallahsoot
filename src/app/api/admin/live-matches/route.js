@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
 import { fetchSofaScoreEvents } from "@/lib/sofascore";
+import { generateMatchSlug } from "@/lib/matchSlug";
+import { pingGoogleIndexBatch } from "@/lib/googleIndexing";
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +79,66 @@ export async function GET(req) {
       { status: 500 }
     );
   }
-}
+}// ─── POST: Create / Update matches for a date ───────────────────────────────────────────────────
+// Body: { date: "YYYY-MM-DD", matches: [...] }
+// This upserts the match record and pings Google to index new URLs immediately.
+export async function POST(req) {
+  // Optional admin secret guard
+  const adminSecret = req.headers.get("x-admin-secret");
+  if (
+    process.env.ADMIN_SECRET &&
+    adminSecret !== process.env.ADMIN_SECRET
+  ) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  const { date, matches } = body;
+
+  if (!date || !Array.isArray(matches)) {
+    return NextResponse.json(
+      { error: "Body must contain 'date' (string) and 'matches' (array)" },
+      { status: 400 }
+    );
+  }
+
+  try {
+    await connectDB();
+
+    // Upsert: create if not exists, replace matches array if exists
+    const result = await LiveMatch.findOneAndUpdate(
+      { date },
+      { $set: { matches } },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
+
+    // ── Ping Google Indexing API for each new match URL (fire-and-forget) ──
+    const urls = matches
+      .filter((m) => m.id)
+      .map((m) => `https://yalashout.com/match/${generateMatchSlug(m)}`);
+
+    // Don't await — runs in the background so the API response is instant
+    pingGoogleIndexBatch(urls).catch(() => {});
+
+    return NextResponse.json({
+      success: true,
+      date,
+      matchCount: matches.length,
+      docId: result._id,
+      indexingUrls: urls,
+    });
+  } catch (error) {
+    console.error("Error saving live matches:", error);
+    return NextResponse.json(
+      { error: "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
 
