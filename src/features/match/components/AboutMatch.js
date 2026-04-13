@@ -49,26 +49,26 @@ export default function AboutMatch({ event }) {
     .join(", ");
 
   return (
-    <div className="px-4 py-5 border-t border-slate-800/60">
-      <h3 className="text-sm font-bold text-white text-center mb-3">
-        About the match
-      </h3>
-      <div className="text-sm text-slate-300 leading-relaxed space-y-2">
-        <p>
-          {home} is going head to head with {away}
-          {dateStr ? ` starting on ${dateStr}` : ""}
-          {venueStr ? ` at ${venueStr}` : ""}
-          {". "}
-          {tournamentName ? (
-            <span>
-              The match is a part of the{" "}
-              <span className="text-[#0aa674] font-medium">{tournamentName}</span>
-              {roundName ? `, ${roundName}` : ""}
-              {"."}
-            </span>
-          ) : null}
-        </p>
-      </div>
-    </div>
+   <div className="px-4 py-5 border-t border-slate-800/60" dir="rtl">
+  <h3 className="text-sm font-bold text-white text-center mb-3">
+    حول المباراة
+  </h3>
+  <div className="text-sm text-slate-300 leading-relaxed space-y-2 text-right">
+    <p>
+      يواجه فريق {home} نظيره {away}
+      {dateStr ? ` بتاريخ ${dateStr}` : ""}
+      {venueStr ? ` على ملعب ${venueStr}` : ""}
+      {"."}
+      {tournamentName ? (
+        <span>
+          {" "}تأتي هذه المباراة ضمن منافسات{" "}
+          <span className="text-[#0aa674] font-medium">{tournamentName}</span>
+          {roundName ? `، ${roundName}` : ""}
+          {"."}
+        </span>
+      ) : null}
+    </p>
+  </div>
+</div>
   );
 }

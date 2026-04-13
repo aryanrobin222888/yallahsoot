@@ -488,73 +488,160 @@ export default async function MatchPage({ params }) {
           </div>
         </div>
 
-        {/* ── Match Details Grid ── */}
-        <section aria-label="تفاصيل المباراة" className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {[
-            {
-              icon: <Tv className="w-4 h-4" />,
-              label: "القناة الناقلة",
-              value: match.channel || "غير محدد",
-            },
-            {
-              icon: <Mic2 className="w-4 h-4" />,
-              label: "المعلق",
-              value: match.commentator || "غير محدد",
-            },
-            {
-              icon: <Trophy className="w-4 h-4" />,
-              label: "البطولة",
-              value: comp,
-            },
-            {
-              icon: <CalendarClock className="w-4 h-4" />,
-              label: "توقيت المباراة",
-              value: match.time || "—",
-            },
-          ].map((detail) => (
-            <div
-              key={detail.label}
-              className="bg-[#1e293b] rounded-xl border border-slate-800 p-4 flex flex-col gap-2 transition-colors duration-300"
-            >
-              <div className="flex items-center gap-2 text-[#0aa674]">
-                {detail.icon}
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                  {detail.label}
-                </span>
-              </div>
-              <p className="text-sm font-bold text-white truncate">{detail.value}</p>
-            </div>
-          ))}
-        </section>
-
         {/* ── Match Tabs (Live Details / Lineups / Stats) ── */}
         <MatchTabs eventId={match.id} isLive={isLive} isFinished={isFinished} />
 
+        {/* ── Match Details Card (بطاقة المباراة) ── */}
+        <section aria-label="بطاقة المباراة" className="bg-[#1e293b] rounded-2xl border border-slate-800 overflow-hidden">
+          <div className="px-5 py-3 bg-[#0aa674]/10 border-b border-slate-800">
+            <h2 className="text-sm font-bold text-[#0aa674] flex items-center gap-2">
+              <Trophy className="w-4 h-4" />
+              بطاقة المباراة {home} VS {away}
+            </h2>
+          </div>
+          <div className="divide-y divide-slate-800">
+            {[
+              { label: "البطولة", value: comp },
+              { label: "اسم القناة", value: match.channel || "غير معروف" },
+              { label: "تاريخ المباراة", value: match.date 
+                  ? new Date(match.date).toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric" })
+                  : new Date().toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric" }) },
+              { label: "توقيت المباراة", value: match.time ? `${match.time} بتوقيت GMT+1` : "—" },
+              { label: "المعلق", value: match.commentator || "غير معروف" },
+              { label: "نتيجة المباراة", value: (isLive || isFinished) ? `${home} ${match.home?.score ?? 0} - ${match.away?.score ?? 0} ${away}` : "لم تبدأ بعد" },
+            ].map(({ label, value }) => (
+              <div key={label} className="grid grid-cols-2 px-5 py-3 hover:bg-slate-800/40 transition-colors">
+                <span className="font-semibold text-slate-400">{label}</span>
+                <span className="text-white font-medium text-right">{value}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* ── SEO Content Article (server-rendered, crawlable) ── */}
         <article
-          className="bg-slate-900/50 rounded-2xl border border-slate-800/50 p-6 md:p-8 leading-loose"
+          className="space-y-6 leading-loose"
           style={{ direction: "rtl", textAlign: "right" }}
         >
-          <h2 className="text-xl font-bold text-[#0aa674] mb-3">
-            {home} ضد {away} — {comp}
-          </h2>
-          <p className="text-sm text-slate-400 mb-4">
-            {comp} — {match.time || "—"} {match.venue ? `— ${match.venue}` : ""}
-          </p>
-          <p className="text-sm text-slate-400/80 mb-4">
-            تابع مباراة {home} ضد {away} بث مباشر اليوم ضمن منافسات {comp} عبر موقع يلا شوت.
-            يقدّم لك يلا شوت تغطية شاملة تشمل البث المباشر بجودة عالية HD دون تقطيع، مع التشكيلة
-            المتوقعة للفريقين وآخر الأخبار قبل انطلاق المباراة. تابع أيضاً إحصائيات المواجهات
-            السابقة بين {home} و{away} ونتائج الجولات الأخيرة. سواء كنت تشاهد من الهاتف
-            المحمول أو الحاسوب، يضمن لك يلا شوت تجربة مشاهدة سلسة مع سيرفرات بث متعددة
-            لضمان أفضل اتصال ممكن. لا تفوّت متابعة أهداف وملخص المباراة فور انتهائها.
-          </p>
-          <dl className="text-sm">
-            <div className="flex gap-2 items-center">
-              <dt className="font-bold text-slate-300">القناة الناقلة:</dt>
-              <dd className="text-[#0aa674]">{match.channel || "غير محدد"}</dd>
+
+          {/* Block 1 — Match intro + watch guide */}
+          <div className="bg-slate-900/50 rounded-2xl border border-slate-800/50 p-6 md:p-8">
+            <h2 className="text-lg font-bold text-white mb-3 border-b border-slate-700 pb-2">
+              شاهد الان مباراة {home} و{away} بث مباشر
+            </h2>
+            <p className="text-sm text-slate-300 mb-4">
+              شاهد الان مباراة {home} و{away} بث مباشر يلا شوت | yalla shoot في {comp}{match.time ? ` في تمام الساعة ${match.time}` : ""}{match.channel ? ` عبر قناة ${match.channel}` : " عبر موقع يلا شوت"}.
+            </p>
+
+            <h3 className="text-base font-bold text-white mb-2 mt-4">
+              معلومات عن مباراة {home} و{away} اليوم
+            </h3>
+            <p className="text-sm text-slate-300 mb-4">
+              تنقل أحداث المباراة في الوطن العربي وعالميًا على قناة {match.channel || "البث المباشر"} ويتم استضافة المباراة في {match.venue || "الملعب الرسمي"}.
+              يقوم المعلق الرياضي بالتعليق على مباراة {home} و{away}{match.commentator ? ` وهو المعلق ${match.commentator}` : ""} ومتابعة لحظة بلحظة ونتيجة المباراة عبر yalla shoot.
+              يلا شوت تحديث مستمر لنتيجة المباراة فور صدورها.
+            </p>
+
+            <h3 className="text-base font-bold text-white mb-2 mt-4">
+              كيفية مشاهدة المباريات على أفضل منصة رياضية
+            </h3>
+            <p className="text-sm text-slate-300 mb-4">
+              هناك أكثر من طريقة للحصول على منصات رياضية توفر النقل المجاني للمباريات الكبرى، منها البحث على اشهر
+              المواقع الرياضية المتخصصة في البث المباشر. منصة{" "}
+              <strong className="text-[#0aa674]">yalla shoot</strong> الرياضية تتيح للجماهير متابعة اهم البطولات
+              الكروية اليوم بث مباشر دون انقطاع مع إمكانية اختيار جودة البث التي تتلاءم مع سرعة النت لديك.
+            </p>
+
+            <h3 className="text-base font-bold text-white mb-2 mt-4">
+              بث مباشر اليوم بدون تقطيع يلا شوت لايف
+            </h3>
+            <p className="text-sm text-slate-300">
+              يتم توفير أهم المميزات التي يجب أن تتوفر في منصات البث المباشر — وكيف تختار الوسيلة المناسبة لمشاهدة مباريات اليوم
+              بجودة عالية وبدون تقطيع على يلا شوت. بث بجودات متعددة لتناسب جميع سرعات الإنترنت.
+              تحديث فوري لنتائج المباريات وأحداثها. جدول مباريات يومي شامل ومحدث وواجهة سهلة الاستخدام.
+            </p>
+          </div>
+
+          {/* Block 2 — Match card summary */}
+          <div className="bg-slate-900/50 rounded-2xl border border-slate-800/50 p-6 md:p-8">
+            <h2 className="text-lg font-bold text-white mb-4 border-b border-slate-700 pb-2">
+              بطاقة مباراة {home} VS {away}
+            </h2>
+            <dl className="grid grid-cols-1 gap-y-2 text-sm">
+              {[
+                { label: "البطولة", value: comp },
+                { label: "اسم القناة", value: match.channel || "غير معروف" },
+                { label: "تاريخ المباراة", value: match.date ? new Date(match.date).toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric" }) : new Date().toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric" }) },
+                { label: "توقيت المباراة", value: match.time ? `${match.time} PM بتوقيت الرياض` : "—" },
+                { label: "المعلق", value: match.commentator || "غير معروف" },
+                
+              ].map(({ label, value }) => (
+                <div key={label} className="flex justify-between border-b border-slate-800 pb-2">
+                  <dt className="font-semibold text-slate-400">{label}</dt>
+                  <dd className="text-[#0aa674] font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Block 3 — About the broadcast */}
+          <div className="bg-slate-900/50 rounded-2xl border border-slate-800/50 p-6 md:p-8">
+            <h2 className="text-lg font-bold text-white mb-3 border-b border-slate-700 pb-2 text-right" dir="rtl">
+               حول المباراة
+            </h2>
+              <p className="text-sm text-slate-300 mb-4 text-right" dir="rtl">
+                تواجه {home} نظيرها {away} {match.time ? ` ابتداءً من الساعة ${match.time}` : " اليوم"}.
+                تأتي هذه المباراة ضمن منافسات <strong className="text-[#0aa674]">{comp}</strong>.
+                تابع البث المباشر عبر يلا شوت (Yalla Shoot) لتغطية شاملة بجودة HD وبدون انقطاع.
+              </p>
+
+            <h3 className="text-base font-bold text-[#0aa674] mb-2">
+              {comp} — {home} ضد {away}
+            </h3>
+            <p className="text-sm text-slate-300 mb-2">
+              {comp}{match.time ? ` — ${match.time}` : ""}
+            </p>
+            <p className="text-sm text-slate-300 mb-4">
+              تابع مباراة {home} ضد {away} بث مباشر اليوم ضمن منافسات {comp} عبر موقع يلا شوت.
+              يقدّم لك يلا شوت تغطية شاملة تشمل البث المباشر بجودة عالية HD دون تقطيع، مع التشكيلة
+              المتوقعة للفريقين وآخر الأخبار قبل انطلاق المباراة. تابع أيضاً إحصائيات المواجهات
+              السابقة بين {home} و{away} ونتائج الجولات الأخيرة. سواء كنت تشاهد من الهاتف
+              المحمول أو الحاسوب، يضمن لك يلا شوت تجربة مشاهدة سلسة مع سيرفرات بث متعددة
+              لضمان أفضل اتصال ممكن. لا تفوّت متابعة أهداف وملخص المباراة فور انتهائها.
+            </p>
+            {match.channel && (
+              <p className="text-sm text-slate-300">
+                <strong className="text-slate-200">القناة الناقلة:</strong>{" "}
+                <span className="text-[#0aa674] font-semibold">{match.channel}</span>
+              </p>
+            )}
+          </div>
+
+          {/* Block 4 — FAQ for SERP rich results */}
+          <div className="bg-slate-900/50 rounded-2xl border border-slate-800/50 p-6 md:p-8">
+            <h2 className="text-lg font-bold text-white mb-4 border-b border-slate-700 pb-2">
+              أسئلة شائعة — مباراة {home} و{away}
+            </h2>
+            <div className="space-y-4 text-sm">
+              <div>
+                <h3 className="font-bold text-white mb-1">ما هي القناة الناقلة لمباراة {home} و{away}؟</h3>
+                <p className="text-slate-300">يمكنك مشاهدة مباراة {home} ضد {away} عبر قناة {match.channel || "البث المباشر"} أو عبر البث المباشر المجاني على موقع يلا شوت yalla shoot.</p>
+              </div>
+              <div>
+                <h3 className="font-bold text-white mb-1">ما هو موعد مباراة {home} و{away}؟</h3>
+                <p className="text-slate-300">تنطلق مباراة {home} ضد {away} في تمام الساعة {match.time || "—"} ضمن بطولة {comp}.</p>
+              </div>
+              <div>
+                <h3 className="font-bold text-white mb-1">أين أشاهد مباراة {home} و{away} بث مباشر؟</h3>
+                <p className="text-slate-300">يمكنك متابعة مباراة {home} ضد {away} بث مباشر مجاناً عبر موقع يلا شوت yalashout.com بجودة عالية HD بدون تقطيع وبدون اشتراك.</p>
+              </div>
+              <div>
+                <h3 className="font-bold text-white mb-1">هل يلا شوت مجاني؟</h3>
+                <p className="text-slate-300">نعم، يلا شوت موقع مجاني بالكامل يوفر بث مباشر لجميع مباريات اليوم بدون تسجيل أو اشتراك مدفوع، مع سيرفرات متعددة لضمان أفضل جودة.</p>
+              </div>
             </div>
-          </dl>
+          </div>
+
         </article>
 
         {/* ── Back CTA ── */}
