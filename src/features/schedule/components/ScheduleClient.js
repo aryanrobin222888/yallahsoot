@@ -11,7 +11,7 @@ import { FacebookIcon, TelegramIcon, TikTokIcon, XIcon } from "@/features/schedu
 import { useMatches } from "@/features/schedule/api/useMatches";
 import CompetitionGroup from "@/features/schedule/components/CompetitionGroup";
 
-export default function ScheduleClient({ initialMatches }) {
+export default function ScheduleClient({ initialMatches, children }) {
   const [selectedDate, setSelectedDate] = useState(startOfToday());
   const { data: competitions, isLoading, error } = useMatches(selectedDate, initialMatches);
   const today = startOfToday();
@@ -147,6 +147,9 @@ export default function ScheduleClient({ initialMatches }) {
           )}
         </AnimatePresence>
       </main>
+
+      {/* ═══ Children (SEO Content) ═══ */}
+      {children}
 
       {/* ═══ Footer ═══ */}
       <Footer />

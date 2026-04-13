@@ -21,6 +21,8 @@ export const metadata = {
     "القنوات الناقلة",
     "دوري أبطال أوروبا اليوم",
     "Yallashoot",
+    "yalla shoot",
+    "yalla shoot live"
   ],
   alternates: {
     canonical: "https://yalashout.com",
@@ -107,40 +109,13 @@ export default async function SchedulePageV2() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <ScheduleClient initialMatches={initialMatches} />
-
-      {/* ═══ SEO Content Section (server-rendered, crawlable) ═══ */}
-      <section
-        dir="rtl"
-        style={{
-          direction: "rtl",
-          textAlign: "right",
-          marginTop: "3rem",
-          borderTop: "1px solid rgba(255,255,255,0.08)",
-          padding: "2.5rem 1.5rem",
-          maxWidth: "56rem",
-          marginLeft: "auto",
-          marginRight: "auto",
-        }}
-      >
-        <h2
-          style={{
-            fontSize: "1.5rem",
-            fontWeight: 800,
-            color: "#10b981",
-            marginBottom: "1rem",
-          }}
-        >
+      <ScheduleClient initialMatches={initialMatches}>
+        {/* ═══ SEO Content Section (server-rendered, crawlable) ═══ */}
+        <section className="mt-4 pt-16 pb-20 border-t border-slate-800/80 px-6 max-w-4xl mx-auto w-full" dir="rtl" style={{ textAlign: "right" }}>
+        <h2 className="text-2xl font-extrabold text-emerald-500 mb-4">
           مباريات اليوم بث مباشر — جدول كامل لكل المباريات
         </h2>
-        <p
-          style={{
-            color: "rgba(203,213,225,0.75)",
-            lineHeight: 1.9,
-            marginBottom: "1.5rem",
-            fontSize: "0.95rem",
-          }}
-        >
+        <p className="text-gray-400 leading-loose mb-6 text-[0.95rem]">
           يُقدّم موقع يلا شوت جدولاً شاملاً لمباريات اليوم بث مباشر، يضمّ جميع
           المباريات من أبرز الدوريات العالمية كالدوري السعودي للمحترفين، دوري
           أبطال أوروبا، الدوري الإسباني، الدوري الإنجليزي الممتاز، والدوري
@@ -148,100 +123,46 @@ export default async function SchedulePageV2() {
           دون الحاجة إلى اشتراك.
         </p>
 
-        <h3
-          style={{
-            fontSize: "1.25rem",
-            fontWeight: 700,
-            color: "#10b981",
-            marginBottom: "0.75rem",
-          }}
-        >
+        <h3 className="text-xl font-bold text-emerald-500 mb-3 mt-8">
           بث مباشر كرة القدم — القنوات الناقلة وتوقيت المباريات
         </h3>
-        <p
-          style={{
-            color: "rgba(203,213,225,0.75)",
-            lineHeight: 1.9,
-            marginBottom: "1.5rem",
-            fontSize: "0.95rem",
-          }}
-        >
+        <p className="text-gray-400 leading-loose mb-6 text-[0.95rem]">
           يعرض يلا شوت توقيت كل مباراة بالتوقيت المحلي لكل دولة عربية، مع اسم
           القناة الناقلة لكل مباراة سواء كانت beIN Sports أو SSC أو MBC أو
           غيرها. احرص على مراجعة جدول مباريات اليوم كرة القدم قبل انطلاق
           المباريات للاطلاع على آخر التعديلات في المواعيد والقنوات الناقلة.
         </p>
 
-        <h3
-          style={{
-            fontSize: "1.25rem",
-            fontWeight: 700,
-            color: "#10b981",
-            marginBottom: "0.75rem",
-          }}
-        >
+        <h3 className="text-xl font-bold text-emerald-500 mb-3 mt-8">
           نتائج المباريات ومباريات الغد — كل ما تحتاجه في مكان واحد
         </h3>
-        <p
-          style={{
-            color: "rgba(203,213,225,0.75)",
-            lineHeight: 1.9,
-            marginBottom: "2rem",
-            fontSize: "0.95rem",
-          }}
-        >
+        <p className="text-gray-400 leading-loose mb-8 text-[0.95rem]">
           إلى جانب مباريات اليوم، يتيح لك يلا شوت الاطلاع على نتائج مباريات أمس
           ومتابعة جدول مباريات غد. سواء كنت تبحث عن مباريات دوري أبطال أوروبا
           الليلة أو أي مباراة في أي دوري عربي أو عالمي، ستجد كل التفاصيل هنا —
           التشكيلة، أهداف مباريات اليوم، وملخصات الجولات.
         </p>
 
-        <h3
-          style={{
-            fontSize: "1.1rem",
-            fontWeight: 700,
-            color: "#f8fafc",
-            marginBottom: "1rem",
-          }}
-        >
+        <h3 className="text-lg font-bold text-white mb-4 mt-10">
           أسئلة شائعة
         </h3>
-        <dl
-          style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
-        >
+        <dl className="flex flex-col gap-4">
           {faqData.map((item, i) => (
             <div
               key={i}
-              style={{
-                background: "rgba(30,41,59,0.6)",
-                borderRadius: "0.75rem",
-                padding: "1rem 1.25rem",
-                border: "1px solid rgba(255,255,255,0.05)",
-              }}
+              className="bg-slate-900/60 rounded-xl p-5 border border-slate-800/50"
             >
-              <dt
-                style={{
-                  fontWeight: 700,
-                  color: "#e2e8f0",
-                  marginBottom: "0.5rem",
-                  fontSize: "0.95rem",
-                }}
-              >
+              <dt className="font-bold text-slate-200 mb-2 text-[0.95rem]">
                 {item.question}
               </dt>
-              <dd
-                style={{
-                  color: "rgba(203,213,225,0.75)",
-                  fontSize: "0.9rem",
-                  lineHeight: 1.8,
-                }}
-              >
+              <dd className="text-gray-400 text-sm leading-relaxed">
                 {item.answer}
               </dd>
             </div>
           ))}
         </dl>
-      </section>
+        </section>
+      </ScheduleClient>
     </>
   );
 }
