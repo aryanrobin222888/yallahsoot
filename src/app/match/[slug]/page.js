@@ -1,5 +1,7 @@
 import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
+import Article from "@/models/Article";
+import ReactMarkdown from "react-markdown";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Footer from "@/features/schedule/components/Footer";
@@ -138,6 +140,14 @@ export default async function MatchPage({ params }) {
   const { slug } = await params;
   const match = await getMatch(slug);
   if (!match) notFound();
+
+  // Fetch AI generated article if it exists
+  let article = null;
+  try {
+    article = await Article.findOne({ matchId: String(match.id) }).lean();
+  } catch (err) {
+    console.error("Error fetching article:", err);
+  }
 
   const home = match.home?.name || "الفريق الأول";
   const away = match.away?.name || "الفريق الثاني";
@@ -533,54 +543,47 @@ export default async function MatchPage({ params }) {
           style={{ direction: "rtl", textAlign: "right" }}
         >
           <div className="bg-[#1e293b]/50 rounded-2xl border border-slate-800 p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold text-white mb-4 border-b border-slate-700/50 pb-3">
-              شاهد الان مباراة {home} و{away} بث مباشر
-            </h2>
-            <p className="text-base text-gray-400 mb-6">
-              تترقب الجماهير مشاهدة مباراة {home} ضد {away} بث مباشر عبر موقع يلا شوت yalla shoot،
-              والتي تنطلق{match.time ? ` في تمام الساعة ${match.time}` : ""} ضمن منافسات{" "}
-              {leagueSlug ? (
-                <Link href={`/league/${leagueSlug}`} className="text-[#0aa674] font-bold hover:underline">
-                  {comp}
-                </Link>
-              ) : (
-                <span className="text-[#0aa674] font-bold">{comp}</span>
-              )}
-              . وتأتي هذه المواجهة الهامة في {match.venue || "الملعب الرسمي"}، حيث يسعى الفريقان لتحقيق نتيجة إيجابية لتعزيز موقفهما في البطولة.
-            </p>
+            {article ? (
+              <ReactMarkdown
+                components={{
+                  h2: ({node, ...props}) => <h2 className="text-xl md:text-2xl font-bold text-white mb-4 border-b border-slate-700/50 pb-3 mt-8 first:mt-0" {...props} />,
+                  h3: ({node, ...props}) => <h3 className="text-lg font-bold text-emerald-400 mb-3 mt-6" {...props} />,
+                  p: ({node, ...props}) => <p className="text-base text-gray-300 mb-6 leading-relaxed" {...props} />,
+                  ul: ({node, ...props}) => <ul className="list-disc list-inside text-gray-300 mb-6 space-y-2 pr-4" {...props} />,
+                  li: ({node, ...props}) => <li className="text-gray-300 marker:text-emerald-500" {...props} />,
+                  strong: ({node, ...props}) => <strong className="font-bold text-white" {...props} />,
+                }}
+              >
+                {article.content}
+              </ReactMarkdown>
+            ) : (
+              // Fallback Boilerplate Text if AI Article is not generated
+              <>
+                <h2 className="text-xl md:text-2xl font-bold text-white mb-4 border-b border-slate-700/50 pb-3">
+                  شاهد الان مباراة {home} و{away} بث مباشر
+                </h2>
+                <p className="text-base text-gray-400 mb-6">
+                  تترقب الجماهير مشاهدة مباراة {home} ضد {away} بث مباشر عبر موقع يلا شوت yalla shoot،
+                  والتي تنطلق{match.time ? ` في تمام الساعة ${match.time}` : ""} ضمن منافسات{" "}
+                  {leagueSlug ? (
+                    <Link href={`/league/${leagueSlug}`} className="text-[#0aa674] font-bold hover:underline">
+                      {comp}
+                    </Link>
+                  ) : (
+                    <span className="text-[#0aa674] font-bold">{comp}</span>
+                  )}
+                  . وتأتي هذه المواجهة الهامة في {match.venue || "الملعب الرسمي"}، حيث يسعى الفريقان لتحقيق نتيجة إيجابية لتعزيز موقفهما في البطولة.
+                </p>
 
-            <h3 className="text-lg font-bold text-white mb-3 mt-6">
-              تفاصيل المواجهة
-            </h3>
-            <p className="text-base text-gray-400 mb-6">
-              تحمل مباراة {home} ونظيره {away} أهمية كبرى لكلا الفريقين ولعشاق المتعة الكروية، حيث يسعى كل طرف لدخول اللقاء بأفضل جاهزية ممكنة لخطف الثلاث نقاط والتفوق في ترتيب{" "}
-              {leagueSlug ? (
-                <Link href={`/league/${leagueSlug}`} className="text-[#0aa674] font-semibold hover:underline">
-                  {comp}
-                </Link>
-              ) : (
-                <span className="text-slate-300 font-semibold">{comp}</span>
-              )}. تتميز هذه المواجهات عادةً بالقوة التكتيكية والإثارة حتى اللحظات الأخيرة.
-            </p>
-
-            <h3 className="text-lg font-bold text-white mb-3 mt-6">
-              القنوات الناقلة والمعلق
-            </h3>
-            <p className="text-base text-gray-400 mb-6">
-              يمكنكم متابعة أحداث المباراة والتغطية المباشرة حصرياً عبر قناة{" "}
-              <span className="text-slate-200 font-semibold">{match.channel || "البث المباشر"}</span> التي تمتلك حقوق البث،
-              فيما يتولى المعلق الرياضي{" "}
-              <span className="text-slate-200 font-semibold">{match.commentator || "المميز"}</span>
-              {" "}مهمة الوصف التعليقي لأحداث وملخص اللقاء، مما يضفي متعة إضافية على تجربة المشاهدة.
-            </p>
-
-            <h3 className="text-lg font-bold text-white mb-3 mt-6">
-              كيفية المتابعة على يلا شوت
-            </h3>
-            <p className="text-base text-gray-400 mb-6">
-              يوفر موقع يلا شوت الجديد تجربة بث مباشر خالية من التقطيع عبر سيرفرات متعددة تناسب مختلف سرعات الإنترنت (جودات 4K، FHD، HD، و SD).
-              سواء كنت تتابع عبر هاتفك المحمول أو شاشة الحاسوب، تضمن لك منصتنا استقرار البث لمباراة {home} و{away} لكي لا تفوتك أي لقطة حاسمة.
-            </p>
+                <h3 className="text-lg font-bold text-white mb-3 mt-6">
+                  كيفية المتابعة على يلا شوت
+                </h3>
+                <p className="text-base text-gray-400 mb-6">
+                  يوفر موقع يلا شوت الجديد تجربة بث مباشر خالية من التقطيع عبر سيرفرات متعددة تناسب مختلف سرعات الإنترنت (جودات 4K، FHD، HD، و SD).
+                  سواء كنت تتابع عبر هاتفك المحمول أو شاشة الحاسوب، تضمن لك منصتنا استقرار البث لمباراة {home} و{away} لكي لا تفوتك أي لقطة حاسمة.
+                </p>
+              </>
+            )}
 
             {/* Contextual Link */}
             {leagueSlug && (

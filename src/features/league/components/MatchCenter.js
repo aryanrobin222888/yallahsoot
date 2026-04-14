@@ -74,6 +74,7 @@ function MatchCard({ event }) {
   return (
     <Link
       href={`/match/${matchSlug}`}
+      prefetch={false}
       className={`flex items-center gap-2 px-4 py-3 border-b border-slate-800/60 last:border-b-0 transition-colors duration-150 hover:bg-slate-800/30 ${
         isLive ? "bg-amber-950/20" : ""
       }`}
