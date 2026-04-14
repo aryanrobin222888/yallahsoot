@@ -232,6 +232,7 @@ export default async function MatchPage({ params }) {
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
+      validFrom: startDateISO,
     },
     performer: [
       {
