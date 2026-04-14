@@ -192,6 +192,11 @@ export default async function MatchPage({ params }) {
 
   const venueName = match.venue || comp;
 
+  // ── Dynamic Meta Description ──
+  const timeStr = match.time ? `الساعة ${match.time}` : "اليوم";
+  const channelStr = match.channel ? `على قناة ${match.channel}` : "عبر يلا شوت";
+  const dynamicDescription = `شاهد مباراة ${home} ضد ${away} بث مباشر ${timeStr} ${channelStr} ضمن ${comp}. بث HD بدون تقطيع على يلا شوت Yallashoot — أسرع بث مباشر مجاني للمباريات.`;
+
   // ── JSON-LD SportsEvent Schema ── (isLiveBroadcast triggers LIVE badge in SERP)
   const jsonLd = {
     "@context": "https://schema.org",
@@ -199,18 +204,47 @@ export default async function MatchPage({ params }) {
     name: `${home} vs ${away} بث مباشر | يلا شوت`,
     sport: "Football",
     url: `https://yalashout.com/match/${slug}`,
+    description: dynamicDescription,
+    image: [
+      match.home?.logo || "https://yalashout.com/og-image.jpg",
+      match.away?.logo || "https://yalashout.com/og-image.jpg",
+    ].filter(Boolean),
     startDate: startDateISO,
     endDate: endDateISO,
-    eventStatus: isFinished
-      ? "https://schema.org/EventPostponed"
-      : isLive
-      ? "https://schema.org/EventScheduled"
+    eventStatus: ["CANCELLED", "cancelled"].includes(match.status)
+      ? "https://schema.org/EventCancelled"
+      : isFinished
+      ? "https://schema.org/EventMoved"
       : "https://schema.org/EventScheduled",
     organizer: {
       "@type": "Organization",
       name: "Yallashoot",
       url: "https://yalashout.com",
     },
+    location: {
+      "@type": "Place",
+      name: venueName,
+      address: "المدينة, الدولة"
+    },
+    offers: {
+      "@type": "Offer",
+      url: `https://yalashout.com/match/${slug}`,
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    performer: [
+      {
+        "@type": "SportsTeam",
+        name: home,
+        ...(match.home?.logo && { logo: match.home.logo }),
+      },
+      {
+        "@type": "SportsTeam",
+        name: away,
+        ...(match.away?.logo && { logo: match.away.logo }),
+      }
+    ],
     homeTeam: {
       "@type": "SportsTeam",
       name: home,
@@ -220,10 +254,6 @@ export default async function MatchPage({ params }) {
       "@type": "SportsTeam",
       name: away,
       ...(match.away?.logo && { logo: match.away.logo }),
-    },
-    location: {
-      "@type": "Place",
-      name: venueName,
     },
     // BroadcastEvent with isLiveBroadcast flag — key for SERP LIVE badge
     ...(match.channel && {
