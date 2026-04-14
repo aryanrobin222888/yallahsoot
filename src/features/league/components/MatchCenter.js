@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { Calendar, Clock } from "lucide-react";
+import Link from "next/link";
+import { generateMatchSlug } from "@/lib/matchSlug";
 
 // ─── Sub-components ────────────────────────────────────────────────────────────
 
@@ -61,8 +63,17 @@ function MatchCard({ event }) {
   const homeScore = event.homeScore?.display ?? event.homeScore?.current;
   const awayScore = event.awayScore?.display ?? event.awayScore?.current;
 
+  const matchSlugPayload = {
+    id: event.id,
+    slug: event.slug,
+    home: { name: event.homeTeam?.name || event.homeTeam?.shortName },
+    away: { name: event.awayTeam?.name || event.awayTeam?.shortName }
+  };
+  const matchSlug = generateMatchSlug(matchSlugPayload);
+
   return (
-    <div
+    <Link
+      href={`/match/${matchSlug}`}
       className={`flex items-center gap-2 px-4 py-3 border-b border-slate-800/60 last:border-b-0 transition-colors duration-150 hover:bg-slate-800/30 ${
         isLive ? "bg-amber-950/20" : ""
       }`}
@@ -124,7 +135,7 @@ function MatchCard({ event }) {
         id={event.awayTeam?.id}
         name={event.awayTeam?.shortName || event.awayTeam?.name}
       />
-    </div>
+    </Link>
   );
 }
 

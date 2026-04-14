@@ -69,16 +69,23 @@ export default async function sitemap() {
       });
     });
 
-    dynamicRoutes = Array.from(matchEntries.entries()).map(([slug, info]) => {
-      const matchDate = info.date ? new Date(info.date) : now;
-      const isPastMatch = matchDate < now;
-      return {
-        url: `${baseUrl}/match/${slug}`,
-        lastModified: matchDate,
-        changeFrequency: isPastMatch ? "never" : "daily",
-        priority: isPastMatch ? 0.3 : 0.8,
-      };
-    });
+    const threeDaysAgo = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);
+
+    dynamicRoutes = Array.from(matchEntries.entries())
+      .map(([slug, info]) => {
+        const matchDate = info.date ? new Date(info.date) : now;
+        return { slug, matchDate };
+      })
+      .filter(({ matchDate }) => matchDate >= threeDaysAgo)
+      .map(({ slug, matchDate }) => {
+        const isPastMatch = matchDate < now;
+        return {
+          url: `${baseUrl}/match/${slug}`,
+          lastModified: matchDate,
+          changeFrequency: isPastMatch ? "never" : "daily",
+          priority: isPastMatch ? 0.3 : 0.8,
+        };
+      });
   } catch (error) {
     console.error("Failed to generate dynamic sitemap routes:", error);
   }
