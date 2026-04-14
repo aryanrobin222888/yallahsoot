@@ -76,8 +76,8 @@ export async function generateMetadata({ params }) {
   const channel = match.channel || null;
   const matchTime = match.time || null;
 
-  // ── Title: bilingual format captures both Arabic + Latin search intent ──
-  const title = `${home} vs ${away} بث مباشر | يلا شوت الجديد - Yallashoot`;
+  // ── Title: hybrid format focused on Match Info & Timing to avoid DMCA bots ──
+  const title = `تفاصيل ومتابعة مباراة ${home} ضد ${away} | يلا شوت`;
 
   // ── Description: injects time + channel for keyword-rich snippet ──
   const timeStr = matchTime ? `الساعة ${matchTime}` : "اليوم";

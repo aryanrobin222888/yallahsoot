@@ -1,6 +1,7 @@
 import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
 import { generateMatchSlug } from "@/lib/matchSlug";
+import { TOURNAMENT_MAP } from "@/lib/tournamentConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -25,21 +26,28 @@ export default async function sitemap() {
       url: `${baseUrl}/contact`,
       lastModified: new Date("2026-02-01"),
       changeFrequency: "yearly",
-      priority: 0.5,
+      priority: 0.1,
     },
     {
       url: `${baseUrl}/privacy`,
       lastModified: new Date("2026-02-01"),
       changeFrequency: "yearly",
-      priority: 0.3,
+      priority: 0.1,
     },
     {
       url: `${baseUrl}/terms`,
       lastModified: new Date("2026-02-01"),
       changeFrequency: "yearly",
-      priority: 0.3,
+      priority: 0.1,
     },
   ];
+
+  const leagueRoutes = Object.keys(TOURNAMENT_MAP).map((slug) => ({
+    url: `${baseUrl}/league/${slug}`,
+    lastModified: now,
+    changeFrequency: "daily",
+    priority: 0.9,
+  }));
 
   let dynamicRoutes = [];
   try {
@@ -68,12 +76,12 @@ export default async function sitemap() {
         url: `${baseUrl}/match/${slug}`,
         lastModified: matchDate,
         changeFrequency: isPastMatch ? "never" : "daily",
-        priority: isPastMatch ? 0.3 : 0.9,
+        priority: isPastMatch ? 0.3 : 0.8,
       };
     });
   } catch (error) {
     console.error("Failed to generate dynamic sitemap routes:", error);
   }
 
-  return [...staticRoutes, ...dynamicRoutes];
+  return [...staticRoutes, ...leagueRoutes, ...dynamicRoutes];
 }

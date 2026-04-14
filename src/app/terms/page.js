@@ -5,6 +5,10 @@ import Logo from "@/components/ui/Logo";
 export const metadata = {
   title: "الشروط والأحكام — يلا شوت",
   description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت (Yallashoot). تعرف على سياسة الاستخدام وحقوق الملكية الفكرية.",
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: "https://yalashout.com/terms",
   },

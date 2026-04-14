@@ -4,6 +4,10 @@ export const metadata = {
   title: "تواصل معنا — يلا شوت",
   description:
     "تواصل مع فريق يلا شوت (Yallashoot) لأي استفسار حول مباريات اليوم أو البث المباشر.",
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: "https://yalashout.com/contact",
   },
