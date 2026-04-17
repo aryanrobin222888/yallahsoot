@@ -375,6 +375,53 @@ export default async function MatchPage({ params }) {
     ],
   };
 
+  // ── JSON-LD NewsArticle Schema ──
+  // Injected only when an AI article exists — required for Google Discover eligibility.
+  const newsArticleLd = article ? {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.metaDescription || dynamicDescription,
+    // Google Discover requires at minimum one image >= 1200px wide
+    image: [
+      article.imageUrl ||
+      `https://yalashout.com/api/og?title=${encodeURIComponent(article.title)}&home=${encodeURIComponent(match.home?.logo || '')}&away=${encodeURIComponent(match.away?.logo || '')}`,
+    ],
+    datePublished: article.createdAt
+      ? new Date(article.createdAt).toISOString()
+      : startDateISO,
+    dateModified: article.updatedAt
+      ? new Date(article.updatedAt).toISOString()
+      : startDateISO,
+    author: [{
+      "@type": "Organization",
+      name: "يلا شوت",
+      url: "https://yalashout.com",
+    }],
+    publisher: {
+      "@type": "Organization",
+      name: "يلا شوت",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://yalashout.com/logo.png",
+        width: 200,
+        height: 60,
+      },
+    },
+    url: `https://yalashout.com/match/${slug}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://yalashout.com/match/${slug}`,
+    },
+    articleSection: "كرة القدم",
+    inLanguage: "ar",
+    about: [
+      { "@type": "SportsTeam", name: home },
+      { "@type": "SportsTeam", name: away },
+      { "@type": "SportsEvent", name: `${home} vs ${away}` },
+    ],
+  } : null;
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans flex flex-col transition-colors duration-300" dir="rtl">
       {/* ── JSON-LD Schemas ── */}
@@ -394,6 +441,13 @@ export default async function MatchPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(matchFaqJsonLd) }}
       />
+      {/* NewsArticle schema for Google Discover — only when AI article exists */}
+      {newsArticleLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(newsArticleLd) }}
+        />
+      )}
 
       {/* ── Header ── */}
       <header className="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 transition-colors duration-300">
