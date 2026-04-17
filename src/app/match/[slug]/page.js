@@ -418,7 +418,52 @@ export default async function MatchPage({ params }) {
     about: [
       { "@type": "SportsTeam", name: home },
       { "@type": "SportsTeam", name: away },
-      { "@type": "SportsEvent", name: `${home} vs ${away}` },
+      { 
+        "@type": "SportsEvent", 
+        name: `${home} vs ${away}`,
+        description: dynamicDescription,
+        startDate: startDateISO,
+        endDate: endDateISO,
+        eventStatus: ["CANCELLED", "cancelled"].includes(match.status)
+          ? "https://schema.org/EventCancelled"
+          : isFinished
+          ? "https://schema.org/EventMoved"
+          : "https://schema.org/EventScheduled",
+        location: {
+          "@type": "Place",
+          name: venueName,
+          address: "المدينة, الدولة"
+        },
+        image: [
+          match.home?.logo || "https://yalashout.com/og-image.jpg",
+          match.away?.logo || "https://yalashout.com/og-image.jpg",
+        ].filter(Boolean),
+        organizer: {
+          "@type": "Organization",
+          name: "Yallashoot",
+          url: "https://yalashout.com",
+        },
+        performer: [
+          {
+            "@type": "SportsTeam",
+            name: home,
+            ...(match.home?.logo && { logo: match.home.logo }),
+          },
+          {
+            "@type": "SportsTeam",
+            name: away,
+            ...(match.away?.logo && { logo: match.away.logo }),
+          }
+        ],
+        offers: {
+          "@type": "Offer",
+          url: `https://yalashout.com/match/${slug}`,
+          price: "0",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          validFrom: startDateISO,
+        }
+      },
     ],
   } : null;
 
