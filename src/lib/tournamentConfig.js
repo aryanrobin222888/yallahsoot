@@ -202,7 +202,7 @@ export const TOURNAMENT_MAP = {
   },
   "saudi-pro-league": {
     id: 955,
-    seasonId: 57478,
+    seasonId: 80443,
     name: "Saudi Pro League",
     nameAr: "دوري روشن السعودي للمحترفين",
     country: "Saudi Arabia",
@@ -233,8 +233,8 @@ export const TOURNAMENT_MAP = {
     },
   },
   "egypt-premier-league": {
-    id: 703,
-    seasonId: 58766,
+    id: 808,
+    seasonId: 79317,
     name: "Egyptian Premier League",
     nameAr: "الدوري المصري الممتاز",
     country: "Egypt",
