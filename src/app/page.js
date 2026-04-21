@@ -120,7 +120,7 @@ export default async function SchedulePageV2() {
           المباريات من أبرز الدوريات العالمية كالدوري السعودي للمحترفين، دوري
           أبطال أوروبا، الدوري الإسباني، الدوري الإنجليزي الممتاز، والدوري
           المصري. يمكنك متابعة جميع مباريات كرة القدم اليوم مجاناً وبجودة عالية
-          دون الحاجة إلى اشتراك.
+          دون الحاجة إلى اشتراك عبر صفحة <a href="https://yalashout.com/matches-today" className="text-emerald-500 hover:underline">مباريات اليوم</a>.
         </p>
 
         <h3 className="text-xl font-bold text-emerald-500 mb-3 mt-8">
