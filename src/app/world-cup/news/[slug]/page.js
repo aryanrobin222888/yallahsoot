@@ -9,8 +9,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   try {
     await connectDB();
+    const { slug } = await params;
     const article = await WCArticle.findOne({
-      slug: params.slug,
+      slug,
       status: "PUBLISHED",
     }).lean();
 
@@ -119,10 +120,11 @@ function MarkdownContent({ content }) {
 
 // ── Page Component ────────────────────────────────────────────────────────────
 export default async function WCArticlePage({ params }) {
-  const article = await getArticle(params.slug);
+  const { slug } = await params;
+  const article = await getArticle(slug);
   if (!article) notFound();
 
-  const related = await getRelatedArticles(params.slug, article.tags);
+  const related = await getRelatedArticles(slug, article.tags);
 
   const publishedDate = new Date(article.publishedAt).toLocaleDateString("ar-EG", {
     year: "numeric", month: "long", day: "numeric",
