@@ -298,36 +298,40 @@ export default function WorldCupMatchesList({ tournamentId = 16, seasonId = 5821
                            </div>
 
                            {/* Match Body */}
-                           <div className="p-5 flex items-center justify-between">
+                           <div className="p-4 md:p-5 flex items-center justify-between">
                               {/* Home */}
-                              <div className="flex items-center flex-row-reverse gap-4 flex-1 justify-start">
-                                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/5 shadow-lg group-hover:scale-110 transition-transform bg-[#0a0f1c] flex items-center justify-center p-1 shrink-0">
+                              <div className="flex flex-col items-center gap-2.5 flex-1 w-0">
+                                 <div className="w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-white/5 shadow-lg group-hover:scale-110 transition-transform bg-[#0a0f1c] flex items-center justify-center p-1 shrink-0">
                                    <img src={`/api/sofascore/team/${event.homeTeam?.id}/image`} alt={event.homeTeam?.name} className="w-full h-full object-contain" />
                                  </div>
-                                 <span className="font-bold text-lg text-white truncate text-right w-full">{getArabicTeamName(event.homeTeam?.shortName || event.homeTeam?.name)}</span>
+                                 <span className="font-bold text-sm md:text-base text-white truncate text-center w-full px-1">{getArabicTeamName(event.homeTeam?.shortName || event.homeTeam?.name)}</span>
                               </div>
 
                               {/* Center Score/Time */}
-                              <div className="flex-1 max-w-[120px] mx-4 shrink-0 flex justify-center items-center h-full">
+                              <div className="w-24 md:w-32 mx-2 shrink-0 flex flex-col justify-center items-center h-full">
                                 {isFinished || isLive ? (
-                                   <div className={`px-5 py-2 rounded-xl flex items-center gap-3 font-black text-2xl tabular-nums shadow-inner ${isLive ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20' : 'bg-white/5 text-white'}`}>
-                                      <span>{hScore ?? 0}</span>
-                                      <span className="text-slate-600 text-sm opacity-50">:</span>
-                                      <span>{aScore ?? 0}</span>
-                                   </div>
+                                   <>
+                                     <div className={`px-3 md:px-5 py-2 rounded-xl flex items-center justify-center gap-2 md:gap-3 font-black text-xl md:text-2xl tabular-nums shadow-inner w-full ${isLive ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20' : 'bg-white/5 text-white'}`}>
+                                        <span>{hScore ?? 0}</span>
+                                        <span className="text-slate-600 text-sm opacity-50">:</span>
+                                        <span>{aScore ?? 0}</span>
+                                     </div>
+                                     {isLive && <span className="text-[10px] text-amber-500 mt-2 font-bold px-2 py-0.5 rounded bg-amber-500/10">مباشر <span className="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block ml-1 animate-pulse" /></span>}
+                                     {isFinished && <span className="text-[11px] text-slate-500 mt-2 font-bold">انتهت</span>}
+                                   </>
                                 ) : (
-                                   <div className="px-5 py-2.5 bg-[#22d3ee]/10 text-[#22d3ee] border border-[#22d3ee]/20 font-black text-xl tabular-nums rounded-xl w-full text-center tracking-widest shadow-[0_0_15px_rgba(34,211,238,0.1)]">
+                                   <div className="px-3 md:px-5 py-2 md:py-2.5 bg-[#22d3ee]/10 text-[#22d3ee] border border-[#22d3ee]/20 font-black text-lg md:text-xl tabular-nums rounded-xl w-full text-center tracking-widest shadow-[0_0_15px_rgba(34,211,238,0.1)]">
                                       {timeStr}
                                    </div>
                                 )}
                               </div>
 
                               {/* Away */}
-                              <div className="flex items-center gap-4 flex-1 justify-start">
-                                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/5 shadow-lg group-hover:scale-110 transition-transform bg-[#0a0f1c] flex items-center justify-center p-1 shrink-0">
+                              <div className="flex flex-col items-center gap-2.5 flex-1 w-0">
+                                 <div className="w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-white/5 shadow-lg group-hover:scale-110 transition-transform bg-[#0a0f1c] flex items-center justify-center p-1 shrink-0">
                                    <img src={`/api/sofascore/team/${event.awayTeam?.id}/image`} alt={event.awayTeam?.name} className="w-full h-full object-contain" />
                                  </div>
-                                 <span className="font-bold text-lg text-white truncate text-left w-full">{getArabicTeamName(event.awayTeam?.shortName || event.awayTeam?.name)}</span>
+                                 <span className="font-bold text-sm md:text-base text-white truncate text-center w-full px-1">{getArabicTeamName(event.awayTeam?.shortName || event.awayTeam?.name)}</span>
                               </div>
                            </div>
                          </div>

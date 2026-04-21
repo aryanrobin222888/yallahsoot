@@ -9,7 +9,7 @@ const LEAGUE_LINKS = [
   { label: "الدوري الإنجليزي", href: "/league/premier-league" },
   { label: "الدوري الإسباني", href: "/league/la-liga" },
   { label: "الدوري الألماني", href: "/league/bundesliga" },
-  { label: "الدوري الإيطالي", href: "/league/serie-a" },
+  { label: "كأس العالم 2026", href: "/world-cup" },
   { label: "الدوري الفرنسي", href: "/league/ligue-1" },
   { label: "دوري روشن السعودي", href: "/league/saudi-pro-league" },
   { label: "الدوري المصري", href: "/league/egypt-premier-league" },
@@ -19,21 +19,21 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 border-t border-slate-800 pt-16 pb-8 transition-colors duration-300" dir="rtl">
       <div className="max-w-4xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
           {/* Brand */}
-          <div className="col-span-1 md:col-span-1">
+          <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Logo />
             </Link>
-            <p className="text-slate-300 text-sm leading-relaxed max-w-sm">
+            <p className="text-slate-300 text-sm leading-relaxed">
               أسرع طريقة لمتابعة مباريات كرة القدم المفضلة لديك. تصميم نظيف وبسيط للتركيز.
             </p>
           </div>
 
           {/* ── Semantic League Navigation ── */}
-          <nav aria-label="الدوريات الرئيسية" className="col-span-1">
+          <nav aria-label="الدوريات الرئيسية" className="min-w-[200px]">
             <p className="font-semibold text-white mb-4">الدوريات</p>
-            <ul className="space-y-2.5 text-sm text-slate-300 columns-2">
+            <ul className="space-y-2.5 text-sm text-slate-300 columns-2 gap-8">
               {LEAGUE_LINKS.map(({ label, href }) => (
                 <li key={href}>
                   <Link
@@ -48,7 +48,7 @@ export default function Footer() {
           </nav>
 
           {/* Company links */}
-          <div>
+          <div className="min-w-[120px]">
             <p className="font-semibold text-white mb-4">الشركة</p>
             <ul className="space-y-3 text-sm text-slate-300">
               <li><Link href="/about" className="hover:text-[#0aa674] transition-colors duration-300">عن التطبيق</Link></li>
