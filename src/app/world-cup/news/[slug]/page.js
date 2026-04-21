@@ -67,52 +67,132 @@ async function getRelatedArticles(slug, tags = []) {
     .lean();
 }
 
-// ── Markdown Renderer ─────────────────────────────────────────────────────────
-function renderMarkdown(content) {
-  if (!content) return "";
-  // Convert simple markdown to HTML-safe JSX-compatible format
-  const lines = content.split("\n");
-  return lines.map((line, i) => {
-    if (line.startsWith("## ")) return { type: "h2", text: line.slice(3), key: i };
-    if (line.startsWith("### ")) return { type: "h3", text: line.slice(4), key: i };
-    if (line.startsWith("# ")) return { type: "h1", text: line.slice(2), key: i };
-    if (line.startsWith("- ") || line.startsWith("* ")) return { type: "li", text: line.slice(2), key: i };
-    if (line.startsWith("**") && line.endsWith("**")) return { type: "strong", text: line.slice(2, -2), key: i };
-    if (line.trim() === "") return { type: "br", text: "", key: i };
-    return { type: "p", text: line, key: i };
-  });
+// ── Auto-link keywords map ────────────────────────────────────────────────────
+// First occurrence of each keyword in a paragraph becomes an internal link.
+const KEYWORD_LINKS = [
+  { keyword: "كأس العالم 2026",    href: "/world-cup" },
+  { keyword: "مونديال 2026",        href: "/world-cup" },
+  { keyword: "كأس العالم",          href: "/world-cup" },
+  { keyword: "جدول المباريات",      href: "/world-cup/matches" },
+  { keyword: "المجموعات",           href: "/world-cup/groups" },
+  { keyword: "الإحصائيات",          href: "/world-cup/stats" },
+  { keyword: "أخبار كأس العالم",   href: "/world-cup/news" },
+];
+
+/**
+ * Parse a text string into segments: plain text, **bold**, [label](url).
+ * Also auto-links the first occurrence of each KEYWORD_LINKS entry.
+ */
+function parseInline(text, usedKeywords = new Set()) {
+  const segments = [];
+  // Matches **bold** or [label](url)
+  const regex = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ type: "text", content: text.slice(lastIndex, match.index) });
+    }
+    if (match[1] !== undefined) {
+      segments.push({ type: "bold", content: match[1] });
+    } else {
+      segments.push({ type: "link", content: match[2], href: match[3] });
+    }
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) {
+    segments.push({ type: "text", content: text.slice(lastIndex) });
+  }
+
+  // Expand plain-text segments with auto-keyword links (first occurrence only)
+  const result = [];
+  for (const seg of segments) {
+    if (seg.type !== "text") { result.push(seg); continue; }
+    let remaining = seg.content;
+    let expanded = false;
+    for (const { keyword, href } of KEYWORD_LINKS) {
+      if (usedKeywords.has(keyword)) continue;
+      const idx = remaining.indexOf(keyword);
+      if (idx === -1) continue;
+      usedKeywords.add(keyword);
+      if (idx > 0) result.push({ type: "text", content: remaining.slice(0, idx) });
+      result.push({ type: "autolink", content: keyword, href });
+      remaining = remaining.slice(idx + keyword.length);
+      expanded = true;
+      break; // one keyword per segment pass — caller loops for further keywords
+    }
+    result.push({ type: "text", content: remaining });
+  }
+
+  return result;
 }
 
+/** Renders an array of inline segments as React nodes */
+function InlineContent({ segments }) {
+  return (
+    <>
+      {segments.map((seg, i) => {
+        if (seg.type === "bold")
+          return <strong key={i} className="font-bold text-white">{seg.content}</strong>;
+        if (seg.type === "link")
+          return <Link key={i} href={seg.href} className="text-sky-400 hover:text-sky-300 underline underline-offset-2 transition-colors">{seg.content}</Link>;
+        if (seg.type === "autolink")
+          return <Link key={i} href={seg.href} className="text-emerald-400 hover:text-emerald-300 transition-colors font-medium">{seg.content}</Link>;
+        return <span key={i}>{seg.content}</span>;
+      })}
+    </>
+  );
+}
+
+// ── Markdown Renderer ─────────────────────────────────────────────────────────
 function MarkdownContent({ content }) {
-  const parsed = renderMarkdown(content);
-  let inList = false;
+  if (!content) return null;
+  const lines = content.split("\n");
+  // Track which keywords have already been linked (per article render)
+  const usedKeywords = new Set();
 
   return (
     <div className="prose-wc" dir="rtl">
-      {parsed.map((block) => {
-        switch (block.type) {
-          case "h1":
-            return <h1 key={block.key} className="text-3xl font-black text-white mb-4 mt-8">{block.text}</h1>;
-          case "h2":
-            return <h2 key={block.key} className="text-2xl font-black text-white mb-3 mt-8 pb-2" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>{block.text}</h2>;
-          case "h3":
-            return <h3 key={block.key} className="text-xl font-bold text-sky-300 mb-2 mt-6">{block.text}</h3>;
-          case "li":
-            return (
-              <div key={block.key} className="flex items-start gap-3 mb-2">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"/>
-                <p className="text-slate-300 leading-relaxed text-[15px]">{block.text}</p>
-              </div>
-            );
-          case "strong":
-            return <p key={block.key} className="font-bold text-white text-[15px] mb-2">{block.text}</p>;
-          case "br":
-            return <div key={block.key} className="h-2"/>;
-          default:
-            return block.text ? (
-              <p key={block.key} className="text-slate-300 leading-relaxed text-[15px] mb-3">{block.text}</p>
-            ) : null;
+      {lines.map((line, i) => {
+        if (line.startsWith("## ")) {
+          return (
+            <h2 key={i} className="text-2xl font-black text-white mb-3 mt-10 pb-2"
+                style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+              <InlineContent segments={parseInline(line.slice(3), usedKeywords)} />
+            </h2>
+          );
         }
+        if (line.startsWith("### ")) {
+          return (
+            <h3 key={i} className="text-xl font-bold text-sky-300 mb-2 mt-7">
+              <InlineContent segments={parseInline(line.slice(4), usedKeywords)} />
+            </h3>
+          );
+        }
+        if (line.startsWith("# ")) {
+          return (
+            <h1 key={i} className="text-3xl font-black text-white mb-4 mt-8">
+              <InlineContent segments={parseInline(line.slice(2), usedKeywords)} />
+            </h1>
+          );
+        }
+        if (line.startsWith("- ") || line.startsWith("* ")) {
+          return (
+            <div key={i} className="flex items-start gap-3 mb-2">
+              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />
+              <p className="text-slate-300 leading-relaxed text-[15px]">
+                <InlineContent segments={parseInline(line.slice(2), usedKeywords)} />
+              </p>
+            </div>
+          );
+        }
+        if (line.trim() === "") return <div key={i} className="h-2" />;
+        return (
+          <p key={i} className="text-slate-300 leading-relaxed text-[15px] mb-3">
+            <InlineContent segments={parseInline(line, usedKeywords)} />
+          </p>
+        );
       })}
     </div>
   );
