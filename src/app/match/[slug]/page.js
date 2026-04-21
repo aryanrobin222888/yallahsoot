@@ -79,12 +79,12 @@ export async function generateMetadata({ params }) {
   const matchTime = match.time || null;
 
   // ── Title: hybrid format focused on Match Info & Timing to avoid DMCA bots ──
-  const title = `تفاصيل ومتابعة مباراة ${home} ضد ${away} | يلا شوت`;
+  const title = `بث مباشر مباراة ${home} ضد ${away} | يلا شوت | Yalla Shoot`;
 
   // ── Description: injects time + channel for keyword-rich snippet ──
   const timeStr = matchTime ? `الساعة ${matchTime}` : "اليوم";
   const channelStr = channel ? `على قناة ${channel}` : "عبر يلا شوت";
-  const description = `شاهد مباراة ${home} ضد ${away} بث مباشر ${timeStr} ${channelStr} ضمن ${comp}. بث HD بدون تقطيع على يلا شوت Yallashoot — أسرع بث مباشر مجاني للمباريات.`;
+  const description = `شاهد مباراة ${home} ضد ${away} بث مباشر ${timeStr} ${channelStr} ضمن ${comp}. بث HD بدون تقطيع على يلا شوت Yalla Shoot — أسرع بث مباشر مجاني للمباريات.`;
   const ogDescription = `${home} ضد ${away} لايف ${timeStr} ${channelStr}. يلا شوت — بث مباشر HD بدون تقطيع.`;
 
   const images = [];
@@ -117,7 +117,7 @@ export async function generateMetadata({ params }) {
       images,
       // video.other tells social crawlers this is a video stream page
       type: "video.other",
-      siteName: "يلا شوت الجديد - Yallashoot",
+      siteName: "يلا شوت - Yalla Shoot",
       locale: "ar_SA",
     },
     twitter: {
