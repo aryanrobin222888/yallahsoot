@@ -150,6 +150,10 @@ export async function fetchFromSofaScore(url, opts = {}) {
       console.log(
         `[SofaScore] Failed ${proxy.host} → ${url} (${err.response?.status || err.message})`
       );
+      // If it's explicitly a 404 Not Found, don't try other proxies. It means the data simply doesn't exist yet (e.g. no events scheduled).
+      if (err.response?.status === 404) {
+        throw new Error("404 Not Found from SofaScore API");
+      }
     }
   }
 

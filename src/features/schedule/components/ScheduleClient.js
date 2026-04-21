@@ -55,6 +55,51 @@ export default function ScheduleClient({ initialMatches, children }) {
       {/* ═══ Main ═══ */}
       <main className="max-w-4xl mx-auto px-6 py-10 flex-1 w-full">
         
+        {/* World Cup Promo Banner */}
+        <Link href="/world-cup" className="block mb-10 w-full group" dir="rtl">
+           <div className="relative w-full rounded-2xl overflow-hidden bg-gradient-to-r from-[#2e3192] to-[#4b358a] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 hover:shadow-[0_5px_30px_rgba(75,53,138,0.4)] transition-all duration-500 shadow-xl">
+               
+               {/* Background Subtle Gradient effects */}
+               <div className="absolute top-[-50%] left-[-10%] w-64 h-64 bg-[#22d3ee]/10 blur-[80px] rounded-full pointer-events-none"></div>
+               <div className="absolute bottom-[-50%] right-[-10%] w-64 h-64 bg-purple-500/20 blur-[80px] rounded-full pointer-events-none"></div>
+
+               {/* Right Side (Content) */}
+               <div className="relative flex flex-col items-start z-10 w-full md:w-auto">
+                   {/* Badge */}
+                   <div className="bg-white/10 border border-white/10 px-3 py-1 rounded-full flex items-center justify-center gap-2 mb-4 w-fit">
+                       <span className="w-1.5 h-1.5 rounded-full bg-white/70"></span>
+                       <span className="text-[11px] font-bold text-white/90">تغطية خاصة</span>
+                   </div>
+                   
+                   {/* Title Area */}
+                   <div className="flex items-center gap-3 mb-2 w-full">
+                       <h2 className="text-3xl font-black text-white shrink-0 tracking-tight" style={{ fontFamily: "var(--font-cairo), sans-serif"}}>
+                         كأس العالم 2026 FIFA™
+                       </h2>
+                       <div className="flex items-center gap-1.5 shrink-0" dir="ltr">
+                           <img src="https://flagcdn.com/w40/us.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm" alt="USA"/>
+                           <img src="https://flagcdn.com/w40/ca.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm -ml-2" alt="Canada"/>
+                           <img src="https://flagcdn.com/w40/mx.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm -ml-2" alt="Mexico"/>
+                       </div>
+                   </div>
+                   
+                   {/* Subtitle */}
+                   <p className="text-indigo-100 text-sm md:text-[0.95rem] leading-relaxed max-w-xl font-medium opacity-90 text-right w-full">
+                       متابعة شاملة لأضخم حدث كروي: إحصائيات اللاعبين، الترتيب، أفضل تشكيلة، وأخبار حصرية.
+                   </p>
+               </div>
+
+               {/* Left Side (Button) */}
+               <div className="relative z-10 w-full md:w-auto flex justify-end shrink-0">
+                   <button className="bg-[#0b0f19] text-white font-bold px-6 py-2.5 rounded-xl border border-cyan-400 flex items-center gap-3 w-full md:w-auto justify-center group-hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all">
+                       <span>اكتشف التغطية</span>
+                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="group-hover:-translate-x-1 transition-transform"><path d="m15 18-6-6 6-6"/></svg>
+                   </button>
+               </div>
+
+           </div>
+        </Link>
+
         {/* Date Selector */}
         <div className="flex flex-col-reverse md:flex-row justify-between items-center mb-12 w-full gap-4">
             
