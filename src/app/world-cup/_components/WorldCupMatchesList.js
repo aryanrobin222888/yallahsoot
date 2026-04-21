@@ -5,6 +5,7 @@ import Link from "next/link";
 import { format, isSameDay } from "date-fns";
 import { arEG } from "date-fns/locale";
 import WCDatePicker from "./WCDatePicker";
+import { getArabicTeamName } from "@/lib/teamTranslations";
 
 export default function WorldCupMatchesList({ tournamentId = 16, seasonId = 58210 }) {
   const [events, setEvents] = useState([]);
@@ -303,7 +304,7 @@ export default function WorldCupMatchesList({ tournamentId = 16, seasonId = 5821
                                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/5 shadow-lg group-hover:scale-110 transition-transform bg-[#0a0f1c] flex items-center justify-center p-1 shrink-0">
                                    <img src={`/api/sofascore/team/${event.homeTeam?.id}/image`} alt={event.homeTeam?.name} className="w-full h-full object-contain" />
                                  </div>
-                                 <span className="font-bold text-lg text-white truncate text-right w-full">{event.homeTeam?.shortName || event.homeTeam?.name}</span>
+                                 <span className="font-bold text-lg text-white truncate text-right w-full">{getArabicTeamName(event.homeTeam?.shortName || event.homeTeam?.name)}</span>
                               </div>
 
                               {/* Center Score/Time */}
@@ -326,7 +327,7 @@ export default function WorldCupMatchesList({ tournamentId = 16, seasonId = 5821
                                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/5 shadow-lg group-hover:scale-110 transition-transform bg-[#0a0f1c] flex items-center justify-center p-1 shrink-0">
                                    <img src={`/api/sofascore/team/${event.awayTeam?.id}/image`} alt={event.awayTeam?.name} className="w-full h-full object-contain" />
                                  </div>
-                                 <span className="font-bold text-lg text-white truncate text-left w-full">{event.awayTeam?.shortName || event.awayTeam?.name}</span>
+                                 <span className="font-bold text-lg text-white truncate text-left w-full">{getArabicTeamName(event.awayTeam?.shortName || event.awayTeam?.name)}</span>
                               </div>
                            </div>
                          </div>

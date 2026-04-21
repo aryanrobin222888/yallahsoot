@@ -1,4 +1,5 @@
 import { fetchFromSofaScore } from "@/lib/sofascore";
+import { getArabicTeamName } from "@/lib/teamTranslations";
 
 export default async function WorldCupGroups() {
   let groups = [];
@@ -119,7 +120,7 @@ export default async function WorldCupGroups() {
                                 />
                               </div>
                               <span className="font-bold text-slate-200 group-hover/row:text-white transition-colors truncate max-w-[110px]">
-                                {row.team?.shortName || row.team?.name}
+                                {getArabicTeamName(row.team?.shortName || row.team?.name)}
                               </span>
                            </div>
                         </td>
