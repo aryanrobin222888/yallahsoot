@@ -70,18 +70,22 @@ async function getRelatedArticles(slug, tags = []) {
 // ── Auto-link keywords map ────────────────────────────────────────────────────
 // First occurrence of each keyword in a paragraph becomes an internal link.
 const KEYWORD_LINKS = [
-  { keyword: "كأس العالم 2026",    href: "/world-cup" },
-  { keyword: "مونديال 2026",        href: "/world-cup" },
-  { keyword: "كأس العالم",          href: "/world-cup" },
-  { keyword: "جدول المباريات",      href: "/world-cup/matches" },
-  { keyword: "المجموعات",           href: "/world-cup/groups" },
-  { keyword: "الإحصائيات",          href: "/world-cup/stats" },
-  { keyword: "أخبار كأس العالم",   href: "/world-cup/news" },
+  { keyword: "آخر أخبار كأس العالم",   href: "/world-cup/news", linkAlways: true },
+  { keyword: "أخبار كأس العالم",       href: "/world-cup/news", linkAlways: true },
+  { keyword: "متابعة ترتيب المجموعات", href: "/world-cup/groups", linkAlways: true },
+  { keyword: "ترتيب المجموعات",        href: "/world-cup/groups", linkAlways: true },
+  { keyword: "جدول المباريات",         href: "/world-cup/matches", linkAlways: true },
+  { keyword: "الصفحة الرئيسية",        href: "/world-cup", linkAlways: true },
+  { keyword: "الإحصائيات",             href: "/world-cup/stats", linkAlways: true },
+  { keyword: "كأس العالم 2026",        href: "/world-cup" },
+  { keyword: "مونديال 2026",           href: "/world-cup" },
+  { keyword: "كأس العالم",             href: "/world-cup" },
+  { keyword: "المجموعات",              href: "/world-cup/groups" },
 ];
 
 /**
  * Parse a text string into segments: plain text, **bold**, [label](url).
- * Also auto-links the first occurrence of each KEYWORD_LINKS entry.
+ * Also auto-links the occurrences of each KEYWORD_LINKS entry.
  */
 function parseInline(text, usedKeywords = new Set()) {
   const segments = [];
@@ -105,24 +109,52 @@ function parseInline(text, usedKeywords = new Set()) {
     segments.push({ type: "text", content: text.slice(lastIndex) });
   }
 
-  // Expand plain-text segments with auto-keyword links (first occurrence only)
+  // Expand plain-text segments with auto-keyword links
   const result = [];
   for (const seg of segments) {
     if (seg.type !== "text") { result.push(seg); continue; }
-    let remaining = seg.content;
-    let expanded = false;
-    for (const { keyword, href } of KEYWORD_LINKS) {
-      if (usedKeywords.has(keyword)) continue;
-      const idx = remaining.indexOf(keyword);
-      if (idx === -1) continue;
-      usedKeywords.add(keyword);
-      if (idx > 0) result.push({ type: "text", content: remaining.slice(0, idx) });
-      result.push({ type: "autolink", content: keyword, href });
-      remaining = remaining.slice(idx + keyword.length);
-      expanded = true;
-      break; // one keyword per segment pass — caller loops for further keywords
+    
+    let currentSegments = [seg];
+    
+    for (const { keyword, href, linkAlways } of KEYWORD_LINKS) {
+      if (!linkAlways && usedKeywords.has(keyword)) continue;
+      
+      const nextSegments = [];
+      
+      for (const currentSeg of currentSegments) {
+        if (currentSeg.type !== "text") {
+          nextSegments.push(currentSeg);
+          continue;
+        }
+
+        let remaining = currentSeg.content;
+        let matchIdx = remaining.indexOf(keyword);
+        
+        while (matchIdx !== -1) {
+          if (!linkAlways && usedKeywords.has(keyword)) {
+            break;
+          }
+          
+          if (matchIdx > 0) {
+            nextSegments.push({ type: "text", content: remaining.slice(0, matchIdx) });
+          }
+          
+          nextSegments.push({ type: "autolink", content: keyword, href });
+          usedKeywords.add(keyword);
+          
+          remaining = remaining.slice(matchIdx + keyword.length);
+          matchIdx = remaining.indexOf(keyword);
+          
+          if (!linkAlways) break;
+        }
+        
+        if (remaining.length > 0) {
+          nextSegments.push({ type: "text", content: remaining });
+        }
+      }
+      currentSegments = nextSegments;
     }
-    result.push({ type: "text", content: remaining });
+    result.push(...currentSegments);
   }
 
   return result;
