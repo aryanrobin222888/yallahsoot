@@ -1,9 +1,31 @@
 import Link from "next/link";
+import connectDB from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+import WCArticle from "@/models/WCArticle";
 import WCHeroBanner from "./_components/WCHeroBanner";
 import WCSlider from "./_components/WCSlider";
 import WCOpeningMatch from "./_components/WCOpeningMatch";
 import NationsMarquee from "./_components/NationsMarquee";
 import WorldCupMatchesList from "./_components/WorldCupMatchesList";
+
+async function getArticles() {
+  try {
+    await connectDB();
+    const articles = await WCArticle.find({ status: "PUBLISHED" })
+      .sort({ publishedAt: -1 })
+      .limit(4)
+      .select("title slug excerpt imageUrl imageAlt tags author publishedAt")
+      .lean();
+    return articles.map(a => ({
+      ...a,
+      _id: a._id.toString(),
+      publishedAt: a.publishedAt.toISOString()
+    }));
+  } catch {
+    return [];
+  }
+}
 
 const QUICK_STATS = [
   { label: "منتخباً مشاركاً", value: "48", accent: "#34d399", icon: "👥" },
@@ -19,7 +41,9 @@ const WC_LINKS = [
   { href: "/world-cup/news", label: "آخر الأخبار", icon: "📰", desc: "تحليلات وأخبار حصرية" },
 ];
 
-export default function WorldCupHub() {
+export default async function WorldCupHub() {
+  const articles = await getArticles();
+
   return (
     <div className="w-full overflow-x-hidden bg-[#020617]">
 
@@ -57,7 +81,7 @@ export default function WorldCupHub() {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-7">
-              <WCSlider />
+              <WCSlider articles={articles} />
             </div>
             <div className="lg:col-span-5">
               <WCOpeningMatch />

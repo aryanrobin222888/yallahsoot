@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const SLIDES = [
   {
@@ -41,11 +42,25 @@ const SLIDES = [
   }
 ];
 
-export default function WCSlider() {
+export default function WCSlider({ articles = [] }) {
+  const router = useRouter();
   const [idx, setIdx] = useState(0);
   const [dir, setDir] = useState(1);
   const [animating, setAnimating] = useState(false);
   const timerRef = useRef(null);
+
+  const slidesData = articles.length > 0 ? articles.map((article, i) => ({
+    id: article._id || i,
+    tag: article.tags?.[0] || "أخبار البطولة",
+    tagColor: ["#10b981", "#3b82f6", "#f59e0b", "#ec4899", "#8b5cf6"][i % 5],
+    title: article.title,
+    subtitle: article.excerpt || "",
+    date: new Date(article.publishedAt).toLocaleDateString("ar-EG", {
+      year: "numeric", month: "long", day: "numeric"
+    }),
+    image: article.imageUrl || "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2000&auto=format&fit=crop",
+    href: `/world-cup/news/${article.slug}`
+  })) : SLIDES.map(s => ({ ...s, href: "#" }));
 
   const resetTimer = () => { if (timerRef.current) clearInterval(timerRef.current); };
   
@@ -66,11 +81,12 @@ export default function WCSlider() {
     resetTimer();
   };
 
-  const slide = SLIDES[idx];
+  const slide = slidesData[idx];
 
   return (
-    <div className="relative w-full h-[400px] sm:h-[460px] rounded-2xl overflow-hidden group select-none"
-         style={{ border: "1px solid rgba(255,255,255,0.06)", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
+    <div className="relative w-full h-[400px] sm:h-[460px] rounded-2xl overflow-hidden group select-none cursor-pointer"
+         style={{ border: "1px solid rgba(255,255,255,0.06)", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}
+         onClick={() => slide.href !== "#" && router.push(slide.href)}>
 
       {/* BG Image */}
       <div className="absolute inset-0 transition-opacity duration-300" style={{ opacity: animating ? 0 : 1 }}>
@@ -89,7 +105,7 @@ export default function WCSlider() {
            style={{ background: "rgba(0,0,0,0.5)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,0.08)", color: "white" }} dir="ltr">
         <span style={{ color: slide.tagColor }}>{idx + 1}</span>
         <span className="text-white/30">/</span>
-        <span className="text-white/60">{SLIDES.length}</span>
+        <span className="text-white/60">{slidesData.length}</span>
       </div>
 
       {/* Content */}
@@ -118,8 +134,8 @@ export default function WCSlider() {
         {/* Dots + Arrows row */}
         <div className="flex items-center justify-between mt-4 sm:mt-6">
           <div className="flex items-center gap-2">
-            {SLIDES.map((_, i) => (
-              <button key={i} onClick={() => { setDir(i > idx ? 1 : -1); setIdx(i); }}
+            {slidesData.map((_, i) => (
+              <button key={i} onClick={(e) => { e.stopPropagation(); setDir(i > idx ? 1 : -1); setIdx(i); }}
                 className="rounded-full transition-all duration-400"
                 style={{
                   width: i === idx ? "28px" : "8px",
@@ -130,11 +146,11 @@ export default function WCSlider() {
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => go(-1)} className="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+            <button onClick={(e) => { e.stopPropagation(); go(-1); }} className="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
                     style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)", backdropFilter: "blur(8px)" }}>
               <ChevronRight size={16} className="text-white" />
             </button>
-            <button onClick={() => go(1)} className="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+            <button onClick={(e) => { e.stopPropagation(); go(1); }} className="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
                     style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)", backdropFilter: "blur(8px)" }}>
               <ChevronLeft size={16} className="text-white" />
             </button>
