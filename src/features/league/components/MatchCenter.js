@@ -46,7 +46,7 @@ function MatchCard({ event }) {
     : null;
 
   const dateStr = startDate
-    ? startDate.toLocaleDateString("ar-EG-u-nu-latn", {
+    ? startDate.toLocaleDateString("en-US-u-nu-latn", {
         day: "numeric",
         month: "short",
       })

@@ -238,7 +238,7 @@ export default async function WCArticlePage({ params }) {
 
   const related = await getRelatedArticles(slug, article.tags);
 
-  const publishedDate = new Date(article.publishedAt).toLocaleDateString("ar-EG", {
+  const publishedDate = new Date(article.publishedAt).toLocaleDateString("en-US", {
     year: "numeric", month: "long", day: "numeric",
   });
 

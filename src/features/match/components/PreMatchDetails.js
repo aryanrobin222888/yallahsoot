@@ -11,7 +11,6 @@ import LineupsView from "./LineupsView";
 import RefereeCard from "./RefereeCard";
 import ManagersCard from "./ManagersCard";
 import InjuriesSuspensions from "./InjuriesSuspensions";
-import AboutMatch from "./AboutMatch";
 import SeasonStats from "./SeasonStats";
 import TopPlayers from "./TopPlayers";
 
@@ -46,7 +45,7 @@ export default function PreMatchDetails({ eventId, activeTab }) {
             <RefereeCard event={event} />
             <ManagersCard data={managersData} />
             <InjuriesSuspensions data={lineupsData} />
-            <AboutMatch event={event} />
+            
           </div>
         ) : null}
 
@@ -68,8 +67,6 @@ export default function PreMatchDetails({ eventId, activeTab }) {
             />
 
             <TopPlayers data={lineupsData} />
-
-            <AboutMatch event={event} />
           </div>
         ) : null}
     </div>

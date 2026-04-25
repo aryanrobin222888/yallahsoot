@@ -555,8 +555,11 @@ export default async function MatchPage({ params }) {
         <div className="bg-[#1e293b] rounded-2xl border border-slate-800 shadow-sm p-6 md:p-8 transition-colors duration-300">
           <div className="flex items-center justify-between gap-4">
             {/* Home */}
-            <div className="flex flex-col items-center gap-3 flex-1">
-              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm overflow-hidden flex items-center justify-center">
+            <Link
+              href={match.home?.id ? `/team/${match.home?.slug || "team"}/${match.home?.id}` : "#"}
+              className="flex flex-col items-center gap-3 flex-1 group"
+            >
+              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                 <TeamLogo
                   src={match.home?.logo}
                   alt={`شعار ${home} - بث مباشر مباراة اليوم عبر يلا شوت`}
@@ -564,8 +567,8 @@ export default async function MatchPage({ params }) {
                   className="w-full h-full p-2"
                 />
               </div>
-              <span className="font-bold text-sm md:text-base text-center text-white">{home}</span>
-            </div>
+              <span className="font-bold text-sm md:text-base text-center text-white transition-colors duration-300 group-hover:text-sky-400">{home}</span>
+            </Link>
 
             {/* Score / VS */}
             <div className="flex flex-col items-center gap-1 shrink-0">
@@ -584,8 +587,11 @@ export default async function MatchPage({ params }) {
             </div>
 
             {/* Away */}
-            <div className="flex flex-col items-center gap-3 flex-1">
-              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm overflow-hidden flex items-center justify-center">
+            <Link
+              href={match.away?.id ? `/team/${match.away?.slug || "team"}/${match.away?.id}` : "#"}
+              className="flex flex-col items-center gap-3 flex-1 group"
+            >
+              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                 <TeamLogo
                   src={match.away?.logo}
                   alt={`شعار ${away} - بث مباشر مباراة اليوم عبر يلا شوت`}
@@ -593,8 +599,8 @@ export default async function MatchPage({ params }) {
                   className="w-full h-full p-2"
                 />
               </div>
-              <span className="font-bold text-sm md:text-base text-center text-white">{away}</span>
-            </div>
+              <span className="font-bold text-sm md:text-base text-center text-white transition-colors duration-300 group-hover:text-sky-400">{away}</span>
+            </Link>
           </div>
         </div>
 

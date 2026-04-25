@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import Link from "next/link";
 
 /** Map SofaScore rowName API fields to zone colors / labels */
 const ZONE_CONFIG = {
@@ -161,12 +162,15 @@ export default function StandingsTable({ standings }) {
 
                   {/* Team */}
                   <td className="py-3 px-4">
-                    <div className="flex items-center gap-2.5">
+                    <Link
+                      href={`/team/${row.team?.slug || "team"}/${row.team?.id}`}
+                      className="flex items-center gap-2.5 group/tlink w-fit"
+                    >
                       <TeamLogo id={row.team?.id} name={row.team?.name} />
-                      <span className="text-white font-semibold text-sm truncate max-w-[140px]">
+                      <span className="text-white font-semibold text-sm truncate max-w-[140px] group-hover/tlink:text-sky-300 transition-colors">
                         {row.team?.shortName || row.team?.name}
                       </span>
-                    </div>
+                    </Link>
                   </td>
 
                   {/* Stats */}

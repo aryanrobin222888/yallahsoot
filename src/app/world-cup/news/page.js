@@ -102,7 +102,7 @@ export default async function NewsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {articles.map((article, i) => {
-              const date = new Date(article.publishedAt).toLocaleDateString("ar-EG", {
+              const date = new Date(article.publishedAt).toLocaleDateString("en-US", {
                 year: "numeric", month: "long", day: "numeric"
               });
               const tag = article.tags?.[0] || "كأس العالم 2026";

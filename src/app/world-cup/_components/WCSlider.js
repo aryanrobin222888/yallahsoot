@@ -55,7 +55,7 @@ export default function WCSlider({ articles = [] }) {
     tagColor: ["#10b981", "#3b82f6", "#f59e0b", "#ec4899", "#8b5cf6"][i % 5],
     title: article.title,
     subtitle: article.excerpt || "",
-    date: new Date(article.publishedAt).toLocaleDateString("ar-EG", {
+    date: new Date(article.publishedAt).toLocaleDateString("en-US", {
       year: "numeric", month: "long", day: "numeric"
     }),
     image: article.imageUrl || "https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=2000&auto=format&fit=crop",
