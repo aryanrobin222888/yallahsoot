@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { getArabicName } from "@/features/schedule/utils/mappers";
 
 export default function HeadToHead({ data, event }) {
@@ -12,8 +13,11 @@ export default function HeadToHead({ data, event }) {
   const drawPct = ((duel.draws / total) * 100).toFixed(0);
   const awayPct = ((duel.awayWins / total) * 100).toFixed(0);
 
-  const homeName = getArabicName(event?.homeTeam?.shortName || event?.homeTeam?.name || "Home", event?.homeTeam?.fieldTranslations);
-  const awayName = getArabicName(event?.awayTeam?.shortName || event?.awayTeam?.name || "Away", event?.awayTeam?.fieldTranslations);
+  const homeTeam = event?.homeTeam;
+  const awayTeam = event?.awayTeam;
+
+  const homeName = getArabicName(homeTeam?.shortName || homeTeam?.name || "Home", homeTeam?.fieldTranslations);
+  const awayName = getArabicName(awayTeam?.shortName || awayTeam?.name || "Away", awayTeam?.fieldTranslations);
 
   return (
     <div className="px-4 py-4 border-t border-slate-800/60">
@@ -26,18 +30,24 @@ export default function HeadToHead({ data, event }) {
 
       {/* Teams + counts */}
       <div className="flex items-center justify-between mb-2">
-        <div className="text-center">
-          <p className="text-2xl font-bold text-white">{duel.homeWins}</p>
-          <p className="text-xs text-slate-400">{homeName}</p>
-        </div>
+        <Link 
+          href={homeTeam?.id ? `/team/${homeTeam?.slug || "team"}/${homeTeam.id}` : "#"}
+          className="text-center group"
+        >
+          <p className="text-2xl font-bold text-white group-hover:text-[#0aa674] transition-colors">{duel.homeWins}</p>
+          <p className="text-xs text-slate-400 group-hover:text-white transition-colors">{homeName}</p>
+        </Link>
         <div className="text-center">
           <p className="text-2xl font-bold text-slate-400">{duel.draws}</p>
           <p className="text-xs text-slate-500">تعادلات</p>
         </div>
-        <div className="text-center">
-          <p className="text-2xl font-bold text-white">{duel.awayWins}</p>
-          <p className="text-xs text-slate-400">{awayName}</p>
-        </div>
+        <Link 
+          href={awayTeam?.id ? `/team/${awayTeam?.slug || "team"}/${awayTeam.id}` : "#"}
+          className="text-center group"
+        >
+          <p className="text-2xl font-bold text-white group-hover:text-[#0aa674] transition-colors">{duel.awayWins}</p>
+          <p className="text-xs text-slate-400 group-hover:text-white transition-colors">{awayName}</p>
+        </Link>
       </div>
 
       {/* Visual bar */}

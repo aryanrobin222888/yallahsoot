@@ -111,10 +111,15 @@ export default function TopScorers({ scorers }) {
                     {getArabicName(player?.shortName || player?.name, player?.fieldTranslations)}
                   </span>
                   <div className="flex items-center gap-1 mt-0.5">
-                    <TeamBadge teamId={team?.id} name={team?.name} />
-                    <span className="text-[10px] text-slate-400 font-medium truncate max-w-[120px]">
-                      {getArabicName(team?.shortName || team?.name, team?.fieldTranslations)}
-                    </span>
+                    <Link 
+                      href={team?.id ? `/team/${team.slug || "team"}/${team.id}` : "#"}
+                      className="flex items-center gap-1 hover:text-[#0aa674] transition-colors"
+                    >
+                      <TeamBadge teamId={team?.id} name={team?.name} />
+                      <span className="text-[10px] text-slate-400 font-medium truncate max-w-[120px] hover:text-[#0aa674]">
+                        {getArabicName(team?.shortName || team?.name, team?.fieldTranslations)}
+                      </span>
+                    </Link>
                   </div>
                 </div>
 

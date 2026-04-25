@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { fetchFromSofaScore } from "@/lib/sofascore";
 import { getArabicTeamName } from "@/lib/teamTranslations";
 
@@ -110,8 +111,11 @@ export default async function WorldCupGroups() {
                         
                         {/* Team */}
                         <td className="py-3.5 px-2">
-                           <div className="flex items-center gap-3">
-                              <div className="w-6 h-6 rounded-full overflow-hidden bg-[#060b19] ring-1 ring-white/10 shadow-md group-hover/row:ring-white/30 transition-all shrink-0">
+                           <Link 
+                             href={row.team?.id ? `/team/${row.team.slug || "team"}/${row.team.id}` : "#"}
+                             className="flex items-center gap-3 group/link"
+                           >
+                              <div className="w-6 h-6 rounded-full overflow-hidden bg-[#060b19] ring-1 ring-white/10 shadow-md group-hover/link:ring-white/30 transition-all shrink-0">
                                 <img 
                                   src={`/api/sofascore/team/${row.team?.id}/image`} 
                                   alt={row.team?.name} 
@@ -119,10 +123,10 @@ export default async function WorldCupGroups() {
                                   loading="lazy"
                                 />
                               </div>
-                              <span className="font-bold text-slate-200 group-hover/row:text-white transition-colors truncate max-w-[110px]">
+                              <span className="font-bold text-slate-200 group-hover/link:text-emerald-400 transition-colors truncate max-w-[110px]">
                                 {getArabicTeamName(row.team?.shortName || row.team?.name)}
                               </span>
-                           </div>
+                           </Link>
                         </td>
                         
                         {/* Matches Played */}

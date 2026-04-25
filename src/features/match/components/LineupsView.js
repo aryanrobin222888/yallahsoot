@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { getArabicName } from "@/features/schedule/utils/mappers";
 
 const POSITION_MAP = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
@@ -113,27 +114,33 @@ export default function LineupsView({ data, event }) {
 
       {/* Team info row */}
       <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-white">{homeName}</span>
+        <Link 
+          href={event?.homeTeam?.id ? `/team/${event.homeTeam.slug || "team"}/${event.homeTeam.id}` : "#"}
+          className="flex items-center gap-2 group"
+        >
+          <span className="text-sm font-semibold text-white group-hover:text-[#0aa674] transition-colors">{homeName}</span>
           {homeRating > 0 && (
             <span className="bg-yellow-500 text-black text-[10px] font-bold px-1.5 py-0.5 rounded">
               {homeRating.toFixed(2)}
             </span>
           )}
-        </div>
+        </Link>
         <div className="flex items-center gap-3 text-xs text-slate-400">
           <span className="font-semibold text-white">{homeFormation}</span>
           <span>—</span>
           <span className="font-semibold text-white">{awayFormation}</span>
         </div>
-        <div className="flex items-center gap-2">
+        <Link 
+          href={event?.awayTeam?.id ? `/team/${event.awayTeam.slug || "team"}/${event.awayTeam.id}` : "#"}
+          className="flex items-center gap-2 group"
+        >
           {awayRating > 0 && (
             <span className="bg-yellow-500 text-black text-[10px] font-bold px-1.5 py-0.5 rounded">
               {awayRating.toFixed(2)}
             </span>
           )}
-          <span className="text-sm font-semibold text-white">{awayName}</span>
-        </div>
+          <span className="text-sm font-semibold text-white group-hover:text-[#0aa674] transition-colors">{awayName}</span>
+        </Link>
       </div>
 
       {/* Pitch */}

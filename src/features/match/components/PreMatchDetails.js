@@ -66,7 +66,7 @@ export default function PreMatchDetails({ eventId, activeTab }) {
               awayStats={awayStats?.statistics}
             />
 
-            <TopPlayers data={lineupsData} />
+            <TopPlayers data={lineupsData} event={event} />
           </div>
         ) : null}
     </div>

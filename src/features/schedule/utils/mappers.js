@@ -43,6 +43,7 @@ export const mapEventToMatch = (event, league, tournamentId, tournament) => {
       logo: event.homeTeam?.logo || "",
       score: event.homeScore?.display ?? null,
       id: event.homeTeam?.id,
+      slug: event.homeTeam?.slug,
     },
     away: {
       name: getArabicName(
@@ -52,6 +53,7 @@ export const mapEventToMatch = (event, league, tournamentId, tournament) => {
       logo: event.awayTeam?.logo || "",
       score: event.awayScore?.display ?? null,
       id: event.awayTeam?.id,
+      slug: event.awayTeam?.slug,
     },
     tournament: tournament || event.tournament,
     roundInfo: event.roundInfo,

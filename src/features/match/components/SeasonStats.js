@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 function StatRow({ label, homeValue, awayValue }) {
   return (
@@ -65,12 +66,14 @@ export default function SeasonStats({ event, homeStats, awayStats }) {
           </div>
           <div className="flex items-center gap-2 mt-1">
             {home && (
-              <img
-                src={`/api/sofascore/team/${home.id}/image`}
-                alt={home.shortName}
-                className="w-5 h-5 object-contain"
-                onError={(e) => { e.target.style.display = "none"; }}
-              />
+              <Link href={`/team/${home.slug || "team"}/${home.id}`}>
+                <img
+                  src={`/api/sofascore/team/${home.id}/image`}
+                  alt={home.shortName}
+                  className="w-5 h-5 object-contain hover:scale-110 transition-transform"
+                  onError={(e) => { e.target.style.display = "none"; }}
+                />
+              </Link>
             )}
             <span className="bg-yellow-500 text-black text-xs font-bold px-1.5 py-0.5 rounded">
               {homeRating}
@@ -86,12 +89,14 @@ export default function SeasonStats({ event, homeStats, awayStats }) {
               {awayRating}
             </span>
             {away && (
-              <img
-                src={`/api/sofascore/team/${away.id}/image`}
-                alt={away.shortName}
-                className="w-5 h-5 object-contain"
-                onError={(e) => { e.target.style.display = "none"; }}
-              />
+              <Link href={`/team/${away.slug || "team"}/${away.id}`}>
+                <img
+                  src={`/api/sofascore/team/${away.id}/image`}
+                  alt={away.shortName}
+                  className="w-5 h-5 object-contain hover:scale-110 transition-transform"
+                  onError={(e) => { e.target.style.display = "none"; }}
+                />
+              </Link>
             )}
           </div>
         </div>
