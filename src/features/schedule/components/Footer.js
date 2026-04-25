@@ -15,6 +15,15 @@ const LEAGUE_LINKS = [
   { label: "الدوري المصري", href: "/league/egypt-premier-league" },
 ];
 
+const TEAM_LINKS = [
+  { label: "ريال مدريد", href: "/team/real-madrid/2829" },
+  { label: "برشلونة", href: "/team/barcelona/2817" },
+  { label: "مانشستر سيتي", href: "/team/manchester-city/17" },
+  { label: "بايرن ميونخ", href: "/team/bayern-munchen/2672" },
+  { label: "باريس سان جيرمان", href: "/team/paris-saint-germain/1644" },
+  { label: "ليفربول", href: "/team/liverpool/44" },
+];
+
 export default function Footer() {
   return (
     <footer className="bg-slate-950 border-t border-slate-800 pt-16 pb-8 transition-colors duration-300" dir="rtl">
@@ -47,15 +56,35 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Company links */}
-          <div className="min-w-[120px]">
-            <p className="font-semibold text-white mb-4">الشركة</p>
-            <ul className="space-y-3 text-sm text-slate-300">
-              <li><Link href="/about" className="hover:text-[#0aa674] transition-colors duration-300">عن التطبيق</Link></li>
-              <li><Link href="/privacy" className="hover:text-[#0aa674] transition-colors duration-300">الخصوصية</Link></li>
-              <li><Link href="/terms" className="hover:text-[#0aa674] transition-colors duration-300">الشروط</Link></li>
-              <li><Link href="/contact" className="hover:text-[#0aa674] transition-colors duration-300">اتصل بنا</Link></li>
-            </ul>
+          {/* Teams & Company wrapper for mobile side-by-side */}
+          <div className="flex gap-16 sm:gap-24 md:gap-12 w-full md:w-auto">
+            {/* ── Semantic Teams Navigation ── */}
+            <nav aria-label="أبرز الفرق" className="min-w-[100px]">
+              <p className="font-semibold text-white mb-4">الفرق</p>
+              <ul className="space-y-3 text-sm text-slate-300">
+                {TEAM_LINKS.map(({ label, href }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="hover:text-[#0aa674] transition-colors duration-300 block truncate"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Company links */}
+            <div className="min-w-[100px]">
+              <p className="font-semibold text-white mb-4">الشركة</p>
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li><Link href="/about" className="hover:text-[#0aa674] transition-colors duration-300">عن التطبيق</Link></li>
+                <li><Link href="/privacy" className="hover:text-[#0aa674] transition-colors duration-300">الخصوصية</Link></li>
+                <li><Link href="/terms" className="hover:text-[#0aa674] transition-colors duration-300">الشروط</Link></li>
+                <li><Link href="/contact" className="hover:text-[#0aa674] transition-colors duration-300">اتصل بنا</Link></li>
+              </ul>
+            </div>
           </div>
         </div>
 
