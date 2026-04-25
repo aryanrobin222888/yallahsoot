@@ -3,9 +3,9 @@ import SchedulePageV2 from "@/app/page";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "يلا شوت مباريات اليوم بث مباشر | Yallashoot Matches Today",
+  title: "يلا شوت مباريات اليوم بث مباشر | Yalla Shoot Matches Today",
   description:
-    "جدول مباريات اليوم بث مباشر عبر موقع يلا شوت الجديد. تابع أهم مباريات اليوم لحظة بلحظة مع القنوات الناقلة والمعلقين.",
+    "جدول مباريات اليوم بث مباشر عبر موقع يلا شوت. تابع أهم مباريات اليوم لحظة بلحظة مع القنوات الناقلة والمعلقين.",
   keywords: [
     "مباريات اليوم",
     "matches today",

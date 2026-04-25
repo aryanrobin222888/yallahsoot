@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: `https://yalashout.com/league/${slug}`,
-      siteName: "يلا شوت الجديد - Yallashoot",
+      siteName: "يلا شوت - Yalla Shoot",
       locale: "ar_AR",
       type: "website",
     },

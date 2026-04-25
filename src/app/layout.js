@@ -19,8 +19,8 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 export const metadata = {
   metadataBase: new URL("https://yalashout.com"),
   title: {
-    default: "يلا شوت الجديد | مباريات اليوم بث مباشر لايف | Yallashoot",
-    template: "%s | يلا شوت الجديد - Yallashoot",
+    default: "يلا شوت | مباريات اليوم بث مباشر لايف | Yalla Shoot",
+    template: "%s | يلا شوت - Yalla Shoot",
   },
   description:
     "تابع أحدث نتائج مباريات كرة القدم، البث المباشر، وجداول المباريات للدوريات العالمية والمحلية في Yallashoot.",

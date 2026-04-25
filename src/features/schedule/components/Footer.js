@@ -90,7 +90,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-slate-300 text-sm">
-            © {new Date().getFullYear()} Yallashoot — يلا شوت الجديد. جميع الحقوق محفوظة.
+            © {new Date().getFullYear()} Yalla Shoot — يلا شوت. جميع الحقوق محفوظة.
           </p>
 
           <div className="flex items-center gap-6">
