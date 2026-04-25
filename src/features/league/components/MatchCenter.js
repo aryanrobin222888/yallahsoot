@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Calendar, Clock } from "lucide-react";
 import Link from "next/link";
 import { generateMatchSlug } from "@/lib/matchSlug";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 // ─── Sub-components ────────────────────────────────────────────────────────────
 
@@ -66,8 +67,8 @@ function MatchCard({ event }) {
   const matchSlugPayload = {
     id: event.id,
     slug: event.slug,
-    home: { name: event.homeTeam?.name || event.homeTeam?.shortName },
-    away: { name: event.awayTeam?.name || event.awayTeam?.shortName }
+    home: { name: getArabicName(event.homeTeam?.name || event.homeTeam?.shortName, event.homeTeam?.fieldTranslations) },
+    away: { name: getArabicName(event.awayTeam?.name || event.awayTeam?.shortName, event.awayTeam?.fieldTranslations) }
   };
   const matchSlug = generateMatchSlug(matchSlugPayload);
 
@@ -103,7 +104,7 @@ function MatchCard({ event }) {
       {/* Home */}
       <TeamMini
         id={event.homeTeam?.id}
-        name={event.homeTeam?.shortName || event.homeTeam?.name}
+        name={getArabicName(event.homeTeam?.shortName || event.homeTeam?.name, event.homeTeam?.fieldTranslations)}
       />
 
       {/* Score or VS */}
@@ -134,7 +135,7 @@ function MatchCard({ event }) {
       {/* Away */}
       <TeamMini
         id={event.awayTeam?.id}
-        name={event.awayTeam?.shortName || event.awayTeam?.name}
+        name={getArabicName(event.awayTeam?.shortName || event.awayTeam?.name, event.awayTeam?.fieldTranslations)}
       />
     </Link>
   );

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 function InfoRow({ label, value }) {
   if (!value) return null;
@@ -56,10 +57,10 @@ function TransferCard({ type, transfer }) {
         onError={e => { e.target.src = "/api/placeholder/36/36"; }}
       />
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-bold text-white truncate">{player.name}</p>
-        <p className="text-xs text-slate-500 truncate">
-          {type === "in" ? "من" : "إلى"}: {team?.name || "—"}
-        </p>
+        <p className="text-sm font-bold text-white truncate">{getArabicName(player.name, player.fieldTranslations)}</p>
+        <span className="text-xs text-slate-400 truncate">
+          {type === "in" ? "من" : "إلى"}: {getArabicName(team?.name, team?.fieldTranslations) || "—"}
+        </span>
       </div>
       <div className="text-left shrink-0 space-y-0.5">
         {fee ? (
@@ -136,11 +137,11 @@ export default function TeamDetails({ teamId, team }) {
           <PanelHeader color="#38bdf8">معلومات النادي</PanelHeader>
           <div className="px-5 pb-2">
             <InfoRow label="تاريخ التأسيس" value={foundedYear} />
-            <InfoRow label="المدرب"         value={team.manager?.name} />
-            <InfoRow label="البلد"          value={team.country?.name} />
-            <InfoRow label="الملعب"         value={venue.name} />
-            <InfoRow label="طاقة الملعب"   value={venue.capacity ? Number(venue.capacity).toLocaleString("en-US") + " متفرج" : null} />
-            <InfoRow label="الدوري"         value={team.primaryUniqueTournament?.name} />
+            <InfoRow label="المدرب"         value={getArabicName(team.manager?.name, team.manager?.fieldTranslations)} />
+            <InfoRow label="البلد"          value={getArabicName(team.country?.name, team.country?.fieldTranslations)} />
+            <InfoRow label="الملعب"         value={getArabicName(venue.name, venue.fieldTranslations)} />
+            <InfoRow label="السعة"          value={venue.capacity?.toLocaleString()} />
+            <InfoRow label="الدوري"         value={getArabicName(team.primaryUniqueTournament?.name, team.primaryUniqueTournament?.fieldTranslations)} />
           </div>
         </div>
 
@@ -151,7 +152,7 @@ export default function TeamDetails({ teamId, team }) {
             <PanelHeader color="#fbbf24">الألقاب الكبرى</PanelHeader>
             <div className="px-5 pb-2">
               {trophies.map((t, i) => (
-                <TrophyCard key={i} name={t.uniqueTournament?.name || t.name} count={t.trophyCount || 1} />
+                <TrophyCard key={i} name={getArabicName(t.uniqueTournament?.name || t.name, t.uniqueTournament?.fieldTranslations || t.fieldTranslations)} count={t.trophyCount || 1} />
               ))}
             </div>
           </div>

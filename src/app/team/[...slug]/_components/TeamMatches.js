@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -107,7 +108,7 @@ function MatchRow({ event, highlightTeamId }) {
         <span className={`text-sm font-bold truncate text-left group-hover/home:text-sky-300 transition-colors ${
           isHomeTeam ? "text-white" : "text-slate-400"
         }`}>
-          {home?.shortName || home?.name}
+          {getArabicName(home?.shortName || home?.name, home?.fieldTranslations)}
         </span>
         <TeamLogo id={home?.id} name={home?.name} />
       </Link>
@@ -140,7 +141,7 @@ function MatchRow({ event, highlightTeamId }) {
         <span className={`text-sm font-bold truncate group-hover/away:text-sky-300 transition-colors ${
           isAwayTeam ? "text-white" : "text-slate-400"
         }`}>
-          {away?.shortName || away?.name}
+          {getArabicName(away?.shortName || away?.name, away?.fieldTranslations)}
         </span>
       </Link>
 

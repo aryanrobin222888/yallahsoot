@@ -1,4 +1,5 @@
 "use client";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 const POSITION_MAP = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
 
@@ -57,7 +58,7 @@ function PlayerDot({ player, side }) {
         </span>
       </div>
       <span className="text-[10px] text-slate-200 text-center leading-tight truncate w-full mt-1 drop-shadow-md">
-        {player.player.shortName}
+        {getArabicName(player.player.shortName || player.player.name, player.player.fieldTranslations)}
       </span>
     </div>
   );
@@ -78,7 +79,7 @@ export default function LineupsView({ data, event }) {
   if (!data?.home || !data?.away) {
     return (
       <div className="flex items-center justify-center py-12 text-slate-500 text-sm">
-        Lineups not available yet
+        التشكيلات غير متوفرة بعد
       </div>
     );
   }
@@ -89,8 +90,8 @@ export default function LineupsView({ data, event }) {
   const awayFormation = data.away.formation;
   const confirmed = data.confirmed;
 
-  const homeName = event?.homeTeam?.shortName || event?.homeTeam?.name || "Home";
-  const awayName = event?.awayTeam?.shortName || event?.awayTeam?.name || "Away";
+  const homeName = getArabicName(event?.homeTeam?.shortName || event?.homeTeam?.name || "Home", event?.homeTeam?.fieldTranslations);
+  const awayName = getArabicName(event?.awayTeam?.shortName || event?.awayTeam?.name || "Away", event?.awayTeam?.fieldTranslations);
   const homeRating = data.home.players
     .filter((p) => !p.substitute && p.avgRating)
     .reduce((sum, p, _, a) => sum + p.avgRating / a.length, 0);
@@ -107,7 +108,7 @@ export default function LineupsView({ data, event }) {
     <div className="px-4 py-4">
       {/* Header */}
       <h3 className="text-sm font-bold text-white mb-3">
-        {confirmed ? "Lineups" : "Possible lineups"}
+        {confirmed ? "التشكيلات الأساسية" : "التشكيلات المتوقعة"}
       </h3>
 
       {/* Team info row */}

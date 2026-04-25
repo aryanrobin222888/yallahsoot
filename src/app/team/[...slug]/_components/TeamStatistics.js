@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -135,7 +136,7 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
           >
             {tournaments.map(t => (
-              <option key={t.id} value={t.id} style={{ background: "#0f172a" }}>{t.name}</option>
+              <option key={t.id} value={t.id} style={{ background: "#0f172a" }}>{getArabicName(t.name, t.fieldTranslations)}</option>
             ))}
           </select>
         )}

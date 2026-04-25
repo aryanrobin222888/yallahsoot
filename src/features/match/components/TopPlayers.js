@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 const PAGE_SIZE = 5;
 
@@ -32,7 +33,7 @@ function PlayerRow({ rank, player, rating }) {
       />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-white truncate">
-          {player.name}
+          {getArabicName(player.name, player.fieldTranslations)}
         </p>
         <p className="text-xs text-slate-400">{posLabel}</p>
       </div>
@@ -127,7 +128,7 @@ export default function TopPlayers({ data }) {
   return (
     <div className="px-4 py-4 border-t border-slate-800/60">
       <h3 className="text-sm font-bold text-white text-center mb-3">
-        Top players
+        أفضل اللاعبين
       </h3>
       <div className="flex gap-4">
         <TopPlayersColumn players={homePlayers} label="Home" />

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -133,7 +134,7 @@ export default function TeamStandings({ teamId, primaryTournamentId }) {
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
           >
             {tournaments.map(t => (
-              <option key={t.id} value={t.id} style={{ background: "#0f172a" }}>{t.name}</option>
+              <option key={t.id} value={t.id} style={{ background: "#0f172a" }}>{getArabicName(t.name, t.fieldTranslations)}</option>
             ))}
           </select>
         )}
@@ -217,7 +218,7 @@ export default function TeamStandings({ teamId, primaryTournamentId }) {
                           <span className={`font-semibold truncate max-w-[130px] group-hover/teamlink:underline transition-colors ${
                             isCurrentTeam ? "text-sky-300" : "text-white hover:text-sky-300"
                           }`}>
-                            {row.team?.shortName || row.team?.name}
+                            {getArabicName(row.team?.shortName || row.team?.name, row.team?.fieldTranslations)}
                           </span>
                           {isCurrentTeam && (
                             <span className="text-[9px] font-black text-sky-400 bg-sky-400/10 px-1.5 py-0.5 rounded shrink-0">أنت</span>

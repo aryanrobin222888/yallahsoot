@@ -56,7 +56,7 @@ export default function PreMatchDetails({ eventId, activeTab }) {
                 <span className="w-4 h-4 rounded-full border border-slate-600 flex items-center justify-center text-[10px]">
                   i
                 </span>
-                Match &amp; player stats will appear once the match has kicked off
+                ستظهر إحصائيات المباراة واللاعبين بمجرد بدء المباراة
               </div>
             </div>
 

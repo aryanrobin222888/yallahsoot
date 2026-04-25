@@ -1,4 +1,5 @@
 "use client";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 function RatingBadge({ rating }) {
   const r = parseFloat(rating);
@@ -29,7 +30,7 @@ function PlayerRow({ entry, align }) {
         onError={(e) => { e.target.style.display = "none"; }}
       />
       <div className={`min-w-0 flex-1 ${align === "right" ? "text-right" : ""}`}>
-        <p className="text-sm font-semibold text-white truncate">{p.name}</p>
+        <p className="text-sm font-semibold text-white truncate">{getArabicName(p.name, p.fieldTranslations)}</p>
       </div>
       <RatingBadge rating={entry.value} />
     </div>
@@ -47,7 +48,7 @@ export default function HighestRatedPlayers({ data }) {
   return (
     <div className="px-4 py-4 border-t border-slate-800/60">
       <h3 className="text-sm font-bold text-white text-center mb-3">
-        Highest-rated players
+        أعلى اللاعبين تقييماً
       </h3>
       <div className="grid grid-cols-2 gap-4">
         <div>

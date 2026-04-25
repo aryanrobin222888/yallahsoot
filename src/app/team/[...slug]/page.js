@@ -4,6 +4,7 @@ import Link from "next/link";
 import TeamTabs from "./_components/TeamTabs";
 import Logo from "@/components/ui/Logo";
 import { ArrowLeft } from "lucide-react";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 export const dynamic = "force-dynamic";
 
@@ -23,9 +24,10 @@ export async function generateMetadata({ params }) {
   const id = Array.isArray(slug) ? slug[slug.length - 1] : slug;
   const team = await getTeamInfo(id);
   if (!team) return { title: "الفريق | يلا شوت" };
+  const teamName = getArabicName(team.name, team.fieldTranslations);
   return {
-    title: `${team.name} - إحصائيات واللاعبون | يلا شوت`,
-    description: `إحصائيات ${team.name} الموسم الحالي — اللاعبون، المباريات، الترتيب على يلا شوت.`,
+    title: `${teamName} - إحصائيات واللاعبون | يلا شوت`,
+    description: `إحصائيات ${teamName} الموسم الحالي — اللاعبون، المباريات، الترتيب على يلا شوت.`,
     alternates: { canonical: `https://yalashout.com/team/${team.slug}/${id}` },
   };
 }
@@ -71,7 +73,7 @@ export default async function TeamPage({ params }) {
           <nav className="flex items-center gap-2 text-xs text-slate-600 mb-7" aria-label="breadcrumb">
             <Link href="/" className="hover:text-slate-400 transition-colors">يلا شوت</Link>
             <span>›</span>
-            <span className="text-slate-400">{team.name}</span>
+            <span className="text-slate-400">{getArabicName(team.name, team.fieldTranslations)}</span>
           </nav>
 
           <div className="flex items-center gap-5 md:gap-8">
@@ -80,7 +82,7 @@ export default async function TeamPage({ params }) {
               style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
               <img
                 src={`/api/sofascore/team/${id}/image`}
-                alt={`شعار ${team.name}`}
+                alt={`شعار ${getArabicName(team.name, team.fieldTranslations)}`}
                 className="w-full h-full object-contain"
               />
             </div>
@@ -91,33 +93,33 @@ export default async function TeamPage({ params }) {
                 {team.country?.alpha2 && (
                   <img
                     src={`https://flagcdn.com/20x15/${team.country.alpha2.toLowerCase()}.png`}
-                    alt={team.country?.name || ""}
+                    alt={getArabicName(team.country?.name, team.country?.fieldTranslations) || ""}
                     width={20} height={15}
                     className="rounded-sm"
                   />
                 )}
-                <span className="text-slate-500 text-xs">{team.country?.name}</span>
+                <span className="text-slate-500 text-xs">{getArabicName(team.country?.name, team.country?.fieldTranslations)}</span>
                 {team.primaryUniqueTournament?.name && (
                   <>
                     <span className="text-slate-700">·</span>
-                    <span className="text-xs text-slate-500">{team.primaryUniqueTournament.name}</span>
+                    <span className="text-xs text-slate-500">{getArabicName(team.primaryUniqueTournament.name, team.primaryUniqueTournament.fieldTranslations)}</span>
                   </>
                 )}
               </div>
 
               <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight mb-3 truncate">
-                {team.name}
+                {getArabicName(team.name, team.fieldTranslations)}
               </h1>
 
               <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500">
                 {team.manager?.name && (
                   <span className="flex items-center gap-1.5">
-                    <span>👔</span> {team.manager.name}
+                    <span>👔</span> {getArabicName(team.manager.name, team.manager.fieldTranslations)}
                   </span>
                 )}
                 {team.venue?.name && (
                   <span className="flex items-center gap-1.5">
-                    <span>🏟️</span> {team.venue.name}
+                    <span>🏟️</span> {getArabicName(team.venue.name, team.venue.fieldTranslations)}
                   </span>
                 )}
               </div>

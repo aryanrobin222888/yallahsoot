@@ -31,7 +31,7 @@ export default function AttackMomentum({ data, event, incidents }) {
   return (
     <div className="px-4 py-4 border-t border-slate-800/60">
       <h3 className="text-base font-bold text-white text-center mb-6">
-        Attack Momentum
+        زخم الهجوم
       </h3>
       
       {/* Outer wrapper to place logos on the left and icons top/bottom */}

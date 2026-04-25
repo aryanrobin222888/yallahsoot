@@ -1,5 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 
 const POSITION_GROUPS = [
   { key: "G",  label: "حراس المرمى", icon: "🧤", color: "#fbbf24" },
@@ -87,7 +89,7 @@ function PlayerRow({ player: p, shirtNumber, position, status }) {
       {/* Name + meta */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-sm font-bold text-white truncate">{p.name}</span>
+          <span className="text-sm font-bold text-white truncate">{getArabicName(p.name, p.fieldTranslations)}</span>
           {badge && (
             <span
               className="text-[10px] font-black px-2 py-0.5 rounded-full"
@@ -102,7 +104,7 @@ function PlayerRow({ player: p, shirtNumber, position, status }) {
           {p.country?.alpha2 && (
             <span className="flex items-center gap-1 text-[10px] text-slate-600">
               <FlagIcon alpha2={p.country.alpha2} />
-              {p.country.name}
+              {getArabicName(p.country.name, p.country.fieldTranslations)}
             </span>
           )}
         </div>

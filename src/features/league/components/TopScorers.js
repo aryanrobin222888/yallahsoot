@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { getArabicName } from "@/features/schedule/utils/mappers";
 import { Trophy } from "lucide-react";
 
 function PlayerPhoto({ playerId, name }) {
@@ -105,13 +107,13 @@ export default function TopScorers({ scorers }) {
 
                 {/* Name + Team */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-white truncate leading-tight">
-                    {player?.shortName || player?.name}
-                  </p>
+                  <span className="font-bold text-[13px] text-white truncate max-w-[140px] group-hover:text-[#0aa674] transition-colors leading-tight">
+                    {getArabicName(player?.shortName || player?.name, player?.fieldTranslations)}
+                  </span>
                   <div className="flex items-center gap-1 mt-0.5">
                     <TeamBadge teamId={team?.id} name={team?.name} />
-                    <span className="text-xs text-slate-500 truncate">
-                      {team?.shortName || team?.name}
+                    <span className="text-[10px] text-slate-400 font-medium truncate max-w-[120px]">
+                      {getArabicName(team?.shortName || team?.name, team?.fieldTranslations)}
                     </span>
                   </div>
                 </div>

@@ -1,5 +1,10 @@
 export function getArabicName(original, translations) {
-  return translations?.nameTranslation?.ar || original;
+  let name = translations?.shortNameTranslation?.ar || translations?.nameTranslation?.ar || original;
+  if (typeof name === 'string') {
+    // Replace Arabic-Indic numbers with standard digits (0-9)
+    name = name.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  }
+  return name;
 }
 
 export const mapEventToMatch = (event, league, tournamentId, tournament) => {
