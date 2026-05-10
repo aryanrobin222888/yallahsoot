@@ -4,6 +4,7 @@ import LiveMatch from "@/models/LiveMatch";
 import { fetchSofaScoreEvents } from "@/lib/sofascore";
 import { generateMatchSlug } from "@/lib/matchSlug";
 import { pingGoogleIndexBatch } from "@/lib/googleIndexing";
+import { pingIndexNowBatch } from "@/lib/indexNow";
 
 export const dynamic = "force-dynamic";
 
@@ -118,13 +119,14 @@ export async function POST(req) {
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
 
-    // ── Ping Google Indexing API for each new match URL (fire-and-forget) ──
+    // ── Ping Google + Bing for each new match URL (fire-and-forget) ──────
     const urls = matches
       .filter((m) => m.id)
       .map((m) => `https://yalashout.com/match/${generateMatchSlug(m)}`);
 
-    // Don't await — runs in the background so the API response is instant
+    // Don't await — both run in the background so the API response is instant
     pingGoogleIndexBatch(urls).catch(() => {});
+    pingIndexNowBatch(urls).catch(() => {});
 
     return NextResponse.json({
       success: true,
