@@ -3,7 +3,7 @@ import ContactForm from "./ContactForm";
 export const metadata = {
   title: "تواصل معنا — يلا شوت",
   description:
-    "تواصل مع فريق يلا شوت (Yallashoot) لأي استفسار حول مباريات اليوم أو البث المباشر.",
+    "تواصل مع فريق يلا شوت (Yallashoot) لأي استفسار حول مباريات اليوم، البث المباشر، الإعلانات، أو الإبلاغ عن أي مشاكل تقنية تواجهك أثناء تصفح الموقع.",
   robots: {
     index: false,
     follow: true,
@@ -13,7 +13,7 @@ export const metadata = {
   },
   openGraph: {
     title: "تواصل معنا — يلا شوت",
-    description: "تواصل مع فريق يلا شوت لأي استفسار حول مباريات اليوم أو البث المباشر",
+    description: "تواصل مع فريق يلا شوت لأي استفسار حول مباريات اليوم، البث المباشر، الإعلانات، أو الإبلاغ عن أي مشاكل تقنية تواجهك أثناء تصفح الموقع.",
     url: "https://yalashout.com/contact",
     images: ["/og-image.jpg"],
     type: "website",
@@ -23,7 +23,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "تواصل معنا — يلا شوت",
-    description: "تواصل مع فريق يلا شوت لأي استفسار",
+    description: "تواصل مع فريق يلا شوت لأي استفسار حول مباريات اليوم، البث المباشر، أو الإعلانات.",
     images: ["/og-image.jpg"],
   },
 };

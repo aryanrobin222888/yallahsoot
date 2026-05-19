@@ -4,7 +4,7 @@ import Logo from "@/components/ui/Logo";
 
 export const metadata = {
   title: "الشروط والأحكام — يلا شوت",
-  description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت (Yallashoot). تعرف على سياسة الاستخدام وحقوق الملكية الفكرية.",
+  description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت (Yallashoot). تعرف على سياسة الاستخدام، حقوق الملكية الفكرية، والقواعد المنظمة لمتابعة مباريات اليوم والخدمات الرياضية.",
   robots: {
     index: false,
     follow: true,
@@ -14,7 +14,7 @@ export const metadata = {
   },
   openGraph: {
     title: "الشروط والأحكام — يلا شوت",
-    description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت",
+    description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت. تعرف على سياسة الاستخدام والقواعد المنظمة.",
     url: "https://yalashout.com/terms",
     images: ["/og-image.jpg"],
     type: "website",
@@ -24,7 +24,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "الشروط والأحكام — يلا شوت",
-    description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت",
+    description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت. تعرف على سياسة الاستخدام وحقوق الملكية.",
     images: ["/og-image.jpg"],
   },
 };

@@ -664,10 +664,10 @@ export default async function MatchPage({ params }) {
               // Fallback Boilerplate Text if AI Article is not generated
               <>
                 <h2 className="text-xl md:text-2xl font-bold text-white mb-4 border-b border-slate-700/50 pb-3">
-                  شاهد الان مباراة {home} و{away} بث مباشر
+                  يلا شوت بث مباشر الان — مشاهدة مباراة {home} و{away}
                 </h2>
                 <p className="text-base text-gray-400 mb-6">
-                  تترقب الجماهير مشاهدة مباراة {home} ضد {away} بث مباشر عبر موقع يلا شوت yalla shoot،
+                  تترقب الجماهير مشاهدة مباريات اليوم بث مباشر وخاصة مباراة {home} ضد {away} عبر موقع يلا شوت yalla shoot،
                   والتي تنطلق{match.time ? ` في تمام الساعة ${match.time}` : ""} ضمن منافسات{" "}
                   {leagueSlug ? (
                     <Link href={`/league/${leagueSlug}`} className="text-[#0aa674] font-bold hover:underline">
@@ -676,15 +676,15 @@ export default async function MatchPage({ params }) {
                   ) : (
                     <span className="text-[#0aa674] font-bold">{comp}</span>
                   )}
-                  . وتأتي هذه المواجهة الهامة في {match.venue || "الملعب الرسمي"}، حيث يسعى الفريقان لتحقيق نتيجة إيجابية لتعزيز موقفهما في البطولة.
+                  . وتأتي هذه المواجهة الهامة في {match.venue || "الملعب الرسمي"}، حيث يسعى الفريقان لتحقيق نتيجة إيجابية لتعزيز موقفهما في البطولة. تابع كوره لايف يلا شوت لتصلك جميع التحديثات.
                 </p>
 
                 <h3 className="text-lg font-bold text-white mb-3 mt-6">
                   كيفية المتابعة على يلا شوت
                 </h3>
                 <p className="text-base text-gray-400 mb-6">
-                  يوفر موقع يلا شوت تجربة بث مباشر خالية من التقطيع عبر سيرفرات متعددة تناسب مختلف سرعات الإنترنت (جودات 4K، FHD، HD، و SD).
-                  سواء كنت تتابع عبر هاتفك المحمول أو شاشة الحاسوب، تضمن لك منصتنا استقرار البث لمباراة {home} و{away} لكي لا تفوتك أي لقطة حاسمة.
+                  يوفر موقع يلا شوت لايف (yalla live) تجربة بث مباشر خالية من التقطيع عبر سيرفرات متعددة تناسب مختلف سرعات الإنترنت (جودات 4K، FHD، HD، و SD).
+                  سواء كنت تتابع عبر هاتفك المحمول أو شاشة الحاسوب، تضمن لك منصتنا استقرار البث لمباراة {home} و{away} عبر yalla tv لكي لا تفوتك أي لقطة حاسمة.
                 </p>
               </>
             )}

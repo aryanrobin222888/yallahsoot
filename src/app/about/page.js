@@ -4,13 +4,13 @@ import Logo from "@/components/ui/Logo";
 
 export const metadata = {
   title: "من نحن — يلا شوت",
-  description: "تعرف على فريق يلا شوت (Yallashoot) ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة رقمية متخصصة في جداول المباريات والنتائج المباشرة.",
+  description: "تعرف على فريق يلا شوت (Yallashoot) ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة رقمية متخصصة في تقديم جداول مباريات اليوم بث مباشر، النتائج المباشرة، وتغطية شاملة لكل الأحداث الرياضية.",
   alternates: {
     canonical: "https://yalashout.com/about",
   },
   openGraph: {
     title: "من نحن — يلا شوت",
-    description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي",
+    description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في مباريات اليوم بث مباشر.",
     url: "https://yalashout.com/about",
     images: ["/og-image.jpg"],
     type: "website",
@@ -20,7 +20,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "من نحن — يلا شوت",
-    description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي",
+    description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في مباريات اليوم.",
     images: ["/og-image.jpg"],
   },
 };

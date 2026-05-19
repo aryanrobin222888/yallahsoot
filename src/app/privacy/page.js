@@ -4,7 +4,7 @@ import Logo from "@/components/ui/Logo";
 
 export const metadata = {
   title: "سياسة الخصوصية — يلا شوت",
-  description: "سياسة الخصوصية الخاصة بموقع يلا شوت (Yallashoot). تعرف على كيفية جمع واستخدام وحماية معلوماتك.",
+  description: "سياسة الخصوصية الخاصة بموقع يلا شوت (Yallashoot). تعرف على كيفية جمع واستخدام وحماية معلوماتك الشخصية أثناء تصفح جداول مباريات اليوم ومتابعة الأخبار الرياضية الحصرية.",
   robots: {
     index: false,
     follow: true,
@@ -14,7 +14,7 @@ export const metadata = {
   },
   openGraph: {
     title: "سياسة الخصوصية — يلا شوت",
-    description: "سياسة الخصوصية الخاصة بموقع يلا شوت",
+    description: "سياسة الخصوصية الخاصة بموقع يلا شوت (Yallashoot). تعرف على كيفية حماية معلوماتك أثناء استخدام الموقع.",
     url: "https://yalashout.com/privacy",
     images: ["/og-image.jpg"],
     type: "website",
@@ -24,7 +24,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "سياسة الخصوصية — يلا شوت",
-    description: "سياسة الخصوصية الخاصة بموقع يلا شوت",
+    description: "سياسة الخصوصية الخاصة بموقع يلا شوت (Yallashoot). تعرف على كيفية حماية معلوماتك الشخصية.",
     images: ["/og-image.jpg"],
   },
 };
