@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
   const teamName = getArabicName(team.name, team.fieldTranslations);
   return {
     title: `${teamName} - إحصائيات واللاعبون | يلا شوت`,
-    description: `إحصائيات ${teamName} الموسم الحالي — اللاعبون، المباريات، الترتيب على يلا شوت.`,
+    description: `تابع آخر إحصائيات نادي ${teamName} في الموسم الحالي. تشكيلة اللاعبين، نتائج المباريات السابقة، مواعيد اللقاءات القادمة، وترتيب الفريق في الدوري بالتفصيل على يلا شوت.`,
     alternates: { canonical: `https://yalashout.com/team/${team.slug}/${id}` },
   };
 }

@@ -5,7 +5,7 @@ import WCSubNav from "./_components/WCSubNav";
 
 export const metadata = {
   title: "كأس العالم 2026 | يلا شوت",
-  description: "تغطية شاملة لبطولة كأس العالم 2026. جدول المباريات، المجموعات، الإحصائيات والأخبار.",
+  description: "تغطية حصرية وشاملة لبطولة كأس العالم 2026 على يلا شوت. تابع جدول المباريات، ترتيب المجموعات، إحصائيات اللاعبين، وآخر أخبار المونديال لحظة بلحظة وبث مباشر للمباريات.",
 };
 
 export default function WorldCupLayout({ children }) {

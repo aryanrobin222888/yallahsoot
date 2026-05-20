@@ -11,7 +11,7 @@
  * Bing IndexNow docs: https://www.bing.com/indexnow
  */
 
-const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "e360272852e2fefe9dca560c291738d3";
+const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "0a54166f64e0492eb7c27829b8dbfa76";
 const SITE_HOST = "yalashout.com";
 const BING_ENDPOINT = "https://www.bing.com/indexnow";
 

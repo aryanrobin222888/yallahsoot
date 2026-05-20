@@ -2,7 +2,7 @@ import WorldCupGroups from "../_components/WorldCupGroups";
 
 export const metadata = {
   title: "مجموعات كأس العالم 2026 | يلا شوت",
-  description: "ترتيب المجموعات الـ 12 في كأس العالم 2026. جدول الترتيب، النقاط، ومراكز التأهل.",
+  description: "جدول ترتيب مجموعات كأس العالم 2026 بالتفصيل. تابع نقاط المنتخبات، أهداف المواجهات، ترتيب المجموعات الـ 12، ومراكز التأهل للدور المقبل لحظة بلحظة على يلا شوت.",
 };
 
 export default function GroupsPage() {
