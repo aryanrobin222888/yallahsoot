@@ -2,6 +2,8 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import QueryProvider from "@/providers/QueryProvider";
 import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import RightSidebarAd from "@/components/RightSidebarAd";
+import BottomBannerAd from "@/components/BottomBannerAd";
 
 const cairo = Cairo({
   subsets: ["arabic"],
@@ -164,8 +166,21 @@ export default function RootLayout({ children }) {
       </head>
       <body style={{ backgroundColor: "#020617", color: "#f8fafc" }} suppressHydrationWarning>
             <QueryProvider>
-              {/* Content */}
-              <div className="relative z-10">{children}</div>
+              {/* Content and Sidebar Wrapper */}
+              <div className="relative z-10 min-h-screen flex flex-col">
+                <div className="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-6 flex gap-6 relative">
+                  {/* Main Content Column */}
+                  <div className="flex-1 min-w-0">
+                    {children}
+                  </div>
+
+                  {/* Sticky Right Sidebar Ad (Melbet) */}
+                  <RightSidebarAd />
+                </div>
+              </div>
+
+              {/* Sticky Bottom Banner Ad (1xBet) */}
+              <BottomBannerAd />
 
               {/* Toast */}
               <Toaster
