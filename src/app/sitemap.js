@@ -1,6 +1,7 @@
 import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
 import WCArticle from "@/models/WCArticle";
+import Article from "@/models/Article";
 import { generateMatchSlug } from "@/lib/matchSlug";
 import { TOURNAMENT_MAP } from "@/lib/tournamentConfig";
 
@@ -82,18 +83,39 @@ export default async function sitemap() {
       priority: 0.9,
     }));
 
+    // ── AI Match Articles ──────────────────────────────────────────────────
+    // Fetch all published articles to ensure matches with articles are always in sitemap
+    const articles = await Article.find({ status: "PUBLISHED" })
+      .select("matchId updatedAt createdAt")
+      .lean();
+    
+    const articleMatchMap = new Map();
+    articles.forEach((a) => {
+      if (a.matchId) {
+        articleMatchMap.set(String(a.matchId), a.updatedAt || a.createdAt);
+      }
+    });
+
     // ── Match Pages ──────────────────────────────────────────────────────────
     const liveMatches = await LiveMatch.find({}).lean();
 
-    // Collect unique slugs with their associated date
+    // Collect unique slugs with their associated date and status
     const matchEntries = new Map();
     liveMatches.forEach((record) => {
       record.matches.forEach((match) => {
         if (match.id) {
           const slug = generateMatchSlug(match);
+          const matchIdStr = String(match.id);
+          
+          const statusLower = String(match.status || "").toLowerCase();
+          const isFinished = ["ended", "finished", "ft", "aet", "pen", "match finished"].includes(statusLower);
+          const dateVal = record.date || match.startTime || null;
+
           if (!matchEntries.has(slug)) {
             matchEntries.set(slug, {
-              date: record.date || match.startTime || null,
+              id: matchIdStr,
+              date: dateVal,
+              isFinished,
             });
           }
         }
@@ -105,16 +127,31 @@ export default async function sitemap() {
     dynamicRoutes = Array.from(matchEntries.entries())
       .map(([slug, info]) => {
         const matchDate = info.date ? new Date(info.date) : now;
-        return { slug, matchDate };
+        const hasArticle = articleMatchMap.has(info.id);
+        const shouldInclude = 
+          matchDate >= threeDaysAgo || 
+          !info.isFinished || 
+          hasArticle;
+
+        return { slug, matchDate, hasArticle, shouldInclude, info };
       })
-      .filter(({ matchDate }) => matchDate >= threeDaysAgo)
-      .map(({ slug, matchDate }) => {
+      .filter(({ shouldInclude }) => shouldInclude)
+      .map(({ slug, matchDate, hasArticle, info }) => {
         const isPastMatch = matchDate < now;
+        
+        let lastMod = matchDate;
+        if (hasArticle) {
+          const articleUpdateDate = articleMatchMap.get(info.id);
+          if (articleUpdateDate && new Date(articleUpdateDate) > matchDate) {
+            lastMod = new Date(articleUpdateDate);
+          }
+        }
+
         return {
           url: `${baseUrl}/match/${slug}`,
-          lastModified: matchDate,
-          changeFrequency: isPastMatch ? "never" : "daily",
-          priority: isPastMatch ? 0.3 : 0.8,
+          lastModified: lastMod,
+          changeFrequency: isPastMatch ? (hasArticle ? "weekly" : "never") : "always",
+          priority: hasArticle ? 0.9 : (isPastMatch ? 0.3 : 0.8),
         };
       });
   } catch (error) {
