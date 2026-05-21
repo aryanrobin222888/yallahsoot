@@ -7,7 +7,7 @@ export default function MatchStatus({
   startTime,
   matchTime,
   matchDate,
-  duration = 120,
+  duration = 240,
   status,
 }) {
   const [timeLeft, setTimeLeft] = useState("");

@@ -33,7 +33,7 @@ export default function MatchRow({
       }
 
       if (!isNaN(start.getTime())) {
-         const duration = 120; // default duration in minutes
+         const duration = 240; // default duration in minutes (4 hours fallback)
          const end = new Date(start.getTime() + duration * 60 * 1000);
          
          if (now >= start && now <= end) {
