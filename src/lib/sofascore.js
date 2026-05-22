@@ -1,4 +1,6 @@
 import axios from "axios";
+import connectDB from "./db";
+import SofaCache from "@/models/SofaCache";
 
 // Webshare IP list to rotate through if Cloudflare blocks one
 const proxyList = [
@@ -113,51 +115,179 @@ const SOFA_HEADERS = {
 };
 
 /**
- * Generic fetch from SofaScore through rotating proxies.
+ * Utility to calculate Time-To-Live (TTL) in seconds based on SofaScore URL.
+ */
+function getCacheTTL(url) {
+  // 1. Scheduled events
+  if (url.includes('/scheduled-events/')) {
+    const parts = url.split('/');
+    const dateStr = parts[parts.length - 1]; // YYYY-MM-DD
+    const todayStr = new Date().toISOString().split('T')[0];
+    if (dateStr === todayStr) {
+      return 60; // 1 minute for today's live matches
+    } else if (dateStr < todayStr) {
+      return 86400 * 7; // 7 days for past finished matches
+    } else {
+      return 7200; // 2 hours for future matches
+    }
+  }
+
+  // 2. Images (players, teams, tournaments)
+  if (url.includes('/image')) {
+    return 86400 * 30; // 30 days for images
+  }
+
+  // 3. Standings / Groups
+  if (url.includes('/standings')) {
+    return 600; // 10 minutes for standings/groups
+  }
+
+  // 4. Team/player details, rosters, trophies, transfers, tournaments list
+  if (
+    url.includes('/details') || 
+    url.includes('/trophies') || 
+    url.includes('/transfers') || 
+    url.includes('/players') || 
+    url.includes('/unique-tournaments') ||
+    url.includes('/seasons')
+  ) {
+    return 43200; // 12 hours
+  }
+
+  // 5. Default fallback
+  return 300; // 5 minutes
+}
+
+/**
+ * Raw proxy-racing fetch from SofaScore without database caching.
+ * Races parallel batches of 8 proxies to maximize success rates.
+ */
+async function fetchFromSofaScoreRaw(url, opts, proxyUser, proxyPass) {
+  const responseType = opts.responseType || "json";
+  const shuffled = [...proxyList].sort(() => 0.5 - Math.random());
+  
+  const batchSize = 8;
+  const maxBatches = Math.ceil(shuffled.length / batchSize);
+  let lastError = null;
+  let is404 = false;
+
+  for (let i = 0; i < maxBatches; i++) {
+    const startIdx = i * batchSize;
+    const batchProxies = shuffled.slice(startIdx, startIdx + batchSize);
+    
+    const controllers = [];
+    const promises = batchProxies.map((proxy) => {
+      const controller = new AbortController();
+      controllers.push(controller);
+
+      const proxyConfig = {
+        protocol: "http",
+        host: proxy.host,
+        port: parseInt(proxy.port, 10),
+        auth: { username: proxyUser, password: proxyPass },
+      };
+
+      return (async () => {
+        try {
+          const response = await axios.get(url, {
+            proxy: proxyConfig,
+            headers: SOFA_HEADERS,
+            timeout: 5000,
+            responseType,
+            signal: controller.signal,
+          });
+
+          // Cancel all other requests in this batch
+          controllers.forEach((c) => {
+            if (c !== controller) c.abort();
+          });
+
+          return {
+            data: response.data,
+            contentType: response.headers["content-type"] || "application/json",
+          };
+        } catch (err) {
+          if (err.name === 'CanceledError' || axios.isCancel(err)) {
+            throw new Error("Aborted");
+          }
+          if (err.response?.status === 404) {
+            is404 = true;
+            controllers.forEach((c) => c.abort());
+            throw new Error("404 Not Found from SofaScore API");
+          }
+          throw err;
+        }
+      })();
+    });
+
+    try {
+      return await Promise.any(promises);
+    } catch (err) {
+      if (is404) {
+        throw new Error("404 Not Found from SofaScore API");
+      }
+      lastError = err;
+      console.log(`[SofaScore Proxy] Batch ${i + 1}/${maxBatches} failed. Trying next batch...`);
+    }
+  }
+
+  throw new Error(lastError?.message || "All proxies failed");
+}
+
+/**
+ * Generic fetch from SofaScore with database caching and proxy batch racing.
  * @param {string} url - Full SofaScore API URL
  * @param {object} opts - { responseType: 'json' | 'arraybuffer' }
  * @returns {Promise<{data: any, contentType: string}>}
  */
 export async function fetchFromSofaScore(url, opts = {}) {
-  const proxyUser = process.env.PROXY_USER;
-  const proxyPass = process.env.PROXY_PASS;
-  const responseType = opts.responseType || "json";
-
-  let lastError = null;
-
-  for (const proxy of proxyList) {
-    const proxyConfig = {
-      protocol: "http",
-      host: proxy.host,
-      port: parseInt(proxy.port, 10),
-      auth: { username: proxyUser, password: proxyPass },
-    };
-
-    try {
-      const response = await axios.get(url, {
-        proxy: proxyConfig,
-        headers: SOFA_HEADERS,
-        timeout: 10000,
-        responseType,
-      });
-
-      return {
-        data: response.data,
-        contentType: response.headers["content-type"] || "application/json",
-      };
-    } catch (err) {
-      lastError = err;
-      console.log(
-        `[SofaScore] Failed ${proxy.host} → ${url} (${err.response?.status || err.message})`
-      );
-      // If it's explicitly a 404 Not Found, don't try other proxies. It means the data simply doesn't exist yet (e.g. no events scheduled).
-      if (err.response?.status === 404) {
-        throw new Error("404 Not Found from SofaScore API");
+  // 1. Try to read from MongoDB cache first
+  try {
+    await connectDB();
+    const cached = await SofaCache.findOne({ url });
+    if (cached) {
+      if (new Date() < new Date(cached.expiresAt)) {
+        let returnData = cached.data;
+        if (cached.dataType === 'binary' && cached.data) {
+          returnData = Buffer.isBuffer(cached.data) ? cached.data : Buffer.from(cached.data);
+        }
+        return {
+          data: returnData,
+          contentType: cached.contentType,
+          fromCache: true
+        };
       }
     }
+  } catch (dbErr) {
+    console.error("[SofaScore Cache Read Error]", dbErr.message);
   }
 
-  throw new Error(lastError?.message || "All proxies failed");
+  // 2. Fetch using proxy batch racing on cache miss
+  const proxyUser = process.env.PROXY_USER;
+  const proxyPass = process.env.PROXY_PASS;
+  const result = await fetchFromSofaScoreRaw(url, opts, proxyUser, proxyPass);
+
+  // 3. Write new data to MongoDB cache
+  try {
+    const ttlSeconds = getCacheTTL(url);
+    const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
+    const dataType = Buffer.isBuffer(result.data) || opts.responseType === 'arraybuffer' ? 'binary' : 'json';
+
+    await SofaCache.findOneAndUpdate(
+      { url },
+      {
+        data: result.data,
+        dataType,
+        contentType: result.contentType,
+        expiresAt
+      },
+      { upsert: true }
+    );
+  } catch (dbErr) {
+    console.error("[SofaScore Cache Write Error]", dbErr.message);
+  }
+
+  return result;
 }
 
 // ─── Scheduled Events (existing) ──────────────────────────────────────────────
