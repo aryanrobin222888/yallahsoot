@@ -4,7 +4,10 @@ import QueryProvider from "@/providers/QueryProvider";
 import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import LeftSidebarAds from "@/components/LeftSidebarAds";
 import RightSidebarAds from "@/components/RightSidebarAds";
-import BottomBannerAd from "@/components/BottomBannerAd";
+import Script from "next/script";
+import CappedPopunder from "@/components/CappedPopunder";
+
+
 
 const cairo = Cairo({
   subsets: ["arabic"],
@@ -138,6 +141,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} ${ibmPlexSansArabic.variable}`} suppressHydrationWarning>
       <head>
+        {/* Clickadu Domain Verification */}
+        <meta name="clckd" content="2ea6cd5ea9214fdfa76c3e1bdf4c2e86" />
         {/* Google tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0CR319JR3"></script>
         <script
@@ -164,9 +169,38 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        {/* Monetag Service Worker Registration Script (Push Notifications & Vignettes) */}
+        {process.env.NEXT_PUBLIC_MONETAG_SW_ZONE_ID && process.env.NEXT_PUBLIC_MONETAG_SW_DOMAIN && (
+          <Script
+            id="monetag-push-sw"
+            src={`https://${process.env.NEXT_PUBLIC_MONETAG_SW_DOMAIN}/act/files/micro.tag.min.js?z=${process.env.NEXT_PUBLIC_MONETAG_SW_ZONE_ID}`}
+            data-zone={process.env.NEXT_PUBLIC_MONETAG_SW_ZONE_ID}
+            strategy="afterInteractive"
+          />
+        )}
+        {/* Monetag Standalone Vignette Banner (Beautiful tag) */}
+        {process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_ZONE_ID && process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_DOMAIN && (
+          <Script
+            id="monetag-vignette"
+            src={`https://${process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_DOMAIN}/vignette.min.js`}
+            data-zone={process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_ZONE_ID}
+            strategy="afterInteractive"
+          />
+        )}
+        {/* Monetag Standalone In-Page Push (Fair tag / Lucky tag) */}
+        {process.env.NEXT_PUBLIC_MONETAG_INPAGE_PUSH_ZONE_ID && process.env.NEXT_PUBLIC_MONETAG_INPAGE_PUSH_DOMAIN && (
+          <Script
+            id="monetag-inpage-push"
+            src={`https://${process.env.NEXT_PUBLIC_MONETAG_INPAGE_PUSH_DOMAIN}/tag.min.js`}
+            data-zone={process.env.NEXT_PUBLIC_MONETAG_INPAGE_PUSH_ZONE_ID}
+            strategy="afterInteractive"
+          />
+        )}
       </head>
       <body style={{ backgroundColor: "#020617", color: "#f8fafc" }} suppressHydrationWarning>
             <QueryProvider>
+              {/* Capped Popunder Loader (Runs once per user per 24h) */}
+              <CappedPopunder />
               {/* Content and Sidebar Wrapper */}
               <div className="relative z-10 min-h-screen flex flex-col">
                 <div className="flex-1 w-full max-w-[1600px] mx-auto px-4 md:px-6 flex gap-6 relative">
@@ -182,9 +216,6 @@ export default function RootLayout({ children }) {
                   <RightSidebarAds />
                 </div>
               </div>
-
-              {/* Sticky Bottom Banner Ad (1xBet) */}
-              <BottomBannerAd />
 
               {/* Toast */}
               <Toaster
