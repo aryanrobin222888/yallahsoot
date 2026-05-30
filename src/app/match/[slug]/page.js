@@ -633,6 +633,7 @@ export default async function MatchPage({ params }) {
                 isLive={isLive}
                 matchTime={match.time}
                 matchStartTime={match.startTime}
+                hasStreamUrl={!!match.streamUrl && match.streamUrl.trim() !== "" && match.streamUrl !== "غير محدد"}
               />
             </div>
           </div>

@@ -4,12 +4,12 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { Tv } from "lucide-react";
 
-const ENABLE_BEFORE_MINUTES = 30; // Button becomes enabled 30min before kickoff
+const ENABLE_BEFORE_MINUTES = 120; // Button becomes enabled 120min (2 hours) before kickoff
 
 /**
  * Calculates seconds remaining until the button should be enabled.
- * Button is enabled 30 minutes before match start time.
- * Returns 0 if already within the 30-min window or match has started.
+ * Button is enabled 120 minutes before match start time.
+ * Returns 0 if already within the 120-min window or match has started.
  */
 function getSecondsUntilEnable(matchTime, matchStartTime) {
   const now = new Date();
@@ -28,22 +28,27 @@ function getSecondsUntilEnable(matchTime, matchStartTime) {
   // If we still can't determine the start time, enable immediately
   if (!start || isNaN(start.getTime())) return 0;
 
-  // enableTime = matchStart - 30 minutes
+  // enableTime = matchStart - 120 minutes
   const enableTime = new Date(start.getTime() - ENABLE_BEFORE_MINUTES * 60 * 1000);
   const diff = Math.floor((enableTime - now) / 1000);
 
   return diff > 0 ? diff : 0;
 }
 
-export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTime, matchStartTime }) {
+export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTime, matchStartTime, hasStreamUrl }) {
   const [secondsLeft, setSecondsLeft] = useState(() =>
     getSecondsUntilEnable(matchTime, matchStartTime)
   );
   const [isReady, setIsReady] = useState(() =>
-    getSecondsUntilEnable(matchTime, matchStartTime) === 0
+    hasStreamUrl ? true : getSecondsUntilEnable(matchTime, matchStartTime) === 0
   );
 
   useEffect(() => {
+    if (hasStreamUrl) {
+      setIsReady(true);
+      return;
+    }
+
     if (isFinished || isReady) return;
 
     const timer = setInterval(() => {
@@ -58,7 +63,7 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isFinished, isReady]);
+  }, [isFinished, isReady, hasStreamUrl]);
 
   const formatTime = useCallback((totalSeconds) => {
     const hours = Math.floor(totalSeconds / 3600);
