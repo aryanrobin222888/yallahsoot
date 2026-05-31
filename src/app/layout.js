@@ -169,24 +169,6 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        {/* Monetag Service Worker Registration Script (Push Notifications & Vignettes) */}
-        {process.env.NEXT_PUBLIC_MONETAG_SW_ZONE_ID && process.env.NEXT_PUBLIC_MONETAG_SW_DOMAIN && (
-          <Script
-            id="monetag-push-sw"
-            src={`https://${process.env.NEXT_PUBLIC_MONETAG_SW_DOMAIN}/act/files/micro.tag.min.js?z=${process.env.NEXT_PUBLIC_MONETAG_SW_ZONE_ID}`}
-            data-zone={process.env.NEXT_PUBLIC_MONETAG_SW_ZONE_ID}
-            strategy="afterInteractive"
-          />
-        )}
-        {/* Monetag Standalone Vignette Banner (Beautiful tag) */}
-        {process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_ZONE_ID && process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_DOMAIN && (
-          <Script
-            id="monetag-vignette"
-            src={`https://${process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_DOMAIN}/vignette.min.js`}
-            data-zone={process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_ZONE_ID}
-            strategy="afterInteractive"
-          />
-        )}
       </head>
       <body style={{ backgroundColor: "#020617", color: "#f8fafc" }} suppressHydrationWarning>
             <QueryProvider>
