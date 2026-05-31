@@ -187,15 +187,6 @@ export default function RootLayout({ children }) {
             strategy="afterInteractive"
           />
         )}
-        {/* Monetag Standalone In-Page Push (Fair tag / Lucky tag) */}
-        {process.env.NEXT_PUBLIC_MONETAG_INPAGE_PUSH_ZONE_ID && process.env.NEXT_PUBLIC_MONETAG_INPAGE_PUSH_DOMAIN && (
-          <Script
-            id="monetag-inpage-push"
-            src={`https://${process.env.NEXT_PUBLIC_MONETAG_INPAGE_PUSH_DOMAIN}/tag.min.js`}
-            data-zone={process.env.NEXT_PUBLIC_MONETAG_INPAGE_PUSH_ZONE_ID}
-            strategy="afterInteractive"
-          />
-        )}
       </head>
       <body style={{ backgroundColor: "#020617", color: "#f8fafc" }} suppressHydrationWarning>
             <QueryProvider>
