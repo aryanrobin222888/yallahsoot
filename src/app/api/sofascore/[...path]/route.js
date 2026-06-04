@@ -3,25 +3,68 @@ import { fetchFromSofaScore } from "@/lib/sofascore";
 
 export const dynamic = "force-dynamic";
 
+// ─── Internal Ecosystem Config ────────────────────────────────────────────────
+const INTERNAL_SECRET = process.env.INTERNAL_API_SECRET;
+const ALLOWED_ORIGINS = [
+  "https://kooralive-stream.online",
+  "https://www.kooralive-stream.online",
+  "https://goolza.com",
+  "https://www.goolza.com",
+  "https://www.chofmatch.live",
+  "https://chofmatch.live",
+];
+
+function getCorsHeaders(origin) {
+  const isAllowed = ALLOWED_ORIGINS.includes(origin || "");
+  return {
+    "Access-Control-Allow-Origin": isAllowed ? origin : "https://yalashout.com",
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, x-internal-secret",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+// Preflight handler (required for cross-origin requests)
+export async function OPTIONS(req) {
+  const origin = req.headers.get("origin") || "";
+  return new NextResponse(null, {
+    status: 204,
+    headers: getCorsHeaders(origin),
+  });
+}
+
 // In-memory cache for proxied requests (2 min TTL)
 const proxyCache = new Map();
 const CACHE_TTL = 120 * 1000;
 
 export async function GET(req, { params }) {
+  const origin = req.headers.get("origin") || "";
+  const corsHeaders = getCorsHeaders(origin);
+
   try {
     const { path } = await params;
     const pathStr = Array.isArray(path) ? path.join("/") : path;
     const sofaUrl = `https://api.sofascore.com/api/v1/${pathStr}`;
 
-    // Check if this is an image request
-    const isImage = pathStr.includes("/image");
+    // ── Secret validation: only reject if secret is PRESENT but WRONG ─────────
+    // (yallashoot's own frontend never sends the header, so this doesn't block it)
+    const incomingSecret = req.headers.get("x-internal-secret");
+    if (incomingSecret && INTERNAL_SECRET && incomingSecret !== INTERNAL_SECRET) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401, headers: corsHeaders }
+      );
+    }
 
-    // Check cache (skip for images — they're large)
+    const isImage = pathStr.includes("/image") || pathStr.endsWith("/logo");
+
+    // Check memory cache (skip for binary image streams)
     if (!isImage) {
       const now = Date.now();
       const cached = proxyCache.get(pathStr);
       if (cached && now - cached.timestamp < CACHE_TTL) {
-        return NextResponse.json(cached.data);
+        return NextResponse.json(cached.data, { headers: corsHeaders });
       }
     }
 
@@ -32,6 +75,7 @@ export async function GET(req, { params }) {
     if (isImage) {
       return new NextResponse(Buffer.from(data), {
         headers: {
+          ...corsHeaders,
           "Content-Type": contentType || "image/png",
           "Cache-Control": "public, max-age=86400",
         },
@@ -42,13 +86,16 @@ export async function GET(req, { params }) {
     proxyCache.set(pathStr, { timestamp: Date.now(), data });
 
     return NextResponse.json(data, {
-      headers: { "Cache-Control": "public, max-age=120" },
+      headers: {
+        ...corsHeaders,
+        "Cache-Control": "public, max-age=120",
+      },
     });
   } catch (error) {
     console.error("[SofaScore Proxy]", error.message);
     return NextResponse.json(
       { error: "Failed to fetch from SofaScore" },
-      { status: 502 }
+      { status: 502, headers: corsHeaders }
     );
   }
 }
