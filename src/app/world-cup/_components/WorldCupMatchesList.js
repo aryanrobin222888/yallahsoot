@@ -6,6 +6,7 @@ import { format, isSameDay } from "date-fns";
 import { arEG } from "date-fns/locale";
 import WCDatePicker from "./WCDatePicker";
 import { getArabicTeamName } from "@/lib/teamTranslations";
+import { generateMatchSlug } from "@/lib/matchSlug";
 
 export default function WorldCupMatchesList({ tournamentId = 16, seasonId = 58210 }) {
   const [events, setEvents] = useState([]);
@@ -284,8 +285,15 @@ export default function WorldCupMatchesList({ tournamentId = 16, seasonId = 5821
                         else if (event.roundInfo.round) roundLabel = `الجولة ${event.roundInfo.round}`;
                      }
 
+                     const matchSlug = generateMatchSlug({
+                       id: event.id,
+                       slug: event.slug,
+                       home: { name: event.homeTeam?.name },
+                       away: { name: event.awayTeam?.name }
+                     });
+
                      return (
-                       <Link href={`/match/${event.slug || event.id}`} key={event.id} className="block group">
+                       <Link href={`/match/${matchSlug}`} key={event.id} className="block group">
                          <div className={`bg-[#0b101c] border rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 relative ${isLive ? 'border-amber-500/30 hover:border-amber-500/60' : 'border-white/5 hover:border-white/20 hover:scale-[1.01]'}`}>
                            
                            {/* Match Info Header */}
