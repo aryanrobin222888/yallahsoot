@@ -551,36 +551,36 @@ export default async function MatchPage({ params }) {
         </div>
 
         {/* ── Score Card ── */}
-        <div className="bg-[#1e293b] rounded-2xl border border-slate-800 shadow-sm p-6 md:p-8 transition-colors duration-300">
-          <div className="flex items-center justify-between gap-4">
+        <div className="bg-[#1e293b] rounded-2xl border border-slate-800 shadow-sm p-4 sm:p-6 md:p-8 transition-colors duration-300">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
             {/* Home */}
             <Link
               href={match.home?.id ? `/team/${match.home?.slug || "team"}/${match.home?.id}` : "#"}
-              className="flex flex-col items-center gap-3 flex-1 group"
+              className="flex flex-col items-center gap-2 sm:gap-3 flex-1 group min-w-0"
             >
-              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+              <div className="relative w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-1.5 sm:p-2 shadow-sm overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-110 flex-shrink-0">
                 <TeamLogo
                   src={match.home?.logo}
                   alt={`شعار ${home} - بث مباشر مباراة اليوم عبر يلا شوت`}
                   size={80}
-                  className="w-full h-full p-2"
+                  className="w-full h-full p-1 sm:p-2"
                 />
               </div>
-              <span className="font-bold text-sm md:text-base text-center text-white transition-colors duration-300 group-hover:text-sky-400">{home}</span>
+              <span className="font-bold text-xs sm:text-sm md:text-base text-center text-white transition-colors duration-300 group-hover:text-sky-400 truncate w-full px-1">{home}</span>
             </Link>
 
             {/* Score / VS */}
-            <div className="flex flex-col items-center gap-1 shrink-0">
+            <div className="flex flex-col items-center gap-1 shrink-0 px-1">
               {isLive || isFinished ? (
-                <div className="flex items-center gap-3">
-                  <span className="text-4xl font-black text-white">{match.home?.score ?? 0}</span>
-                  <span className="text-2xl text-slate-400">-</span>
-                  <span className="text-4xl font-black text-white">{match.away?.score ?? 0}</span>
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white tabular-nums">{match.home?.score ?? 0}</span>
+                  <span className="text-lg sm:text-2xl text-slate-400">-</span>
+                  <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white tabular-nums">{match.away?.score ?? 0}</span>
                 </div>
               ) : (
-                <span className="text-3xl font-black text-white">VS</span>
+                <span className="text-xl sm:text-2xl md:text-3xl font-black text-white">VS</span>
               )}
-              <span className="text-xs text-slate-300 font-medium text-center px-2">
+              <span className="text-[10px] sm:text-xs text-slate-300 font-medium text-center px-1">
                 {comp.length > 20 ? `${comp.substring(0, 15)}` : comp}
               </span>
             </div>
@@ -588,17 +588,17 @@ export default async function MatchPage({ params }) {
             {/* Away */}
             <Link
               href={match.away?.id ? `/team/${match.away?.slug || "team"}/${match.away?.id}` : "#"}
-              className="flex flex-col items-center gap-3 flex-1 group"
+              className="flex flex-col items-center gap-2 sm:gap-3 flex-1 group min-w-0"
             >
-              <div className="relative w-16 h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-2 shadow-sm overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+              <div className="relative w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-slate-800 rounded-full border border-slate-700 p-1.5 sm:p-2 shadow-sm overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-110 flex-shrink-0">
                 <TeamLogo
                   src={match.away?.logo}
                   alt={`شعار ${away} - بث مباشر مباراة اليوم عبر يلا شوت`}
                   size={80}
-                  className="w-full h-full p-2"
+                  className="w-full h-full p-1 sm:p-2"
                 />
               </div>
-              <span className="font-bold text-sm md:text-base text-center text-white transition-colors duration-300 group-hover:text-sky-400">{away}</span>
+              <span className="font-bold text-xs sm:text-sm md:text-base text-center text-white transition-colors duration-300 group-hover:text-sky-400 truncate w-full px-1">{away}</span>
             </Link>
           </div>
         </div>
@@ -608,7 +608,7 @@ export default async function MatchPage({ params }) {
           {/* Animated background glow */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#0aa67420_0%,_transparent_70%)] pointer-events-none" />
 
-          <div className="aspect-video flex flex-col items-center justify-center gap-8 px-6 relative">
+          <div className="py-8 sm:py-12 md:py-0 md:aspect-video flex flex-col items-center justify-center gap-6 sm:gap-8 px-4 sm:px-6 relative">
 
             {/* LIVE badge */}
             {isLive && (
