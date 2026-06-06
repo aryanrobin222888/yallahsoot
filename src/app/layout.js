@@ -6,6 +6,7 @@ import LeftSidebarAds from "@/components/LeftSidebarAds";
 import RightSidebarAds from "@/components/RightSidebarAds";
 import Script from "next/script";
 import CappedPopunder from "@/components/CappedPopunder";
+import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 
 
 
@@ -24,6 +25,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 
 export const metadata = {
   metadataBase: new URL("https://yalashout.com"),
+  manifest: "/manifest.json",
   title: {
     default: "يلا شوت | مباريات اليوم بث مباشر لايف | Yalla Shoot",
     template: "%s | يلا شوت - Yalla Shoot",
@@ -196,6 +198,8 @@ export default function RootLayout({ children }) {
                 richColors
                 closeButton
               />
+              {/* PWA Install Prompt */}
+              <PWAInstallPrompt />
             </QueryProvider>
       </body>
     </html>
