@@ -120,7 +120,9 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
   }, [teamId, selectedTid, selectedSid]);
 
   const s = stats || {};
-  const rating = s.rating ? Number(s.rating).toFixed(2) : null;
+  const rating = s.avgRating ? Number(s.avgRating).toFixed(2) : null;
+  const goalsPerGame = s.goalsScored != null && s.matches ? (s.goalsScored / s.matches).toFixed(2) : null;
+  const dribblesPct = s.dribbleAttempts ? (s.successfulDribbles / s.dribbleAttempts) * 100 : 0;
 
   return (
     <div className="space-y-6">
@@ -174,7 +176,7 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             {rating && <SummaryCard label="تقييم سوفاسكور" value={rating} color="#fbbf24" />}
             <SummaryCard label="مباريات ملعوبة"    value={s.matches}       color="#38bdf8" />
-            <SummaryCard label="أهداف مسجلة"       value={s.goals}         color="#34d399" />
+            <SummaryCard label="أهداف مسجلة"       value={s.goalsScored}   color="#34d399" />
             <SummaryCard label="أهداف مستقبلة"    value={s.goalsConceded}  color="#f87171" />
             <SummaryCard label="تمريرات حاسمة"     value={s.assists}       color="#a78bfa" />
           </div>
@@ -184,14 +186,14 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
 
             {/* Attacking */}
             <Section title="الهجوم" color="#34d399">
-              <StatRow label="أهداف" value={s.goals} />
-              <StatRow label="متوسط أهداف/مباراة" value={s.goalsPerGame ? Number(s.goalsPerGame).toFixed(2) : null} />
+              <StatRow label="أهداف" value={s.goalsScored} />
+              <StatRow label="متوسط أهداف/مباراة" value={goalsPerGame} />
               <StatRow label="تسديدات على المرمى" value={s.shotsOnTarget} />
               <StatRow label="فرص كبيرة خُلقت" value={s.bigChancesCreated} />
               <StatRow label="فرص كبيرة أُهدرت" value={s.bigChancesMissed} />
               <StatRow label="أهداف بالرأس" value={s.headedGoals} />
-              <StatRow label="أهداف خارج المنطقة" value={s.goalsFromOutOfBox} />
-              <ProgressRow label="المراوغات الناجحة" value={s.successfulDribbles} pct={s.successfulDribblesPercentage} color="#34d399" />
+              <StatRow label="أهداف خارج المنطقة" value={s.goalsFromOutsideTheBox} />
+              <ProgressRow label="المراوغات الناجحة" value={s.successfulDribbles} pct={dribblesPct} color="#34d399" />
               <ProgressRow label="الكرات العرضية الدقيقة" value={s.accurateCrosses} pct={s.accurateCrossesPercentage} color="#34d399" />
               <StatRow label="التسللات" value={s.offsides} />
             </Section>
@@ -207,12 +209,12 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
 
             {/* Defending */}
             <Section title="الدفاع" color="#f87171">
-              <StatRow label="الشباك النظيفة" value={s.cleanSheet} />
+              <StatRow label="الشباك النظيفة" value={s.cleanSheets} />
               <StatRow label="الإنقاذات" value={s.saves} />
               <StatRow label="التدخلات" value={s.tackles} />
               <StatRow label="التصفيات" value={s.clearances} />
               <StatRow label="الإعتراضات" value={s.interceptions} />
-              <StatRow label="التسديدات المحجوبة" value={s.blocks} />
+              <StatRow label="التسديدات المحجوبة" value={s.blockedScoringAttempt} />
               <StatRow label="أخطاء أفضت لهدف" value={s.errorsLeadingToGoal} />
               <StatRow label="أخطاء أفضت لتسديدة" value={s.errorsLeadingToShot} />
               <StatRow label="البطاقات الصفراء" value={s.yellowCards} />
