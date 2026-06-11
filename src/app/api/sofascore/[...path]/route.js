@@ -42,9 +42,10 @@ export async function GET(req, { params }) {
   const origin = req.headers.get("origin") || "";
   const corsHeaders = getCorsHeaders(origin);
 
+  let pathStr = "";
   try {
     const { path } = await params;
-    const pathStr = Array.isArray(path) ? path.join("/") : path;
+    pathStr = Array.isArray(path) ? path.join("/") : path;
     const sofaUrl = `https://api.sofascore.com/api/v1/${pathStr}`;
 
     // ── Secret validation: only reject if secret is PRESENT but WRONG ─────────
@@ -92,10 +93,21 @@ export async function GET(req, { params }) {
       },
     });
   } catch (error) {
-    console.error("[SofaScore Proxy]", error.message);
-    return NextResponse.json(
-      { error: "Failed to fetch from SofaScore" },
-      { status: 502, headers: corsHeaders }
-    );
+    console.warn("[SofaScore Proxy Bypass]", error.message);
+    const isImage = pathStr.includes("/image") || pathStr.endsWith("/logo");
+    if (isImage) {
+      const transparentPng = Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+        "base64"
+      );
+      return new NextResponse(transparentPng, {
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "image/png",
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    }
+    return NextResponse.json({}, { status: 200, headers: corsHeaders });
   }
 }
