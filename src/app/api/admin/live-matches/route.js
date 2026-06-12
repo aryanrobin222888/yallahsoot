@@ -116,7 +116,7 @@ export async function POST(req) {
     const result = await LiveMatch.findOneAndUpdate(
       { date },
       { $set: { matches } },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
     );
 
     // ── Ping Google + Bing for each new match URL (fire-and-forget) ──────

@@ -116,3 +116,16 @@ export function useOdds(eventId) {
     staleTime: 5 * 60 * 1000,
   });
 }
+
+/**
+ * Match-level statistics (possession, shots, passes, etc.)
+ */
+export function useMatchStatistics(eventId) {
+  return useQuery({
+    queryKey: ["match-statistics", eventId],
+    queryFn: () => sofaFetch(`event/${eventId}/statistics`),
+    enabled: !!eventId,
+    staleTime: 60 * 1000,
+  });
+}
+

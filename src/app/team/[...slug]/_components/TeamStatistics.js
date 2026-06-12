@@ -5,15 +5,20 @@ import { getArabicName } from "@/features/schedule/utils/mappers";
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 function ProgressRow({ label, value, pct, color = "#38bdf8" }) {
+  const hasValue = value !== undefined && value !== null && value !== "";
+  const hasPct = pct !== undefined && pct !== null && pct !== "";
+  
+  if (!hasValue && !hasPct) return null;
+  
   return (
     <div className="space-y-1.5 py-2.5 border-b border-white/[0.04] last:border-0">
       <div className="flex items-center justify-between">
         <span className="text-xs text-slate-400">{label}</span>
         <span className="text-sm font-bold text-white tabular-nums">
-          {pct !== undefined ? `${Number(pct).toFixed(1)}%` : (value ?? "—")}
+          {hasPct ? `${Number(pct).toFixed(1)}%` : value}
         </span>
       </div>
-      {pct !== undefined && (
+      {hasPct && (
         <div className="h-1 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
           <div
             className="h-full rounded-full"
@@ -30,10 +35,11 @@ function ProgressRow({ label, value, pct, color = "#38bdf8" }) {
 }
 
 function StatRow({ label, value }) {
+  if (value === undefined || value === null || value === "") return null;
   return (
     <div className="flex items-center justify-between py-2.5 border-b border-white/[0.04] last:border-0">
       <span className="text-xs text-slate-400">{label}</span>
-      <span className="text-sm font-bold text-white tabular-nums">{value ?? "—"}</span>
+      <span className="text-sm font-bold text-white tabular-nums">{value}</span>
     </div>
   );
 }
@@ -185,41 +191,47 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
             {/* Attacking */}
-            <Section title="الهجوم" color="#34d399">
-              <StatRow label="أهداف" value={s.goalsScored} />
-              <StatRow label="متوسط أهداف/مباراة" value={goalsPerGame} />
-              <StatRow label="تسديدات على المرمى" value={s.shotsOnTarget} />
-              <StatRow label="فرص كبيرة خُلقت" value={s.bigChancesCreated} />
-              <StatRow label="فرص كبيرة أُهدرت" value={s.bigChancesMissed} />
-              <StatRow label="أهداف بالرأس" value={s.headedGoals} />
-              <StatRow label="أهداف خارج المنطقة" value={s.goalsFromOutsideTheBox} />
-              <ProgressRow label="المراوغات الناجحة" value={s.successfulDribbles} pct={dribblesPct} color="#34d399" />
-              <ProgressRow label="الكرات العرضية الدقيقة" value={s.accurateCrosses} pct={s.accurateCrossesPercentage} color="#34d399" />
-              <StatRow label="التسللات" value={s.offsides} />
-            </Section>
+            {(s.goalsScored != null || goalsPerGame != null || s.shotsOnTarget != null || s.bigChancesCreated != null || s.bigChancesMissed != null || s.headedGoals != null || s.goalsFromOutsideTheBox != null || s.successfulDribbles != null || s.accurateCrosses != null || s.offsides != null) && (
+              <Section title="الهجوم" color="#34d399">
+                <StatRow label="أهداف" value={s.goalsScored} />
+                <StatRow label="متوسط أهداف/مباراة" value={goalsPerGame} />
+                <StatRow label="تسديدات على المرمى" value={s.shotsOnTarget} />
+                <StatRow label="فرص كبيرة خُلقت" value={s.bigChancesCreated} />
+                <StatRow label="فرص كبيرة أُهدرت" value={s.bigChancesMissed} />
+                <StatRow label="أهداف بالرأس" value={s.headedGoals} />
+                <StatRow label="أهداف خارج المنطقة" value={s.goalsFromOutsideTheBox} />
+                <ProgressRow label="المراوغات الناجحة" value={s.successfulDribbles} pct={dribblesPct} color="#34d399" />
+                <ProgressRow label="الكرات العرضية الدقيقة" value={s.accurateCrosses} pct={s.accurateCrossesPercentage} color="#34d399" />
+                <StatRow label="التسللات" value={s.offsides} />
+              </Section>
+            )}
 
             {/* Passes */}
-            <Section title="التمريرات" color="#38bdf8">
-              <ProgressRow label="التمريرات الدقيقة" value={s.accuratePasses} pct={s.accuratePassesPercentage} color="#38bdf8" />
-              <ProgressRow label="الكرات الطويلة الدقيقة" value={s.accurateLongBalls} pct={s.accurateLongBallsPercentage} color="#38bdf8" />
-              <StatRow label="التمريرات المفتاحية" value={s.keyPasses} />
-              <StatRow label="التمريرات (المجموع)" value={s.totalPasses} />
-              <StatRow label="التمريرات في آخر الثلث" value={s.finalThirdEntries} />
-            </Section>
+            {(s.accuratePasses != null || s.accuratePassesPercentage != null || s.accurateLongBalls != null || s.accurateLongBallsPercentage != null || s.keyPasses != null || s.totalPasses != null || s.finalThirdEntries != null) && (
+              <Section title="التمريرات" color="#38bdf8">
+                <ProgressRow label="التمريرات الدقيقة" value={s.accuratePasses} pct={s.accuratePassesPercentage} color="#38bdf8" />
+                <ProgressRow label="الكرات الطويلة الدقيقة" value={s.accurateLongBalls} pct={s.accurateLongBallsPercentage} color="#38bdf8" />
+                <StatRow label="التمريرات المفتاحية" value={s.keyPasses} />
+                <StatRow label="التمريرات (المجموع)" value={s.totalPasses} />
+                <StatRow label="التمريرات في آخر الثلث" value={s.finalThirdEntries} />
+              </Section>
+            )}
 
             {/* Defending */}
-            <Section title="الدفاع" color="#f87171">
-              <StatRow label="الشباك النظيفة" value={s.cleanSheets} />
-              <StatRow label="الإنقاذات" value={s.saves} />
-              <StatRow label="التدخلات" value={s.tackles} />
-              <StatRow label="التصفيات" value={s.clearances} />
-              <StatRow label="الإعتراضات" value={s.interceptions} />
-              <StatRow label="التسديدات المحجوبة" value={s.blockedScoringAttempt} />
-              <StatRow label="أخطاء أفضت لهدف" value={s.errorsLeadingToGoal} />
-              <StatRow label="أخطاء أفضت لتسديدة" value={s.errorsLeadingToShot} />
-              <StatRow label="البطاقات الصفراء" value={s.yellowCards} />
-              <StatRow label="البطاقات الحمراء" value={s.redCards} />
-            </Section>
+            {(s.cleanSheets != null || s.saves != null || s.tackles != null || s.clearances != null || s.interceptions != null || s.blockedScoringAttempt != null || s.errorsLeadingToGoal != null || s.errorsLeadingToShot != null || s.yellowCards != null || s.redCards != null) && (
+              <Section title="الدفاع" color="#f87171">
+                <StatRow label="الشباك النظيفة" value={s.cleanSheets} />
+                <StatRow label="الإنقاذات" value={s.saves} />
+                <StatRow label="التدخلات" value={s.tackles} />
+                <StatRow label="التصفيات" value={s.clearances} />
+                <StatRow label="الإعتراضات" value={s.interceptions} />
+                <StatRow label="التسديدات المحجوبة" value={s.blockedScoringAttempt} />
+                <StatRow label="أخطاء أفضت لهدف" value={s.errorsLeadingToGoal} />
+                <StatRow label="أخطاء أفضت لتسديدة" value={s.errorsLeadingToShot} />
+                <StatRow label="البطاقات الصفراء" value={s.yellowCards} />
+                <StatRow label="البطاقات الحمراء" value={s.redCards} />
+              </Section>
+            )}
 
           </div>
         </div>

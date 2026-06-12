@@ -5,13 +5,13 @@ import {
   useEventDetails,
   useLineups,
   useManagers,
-  useTeamSeasonStats,
+  useMatchStatistics,
 } from "../hooks/useMatchDetails";
 import LineupsView from "./LineupsView";
 import RefereeCard from "./RefereeCard";
 import ManagersCard from "./ManagersCard";
 import InjuriesSuspensions from "./InjuriesSuspensions";
-import SeasonStats from "./SeasonStats";
+import MatchStats from "./MatchStats";
 import TopPlayers from "./TopPlayers";
 
 export default function PreMatchDetails({ eventId, activeTab }) {
@@ -25,8 +25,7 @@ export default function PreMatchDetails({ eventId, activeTab }) {
   const utId = event?.tournament?.uniqueTournament?.id;
   const seasonId = event?.season?.id;
 
-  const { data: homeStats } = useTeamSeasonStats(homeTeamId, utId, seasonId);
-  const { data: awayStats } = useTeamSeasonStats(awayTeamId, utId, seasonId);
+  const { data: matchStats } = useMatchStatistics(eventId);
 
   // If core data is still loading, show a skeleton or loading message
   if (isEventLoading || isLineupsLoading) {
@@ -60,10 +59,9 @@ export default function PreMatchDetails({ eventId, activeTab }) {
               </div>
             </div>
 
-            <SeasonStats
+            <MatchStats
               event={event}
-              homeStats={homeStats?.statistics}
-              awayStats={awayStats?.statistics}
+              stats={matchStats?.statistics}
             />
 
             <TopPlayers data={lineupsData} event={event} />
