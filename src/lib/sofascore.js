@@ -300,6 +300,393 @@ function mapApiFootballScorersToSofa(apiResponse) {
   return { results };
 }
 
+function getMockCupTrees() {
+  return {
+    cupTrees: [
+      {
+        rounds: [
+          {
+            description: "Round of 32",
+            type: 32,
+            blocks: [
+              {
+                blockId: "wc_73",
+                seriesStartDateTimestamp: 1782756000,
+                finished: false,
+                participants: [
+                  { team: { id: 900730, name: "1C" } },
+                  { team: { id: 900731, name: "2F" } }
+                ]
+              },
+              {
+                blockId: "wc_74",
+                seriesStartDateTimestamp: 1782768600,
+                finished: false,
+                participants: [
+                  { team: { id: 900740, name: "1E" } },
+                  { team: { id: 900741, name: "3A/3B/3C/3D/3F" } }
+                ]
+              },
+              {
+                blockId: "wc_75",
+                seriesStartDateTimestamp: 1782676800,
+                finished: false,
+                participants: [
+                  { team: { id: 900750, name: "2A" } },
+                  { team: { id: 900751, name: "2B" } }
+                ]
+              },
+              {
+                blockId: "wc_76",
+                seriesStartDateTimestamp: 1782842400,
+                finished: false,
+                participants: [
+                  { team: { id: 900760, name: "2E" } },
+                  { team: { id: 900761, name: "2I" } }
+                ]
+              },
+              {
+                blockId: "wc_77",
+                seriesStartDateTimestamp: 1782856800,
+                finished: false,
+                participants: [
+                  { team: { id: 900770, name: "1I" } },
+                  { team: { id: 900771, name: "3C/3D/3F/3G/3H" } }
+                ]
+              },
+              {
+                blockId: "wc_78",
+                seriesStartDateTimestamp: 1782784800,
+                finished: false,
+                participants: [
+                  { team: { id: 900780, name: "1F" } },
+                  { team: { id: 900781, name: "2C" } }
+                ]
+              },
+              {
+                blockId: "wc_79",
+                seriesStartDateTimestamp: 1782871200,
+                finished: false,
+                participants: [
+                  { team: { id: 900790, name: "1A" } },
+                  { team: { id: 900791, name: "3C/3E/3F/3H/3I" } }
+                ]
+              },
+              {
+                blockId: "wc_80",
+                seriesStartDateTimestamp: 1782925200,
+                finished: false,
+                participants: [
+                  { team: { id: 900800, name: "1L" } },
+                  { team: { id: 900801, name: "3E/3H/3I/3J/3K" } }
+                ]
+              },
+              {
+                blockId: "wc_81",
+                seriesStartDateTimestamp: 1782939600,
+                finished: false,
+                participants: [
+                  { team: { id: 900810, name: "G1" } },
+                  { team: { id: 900811, name: "3A/3E/3H/3I/3J" } }
+                ]
+              },
+              {
+                blockId: "wc_82",
+                seriesStartDateTimestamp: 1782954000,
+                finished: false,
+                participants: [
+                  { team: { id: 900820, name: "1D" } },
+                  { team: { id: 900821, name: "3B/3E/3F/3I/3J" } }
+                ]
+              },
+              {
+                blockId: "wc_83",
+                seriesStartDateTimestamp: 1783036800,
+                finished: false,
+                participants: [
+                  { team: { id: 900830, name: "2K" } },
+                  { team: { id: 900831, name: "2L" } }
+                ]
+              },
+              {
+                blockId: "wc_84",
+                seriesStartDateTimestamp: 1783022400,
+                finished: false,
+                participants: [
+                  { team: { id: 900840, name: "H1" } },
+                  { team: { id: 900841, name: "2J" } }
+                ]
+              },
+              {
+                blockId: "wc_85",
+                seriesStartDateTimestamp: 1783051200,
+                finished: false,
+                participants: [
+                  { team: { id: 900850, name: "1B" } },
+                  { team: { id: 900851, name: "3E/3F/3G/3I/3J" } }
+                ]
+              },
+              {
+                blockId: "wc_86",
+                seriesStartDateTimestamp: 1783119600,
+                finished: false,
+                participants: [
+                  { team: { id: 900860, name: "1J" } },
+                  { team: { id: 900861, name: "H2" } }
+                ]
+              },
+              {
+                blockId: "wc_87",
+                seriesStartDateTimestamp: 1783132200,
+                finished: false,
+                participants: [
+                  { team: { id: 900870, name: "1K" } },
+                  { team: { id: 900871, name: "3D/3E/3I/3J/3L" } }
+                ]
+              },
+              {
+                blockId: "wc_88",
+                seriesStartDateTimestamp: 1783105200,
+                finished: false,
+                participants: [
+                  { team: { id: 900880, name: "2D" } },
+                  { team: { id: 900881, name: "2G" } }
+                ]
+              }
+            ]
+          },
+          {
+            description: "Round of 16",
+            type: 16,
+            blocks: [
+              {
+                blockId: "wc_89",
+                seriesStartDateTimestamp: 1783202400,
+                finished: false,
+                participants: [
+                  { team: { id: 900890, name: "W74" } },
+                  { team: { id: 900891, name: "W77" } }
+                ]
+              },
+              {
+                blockId: "wc_90",
+                seriesStartDateTimestamp: 1783188000,
+                finished: false,
+                participants: [
+                  { team: { id: 900900, name: "W73" } },
+                  { team: { id: 900901, name: "W75" } }
+                ]
+              },
+              {
+                blockId: "wc_91",
+                seriesStartDateTimestamp: 1783285200,
+                finished: false,
+                participants: [
+                  { team: { id: 900910, name: "W76" } },
+                  { team: { id: 900911, name: "W78" } }
+                ]
+              },
+              {
+                blockId: "wc_92",
+                seriesStartDateTimestamp: 1783299600,
+                finished: false,
+                participants: [
+                  { team: { id: 900920, name: "W79" } },
+                  { team: { id: 900921, name: "W80" } }
+                ]
+              },
+              {
+                blockId: "wc_93",
+                seriesStartDateTimestamp: 1783281600,
+                finished: false,
+                participants: [
+                  { team: { id: 900930, name: "W83" } },
+                  { team: { id: 900931, name: "W84" } }
+                ]
+              },
+              {
+                blockId: "wc_94",
+                seriesStartDateTimestamp: 1783386000,
+                finished: false,
+                participants: [
+                  { team: { id: 900940, name: "W81" } },
+                  { team: { id: 900941, name: "W82" } }
+                ]
+              },
+              {
+                blockId: "wc_95",
+                seriesStartDateTimestamp: 1783443600,
+                finished: false,
+                participants: [
+                  { team: { id: 900950, name: "W86" } },
+                  { team: { id: 900951, name: "W88" } }
+                ]
+              },
+              {
+                blockId: "wc_96",
+                seriesStartDateTimestamp: 1783458000,
+                finished: false,
+                participants: [
+                  { team: { id: 900960, name: "W85" } },
+                  { team: { id: 900961, name: "W87" } }
+                ]
+              }
+            ]
+          },
+          {
+            description: "Quarter-finals",
+            type: 8,
+            blocks: [
+              {
+                blockId: "wc_97",
+                seriesStartDateTimestamp: 1783630800,
+                finished: false,
+                participants: [
+                  { team: { id: 900970, name: "W89" } },
+                  { team: { id: 900971, name: "W90" } }
+                ]
+              },
+              {
+                blockId: "wc_98",
+                seriesStartDateTimestamp: 1783713600,
+                finished: false,
+                participants: [
+                  { team: { id: 900980, name: "W93" } },
+                  { team: { id: 900981, name: "W94" } }
+                ]
+              },
+              {
+                blockId: "wc_99",
+                seriesStartDateTimestamp: 1783807200,
+                finished: false,
+                participants: [
+                  { team: { id: 900990, name: "W91" } },
+                  { team: { id: 900991, name: "W92" } }
+                ]
+              },
+              {
+                blockId: "wc_100",
+                seriesStartDateTimestamp: 1783821600,
+                finished: false,
+                participants: [
+                  { team: { id: 901000, name: "W95" } },
+                  { team: { id: 901001, name: "W96" } }
+                ]
+              }
+            ]
+          },
+          {
+            description: "Semi-finals",
+            type: 4,
+            blocks: [
+              {
+                blockId: "wc_101",
+                seriesStartDateTimestamp: 1784059200,
+                finished: false,
+                participants: [
+                  { team: { id: 901010, name: "W97" } },
+                  { team: { id: 901011, name: "W98" } }
+                ]
+              },
+              {
+                blockId: "wc_102",
+                seriesStartDateTimestamp: 1784145600,
+                finished: false,
+                participants: [
+                  { team: { id: 901020, name: "W99" } },
+                  { team: { id: 901021, name: "W100" } }
+                ]
+              }
+            ]
+          },
+          {
+            description: "3rd place",
+            type: 3,
+            blocks: [
+              {
+                blockId: "wc_103",
+                seriesStartDateTimestamp: 1784412000,
+                finished: false,
+                participants: [
+                  { team: { id: 901030, name: "L101" } },
+                  { team: { id: 901031, name: "L102" } }
+                ]
+              }
+            ]
+          },
+          {
+            description: "Final",
+            type: 2,
+            blocks: [
+              {
+                blockId: "wc_104",
+                seriesStartDateTimestamp: 1784491200,
+                finished: false,
+                participants: [
+                  { team: { id: 901040, name: "W101" } },
+                  { team: { id: 901041, name: "W102" } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  };
+}
+
+function parseRoundInfo(roundStr) {
+  if (!roundStr) return undefined;
+  const lower = roundStr.toLowerCase();
+  
+  let roundNum = 1;
+  let name = roundStr;
+  let slug = roundStr.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  
+  if (lower.includes("group stage - 1") || lower.endsWith(" - 1") || lower === "group 1" || lower === "round 1") {
+    roundNum = 1;
+  } else if (lower.includes("group stage - 2") || lower.endsWith(" - 2") || lower === "group 2" || lower === "round 2") {
+    roundNum = 2;
+  } else if (lower.includes("group stage - 3") || lower.endsWith(" - 3") || lower === "group 3" || lower === "round 3") {
+    roundNum = 3;
+  } else if (lower.includes("32")) {
+    roundNum = 32;
+    name = "Round of 32";
+    slug = "round-of-32";
+  } else if (lower.includes("16")) {
+    roundNum = 16;
+    name = "Round of 16";
+    slug = "round-of-16";
+  } else if (lower.includes("quarter")) {
+    roundNum = 8;
+    name = "Quarter-finals";
+    slug = "quarter-finals";
+  } else if (lower.includes("semi")) {
+    roundNum = 4;
+    name = "Semi-finals";
+    slug = "semi-finals";
+  } else if (lower.includes("3rd") || lower.includes("third") || lower.includes("3-rd")) {
+    roundNum = 3;
+    name = "3rd Place Play-off";
+    slug = "3rd-place";
+  } else if (lower === "final" || lower === "finals") {
+    roundNum = 2;
+    name = "Final";
+    slug = "final";
+  } else {
+    const roundMatch = roundStr.match(/\d+/);
+    if (roundMatch) {
+      roundNum = parseInt(roundMatch[0], 10);
+    }
+  }
+  
+  return {
+    round: roundNum,
+    name,
+    slug
+  };
+}
+
 function mapApiFootballFixturesToSofa(apiResponse) {
   const fixtures = apiResponse?.response || [];
   
@@ -357,7 +744,8 @@ function mapApiFootballFixturesToSofa(apiResponse) {
       awayScore: {
         current: f.goals?.away !== undefined && f.goals?.away !== null ? f.goals.away : null,
         display: f.goals?.away !== undefined && f.goals?.away !== null ? f.goals.away : null
-      }
+      },
+      roundInfo: parseRoundInfo(f.league?.round)
     };
   });
 
@@ -465,10 +853,11 @@ async function fetchFromApiFootballAndMap(url) {
 
   // 3. Fixtures / Match Center
   if (url.includes("/events/last/") || url.includes("/events/next/")) {
-    const match = url.match(/\/unique-tournament\/(\d+)\/season\/(\d+)\/events\/(last|next)\//);
+    const match = url.match(/\/unique-tournament\/(\d+)\/season\/(\d+)\/events\/(last|next)\/?(\d+)?/);
     if (match) {
       const tournamentId = match[1];
       const type = match[3];
+      const page = match[4] ? parseInt(match[4], 10) : 0;
       const mapInfo = LEAGUE_MAPPING[tournamentId];
       if (mapInfo) {
         const apiKey = process.env.API_FOOTBALL_KEY;
@@ -479,14 +868,6 @@ async function fetchFromApiFootballAndMap(url) {
           season: mapInfo.season,
         };
         
-        if (type === "last") {
-          params.status = "FT-AET-PEN";
-          params.last = 15;
-        } else {
-          params.status = "NS";
-          params.next = 15;
-        }
-        
         const res = await axios.get(`${apiUrl}/fixtures`, {
           params,
           headers: { "x-apisports-key": apiKey }
@@ -494,26 +875,50 @@ async function fetchFromApiFootballAndMap(url) {
         
         const mapped = mapApiFootballFixturesToSofa(res.data);
         
+        let filteredEvents = [...(mapped.events || [])];
+        
+        if (type === "last") {
+          // Finished matches
+          filteredEvents = filteredEvents.filter(e => e.status?.type === "finished");
+          // Sort chronologically descending (most recent first)
+          filteredEvents.sort((a, b) => (b.startTimestamp || 0) - (a.startTimestamp || 0));
+        } else {
+          // Upcoming and in-progress matches
+          filteredEvents = filteredEvents.filter(e => e.status?.type !== "finished");
+          // Sort chronologically ascending (soonest first)
+          filteredEvents.sort((a, b) => (a.startTimestamp || 0) - (b.startTimestamp || 0));
+        }
+        
+        // Paginate: 15 events per page
+        const pageSize = 15;
+        const startIndex = page * pageSize;
+        const endIndex = startIndex + pageSize;
+        const slicedEvents = filteredEvents.slice(startIndex, endIndex);
+        
         await connectDB();
         const db = mongoose.connection.db;
-        if (mapped.events) {
-          await Promise.all(mapped.events.map(async (event) => {
-            const homeArabic = await getArabicNameFromDb(event.homeTeam.name, db);
-            event.homeTeam.fieldTranslations = {
-              nameTranslation: { ar: homeArabic },
-              shortNameTranslation: { ar: homeArabic }
-            };
-            
-            const awayArabic = await getArabicNameFromDb(event.awayTeam.name, db);
-            event.awayTeam.fieldTranslations = {
-              nameTranslation: { ar: awayArabic },
-              shortNameTranslation: { ar: awayArabic }
-            };
-          }));
-        }
-        return { data: mapped, contentType: "application/json" };
+        await Promise.all(slicedEvents.map(async (event) => {
+          const homeArabic = await getArabicNameFromDb(event.homeTeam.name, db);
+          event.homeTeam.fieldTranslations = {
+            nameTranslation: { ar: homeArabic },
+            shortNameTranslation: { ar: homeArabic }
+          };
+          
+          const awayArabic = await getArabicNameFromDb(event.awayTeam.name, db);
+          event.awayTeam.fieldTranslations = {
+            nameTranslation: { ar: awayArabic },
+            shortNameTranslation: { ar: awayArabic }
+          };
+        }));
+
+        return { data: { events: slicedEvents }, contentType: "application/json" };
       }
     }
+  }
+
+  // 3.1. Cup Trees (Knockout Bracket)
+  if (url.includes("/cuptrees")) {
+    return { data: getMockCupTrees(), contentType: "application/json" };
   }
 
   // 4. Seasons

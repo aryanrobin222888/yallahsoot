@@ -117,7 +117,8 @@ export const TEAM_TRANSLATIONS = {
   "Ivory Coast": "كوت ديفوار",
   "Cabo Verde": "الرأس الأخضر",
   "Cape Verde": "الرأس الأخضر",
-  "Equatorial Guinea": "غينيا الاستوائية"
+  "Equatorial Guinea": "غينيا الاستوائية",
+  "TBD": "لم يحدد"
 };
 
 export function getArabicTeamName(englishName) {
