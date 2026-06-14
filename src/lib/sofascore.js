@@ -774,6 +774,61 @@ async function getFixtureTeamsFromDb(fixtureId, db) {
   return { homeTeamId, awayTeamId };
 }
 
+async function getFixtureTeams(fixtureId, db) {
+  let { homeTeamId, awayTeamId } = await getFixtureTeamsFromDb(fixtureId, db);
+  if (!homeTeamId || !awayTeamId) {
+    try {
+      const apiKey = process.env.API_FOOTBALL_KEY;
+      const apiUrl = process.env.API_FOOTBALL_URL || "https://v3.football.api-sports.io";
+      console.log(`[API-Football Proxy] Fetching fixture details to get team IDs for event ${fixtureId}`);
+      const res = await axios.get(`${apiUrl}/fixtures`, {
+        params: { id: fixtureId },
+        headers: { "x-apisports-key": apiKey }
+      });
+      const f = res.data?.response?.[0];
+      if (f) {
+        homeTeamId = f.teams?.home?.id;
+        awayTeamId = f.teams?.away?.id;
+      }
+    } catch (err) {
+      console.error(`Error fetching fixture details for event ${fixtureId} to get team IDs:`, err.message);
+    }
+  }
+  return { homeTeamId, awayTeamId };
+}
+
+async function getLastPlayedLineup(teamId, apiKey, apiUrl) {
+  try {
+    const res = await axios.get(`${apiUrl}/fixtures`, {
+      params: { team: teamId, last: 3 },
+      headers: { "x-apisports-key": apiKey }
+    });
+    const fixtures = res.data?.response || [];
+    
+    const lineupPromises = fixtures.map(fx => 
+      axios.get(`${apiUrl}/fixtures/lineups`, {
+        params: { fixture: fx.fixture?.id },
+        headers: { "x-apisports-key": apiKey }
+      }).catch(err => {
+        console.error(`Error fetching lineup for fixture ${fx.fixture?.id}:`, err.message);
+        return { data: { response: [] } };
+      })
+    );
+    const lineupsResponses = await Promise.all(lineupPromises);
+    
+    for (let i = 0; i < fixtures.length; i++) {
+      const lineupsList = lineupsResponses[i].data?.response || [];
+      const teamLineup = lineupsList.find(item => Number(item.team?.id) === Number(teamId));
+      if (teamLineup && teamLineup.startXI && teamLineup.startXI.length > 0) {
+        return teamLineup;
+      }
+    }
+  } catch (err) {
+    console.error(`Error getting last played lineup for team ${teamId}:`, err.message);
+  }
+  return null;
+}
+
 async function fetchFromApiFootballAndMap(url) {
   // 1. Standings
   if (url.includes("/standings/total") || url.includes("/standings")) {
@@ -1256,24 +1311,14 @@ async function fetchFromApiFootballAndMap(url) {
       });
       
       const list = res.data?.response || [];
-      if (list.length === 0) {
-        return { data: { home: { players: [] }, away: { players: [] }, confirmed: false }, contentType: "application/json" };
-      }
       
       await connectDB();
       const db = mongoose.connection.db;
-      const { homeTeamId, awayTeamId } = await getFixtureTeamsFromDb(eventId, db);
       
+      let isFallback = false;
+      let confirmed = true;
       let apiHomeLineup = null;
       let apiAwayLineup = null;
-      
-      if (homeTeamId && awayTeamId) {
-        apiHomeLineup = list.find(item => Number(item.team?.id) === Number(homeTeamId));
-        apiAwayLineup = list.find(item => Number(item.team?.id) === Number(awayTeamId));
-      }
-      
-      if (!apiHomeLineup) apiHomeLineup = list[0];
-      if (!apiAwayLineup) apiAwayLineup = list[1] || list[0];
       
       const mapLineupPlayer = (p, isSub) => {
         return {
@@ -1318,13 +1363,38 @@ async function fetchFromApiFootballAndMap(url) {
           missingPlayers: []
         };
       };
+
+      if (list.length === 0) {
+        // Fetch last played lineups as fallback
+        const { homeTeamId, awayTeamId } = await getFixtureTeams(eventId, db);
+        if (homeTeamId && awayTeamId) {
+          isFallback = true;
+          confirmed = false;
+          console.log(`[API-Football Proxy] Lineup empty for event ${eventId}. Fetching fallbacks for teams ${homeTeamId} & ${awayTeamId}`);
+          const [homeLineup, awayLineup] = await Promise.all([
+            getLastPlayedLineup(homeTeamId, apiKey, apiUrl),
+            getLastPlayedLineup(awayTeamId, apiKey, apiUrl)
+          ]);
+          apiHomeLineup = homeLineup;
+          apiAwayLineup = awayLineup;
+        }
+      } else {
+        const { homeTeamId, awayTeamId } = await getFixtureTeamsFromDb(eventId, db);
+        if (homeTeamId && awayTeamId) {
+          apiHomeLineup = list.find(item => Number(item.team?.id) === Number(homeTeamId));
+          apiAwayLineup = list.find(item => Number(item.team?.id) === Number(awayTeamId));
+        }
+        if (!apiHomeLineup) apiHomeLineup = list[0];
+        if (!apiAwayLineup) apiAwayLineup = list[1] || list[0];
+      }
       
       const home = await mapTeamLineup(apiHomeLineup);
       const away = await mapTeamLineup(apiAwayLineup);
       
       return {
         data: {
-          confirmed: true,
+          confirmed: isFallback ? false : confirmed,
+          isFallback,
           home,
           away
         },

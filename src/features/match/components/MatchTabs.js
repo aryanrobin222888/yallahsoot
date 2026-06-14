@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PreMatchDetails from "./PreMatchDetails";
 import LiveMatchDetails from "./LiveMatchDetails";
+import { useEventDetails, useTeamSeasonStats } from "../hooks/useMatchDetails";
 
 export default function MatchTabs({ eventId, isLive, isFinished }) {
   // If match has started, default to Details. If not, default to Lineups.
@@ -10,13 +11,30 @@ export default function MatchTabs({ eventId, isLive, isFinished }) {
     isLive || isFinished ? "details" : "lineups"
   );
 
+  const { data: eventData } = useEventDetails(eventId);
+  const event = eventData?.event;
+  const homeTeamId = event?.homeTeam?.id;
+  const awayTeamId = event?.awayTeam?.id;
+  const utId = event?.tournament?.uniqueTournament?.id;
+  const seasonId = event?.season?.id;
+
+  const { data: homeSeasonStats } = useTeamSeasonStats(homeTeamId, utId, seasonId);
+  const { data: awaySeasonStats } = useTeamSeasonStats(awayTeamId, utId, seasonId);
+
   const tabs = [];
   
   if (isLive || isFinished) {
     tabs.push({ id: "details", label: "التفاصيل" });
   }
   tabs.push({ id: "lineups", label: "التشكيلات" });
-  tabs.push({ id: "statistics", label: "الإحصائيات" });
+
+  const hasSeasonStats = homeSeasonStats?.statistics && 
+                         awaySeasonStats?.statistics && 
+                         homeSeasonStats.statistics.matches > 0;
+
+  if (isLive || isFinished || hasSeasonStats) {
+    tabs.push({ id: "statistics", label: "الإحصائيات" });
+  }
 
   return (
     <div className="space-y-0 rounded-2xl overflow-hidden border border-slate-800">

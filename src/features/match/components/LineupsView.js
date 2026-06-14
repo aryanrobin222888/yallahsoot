@@ -90,6 +90,7 @@ export default function LineupsView({ data, event }) {
   const homeFormation = data.home.formation;
   const awayFormation = data.away.formation;
   const confirmed = data.confirmed;
+  const isFallback = data.isFallback;
 
   const homeName = getArabicName(event?.homeTeam?.shortName || event?.homeTeam?.name || "Home", event?.homeTeam?.fieldTranslations);
   const awayName = getArabicName(event?.awayTeam?.shortName || event?.awayTeam?.name || "Away", event?.awayTeam?.fieldTranslations);
@@ -109,7 +110,11 @@ export default function LineupsView({ data, event }) {
     <div className="px-4 py-4">
       {/* Header */}
       <h3 className="text-sm font-bold text-white mb-3">
-        {confirmed ? "التشكيلات الأساسية" : "التشكيلات المتوقعة"}
+        {confirmed 
+          ? "التشكيلات الأساسية" 
+          : isFallback 
+            ? "آخر تشكيلة لعب بها الفريق" 
+            : "التشكيلات المتوقعة"}
       </h3>
 
       {/* Team info row */}
