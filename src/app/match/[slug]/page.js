@@ -11,18 +11,64 @@ import TeamLogo from "@/components/ui/TeamLogo";
 import { extractIdFromSlug } from "@/lib/matchSlug";
 import { getSlugById } from "@/lib/tournamentConfig";
 
-import { fetchSofaScoreEvents } from "@/lib/sofascore";
+import { fetchSofaScoreEvents, fetchFromSofaScore } from "@/lib/sofascore";
 import { syncMatchWithSofaScore } from "@/lib/matchSync";
+import { getArabicTeamName } from "@/lib/teamTranslations";
 import { format } from "date-fns";
 import MatchTabs from "@/features/match/components/MatchTabs";
 import WatchButton from "@/features/match/components/WatchButton";
 
 export const dynamic = "force-dynamic";
 
+// Helper to normalize and extract team names from slug
+function parseTeamsFromSlug(slug) {
+  const parts = slug.split("-");
+  if (parts.length > 1) {
+    parts.pop(); // Remove ID at the end
+  }
+  const cleanSlug = parts.join("-").toLowerCase();
+  
+  if (cleanSlug.includes("-vs-")) {
+    const teams = cleanSlug.split("-vs-");
+    return { home: teams[0].replace(/-/g, ""), away: teams[1].replace(/-/g, "") };
+  }
+  
+  return { keyword: cleanSlug.replace(/-/g, "") };
+}
+
+// Helper to check if team names match the slug keywords
+function matchTeams(slugInfo, homeName, awayName) {
+  if (!homeName || !awayName) return false;
+  
+  const normHome = homeName.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normAway = awayName.toLowerCase().replace(/[^a-z0-9]/g, "");
+  
+  if (!normHome || !normAway) return false;
+  
+  if (slugInfo.home && slugInfo.away) {
+    const homeMatch = normHome.includes(slugInfo.home) || slugInfo.home.includes(normHome);
+    const awayMatch = normAway.includes(slugInfo.away) || slugInfo.away.includes(normAway);
+    if (homeMatch && awayMatch) return true;
+    
+    const homeMatchRev = normHome.includes(slugInfo.away) || slugInfo.away.includes(normHome);
+    const awayMatchRev = normAway.includes(slugInfo.home) || slugInfo.home.includes(normAway);
+    if (homeMatchRev && awayMatchRev) return true;
+  }
+  
+  if (slugInfo.keyword) {
+    const hasHome = slugInfo.keyword.includes(normHome) || normHome.includes(slugInfo.keyword);
+    const hasAway = slugInfo.keyword.includes(normAway) || normAway.includes(slugInfo.keyword);
+    if (hasHome && hasAway) return true;
+  }
+  
+  return false;
+}
+
 // ─── Data Fetching ────────────────────────────────────────────────────────────
 async function getMatch(slug) {
   try {
     await connectDB();
+    const mongoose = require("mongoose");
     // Extract the numeric match ID from the end of the slug
     // e.g. "real-madrid-vs-getafe-14081819" → "14081819"
     const matchId = extractIdFromSlug(slug);
@@ -33,24 +79,183 @@ async function getMatch(slug) {
       : { $or: [{ "matches.id": matchId }, { "matches.id": matchIdNum }] };
 
     const record = await LiveMatch.findOne(query).lean();
-    if (!record) return null;
+    let match = null;
 
-    let match = record.matches.find((m) => String(m.id) === String(matchId));
+    if (record) {
+      match = record.matches.find((m) => String(m.id) === String(matchId));
+    }
+
+    if (!match) {
+      // Try mapping SofaScore ID to API-Football ID by matching team names in DB/caches
+      try {
+        const slugInfo = parseTeamsFromSlug(slug);
+        
+        // 1. Search database livematches
+        const liveMatches = await LiveMatch.find({}).lean();
+        for (const doc of liveMatches) {
+          if (doc.matches) {
+            const found = doc.matches.find(m => matchTeams(slugInfo, m.home?.name, m.away?.name));
+            if (found) {
+              match = found;
+              break;
+            }
+          }
+        }
+        
+        // 2. Search SofaCache documents
+        if (!match) {
+          const SofaCache = mongoose.models.SofaCache || mongoose.model("SofaCache");
+          const caches = await SofaCache.find({ url: /events/ }).lean();
+          for (const doc of caches) {
+            if (doc.data && doc.data.events) {
+              const found = doc.data.events.find(e => matchTeams(slugInfo, e.homeTeam?.name || e.homeTeam?.shortName, e.awayTeam?.name || e.awayTeam?.shortName));
+              if (found) {
+                const isLive = found.status?.type === "inprogress";
+                const isFinished = ["finished", "ended"].includes(found.status?.type);
+
+                let status = "COMING_SOON";
+                if (isLive) status = "LIVE";
+                else if (isFinished) status = "ENDED";
+                else if (found.status?.type === "postponed") status = "postponed";
+                else if (found.status?.type === "canceled") status = "canceled";
+
+                const homeName = found.homeTeam?.fieldTranslations?.nameTranslation?.ar || getArabicTeamName(found.homeTeam?.name || found.homeTeam?.shortName);
+                const awayName = found.awayTeam?.fieldTranslations?.nameTranslation?.ar || getArabicTeamName(found.awayTeam?.name || found.awayTeam?.shortName);
+
+                const timeStr = found.startTimestamp
+                  ? new Date(found.startTimestamp * 1000).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: false,
+                    })
+                  : null;
+
+                const startTimeISO = found.startTimestamp
+                  ? new Date(found.startTimestamp * 1000).toISOString()
+                  : null;
+
+                match = {
+                  id: String(found.id),
+                  status,
+                  time: timeStr,
+                  startTime: startTimeISO,
+                  home: {
+                    id: found.homeTeam?.id,
+                    name: homeName,
+                    logo: `/api/sofascore/team/${found.homeTeam?.id}/image`,
+                    score: found.homeScore?.display ?? found.homeScore?.current ?? 0
+                  },
+                  away: {
+                    id: found.awayTeam?.id,
+                    name: awayName,
+                    logo: `/api/sofascore/team/${found.awayTeam?.id}/image`,
+                    score: found.awayScore?.display ?? found.awayScore?.current ?? 0
+                  },
+                  tournament: {
+                    id: found.tournament?.uniqueTournament?.id,
+                    name: found.tournament?.uniqueTournament?.fieldTranslations?.nameTranslation?.ar || found.tournament?.uniqueTournament?.name,
+                    uniqueTournament: {
+                      id: found.tournament?.uniqueTournament?.id,
+                      name: found.tournament?.uniqueTournament?.fieldTranslations?.nameTranslation?.ar || found.tournament?.uniqueTournament?.name
+                    }
+                  },
+                  venue: found.venue?.name || "",
+                  channel: "غير محدد",
+                  streamUrl: "",
+                  streamPageUrl: "",
+                };
+                break;
+              }
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Failed to map slug team names to database/cached matches:", err.message);
+      }
+    }
+
+    if (!match) {
+      // Try to fetch from SofaScore proxy fallback
+      try {
+        const sofaRes = await fetchFromSofaScore(`https://api.sofascore.com/api/v1/event/${matchId}`);
+        if (sofaRes && sofaRes.data && sofaRes.data.event) {
+          const event = sofaRes.data.event;
+          const isLive = event.status?.type === "inprogress";
+          const isFinished = ["finished", "ended"].includes(event.status?.type);
+
+          let status = "COMING_SOON";
+          if (isLive) status = "LIVE";
+          else if (isFinished) status = "ENDED";
+          else if (event.status?.type === "postponed") status = "postponed";
+          else if (event.status?.type === "canceled") status = "canceled";
+
+          const homeName = event.homeTeam?.fieldTranslations?.nameTranslation?.ar || getArabicTeamName(event.homeTeam?.name || event.homeTeam?.shortName);
+          const awayName = event.awayTeam?.fieldTranslations?.nameTranslation?.ar || getArabicTeamName(event.awayTeam?.name || event.awayTeam?.shortName);
+
+          const timeStr = event.startTimestamp
+            ? new Date(event.startTimestamp * 1000).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false,
+              })
+            : null;
+
+          const startTimeISO = event.startTimestamp
+            ? new Date(event.startTimestamp * 1000).toISOString()
+            : null;
+
+          match = {
+            id: String(event.id),
+            status,
+            time: timeStr,
+            startTime: startTimeISO,
+            home: {
+              id: event.homeTeam?.id,
+              name: homeName,
+              logo: `/api/sofascore/team/${event.homeTeam?.id}/image`,
+              score: event.homeScore?.display ?? event.homeScore?.current ?? 0
+            },
+            away: {
+              id: event.awayTeam?.id,
+              name: awayName,
+              logo: `/api/sofascore/team/${event.awayTeam?.id}/image`,
+              score: event.awayScore?.display ?? event.awayScore?.current ?? 0
+            },
+            tournament: {
+              id: event.tournament?.uniqueTournament?.id,
+              name: event.tournament?.uniqueTournament?.fieldTranslations?.nameTranslation?.ar || event.tournament?.uniqueTournament?.name,
+              uniqueTournament: {
+                id: event.tournament?.uniqueTournament?.id,
+                name: event.tournament?.uniqueTournament?.fieldTranslations?.nameTranslation?.ar || event.tournament?.uniqueTournament?.name
+              }
+            },
+            venue: event.venue?.name || "",
+            channel: "غير محدد",
+            streamUrl: "",
+            streamPageUrl: "",
+          };
+        }
+      } catch (err) {
+        console.error("Failed to fetch match from SofaScore fallback:", err.message);
+      }
+    }
+
     if (!match) return null;
 
-    // ====== MERGE SOFASCORE DATA (LIVE SYNC) ======
-    try {
-      const todayStr = record.date || format(new Date(), "yyyy-MM-dd");
-      const sofaData = await fetchSofaScoreEvents(todayStr);
-      const events = sofaData.events || [];
-      const event = events.find((e) => e.id?.toString() === match.id?.toString());
-      if (event) {
-        syncMatchWithSofaScore(match, event);
+    if (record) {
+      // ====== MERGE SOFASCORE DATA (LIVE SYNC) ======
+      try {
+        const todayStr = record.date || format(new Date(), "yyyy-MM-dd");
+        const sofaData = await fetchSofaScoreEvents(todayStr);
+        const events = sofaData.events || [];
+        const event = events.find((e) => e.id?.toString() === match.id?.toString());
+        if (event) {
+          syncMatchWithSofaScore(match, event);
+        }
+      } catch (err) {
+        console.warn("Failed to fetch fresh sofascore data for match details:", err.message);
       }
-    } catch (err) {
-      console.warn("Failed to fetch fresh sofascore data for match details:", err.message);
     }
-    // ==============================================
 
     return JSON.parse(JSON.stringify(match));
   } catch (err) {
