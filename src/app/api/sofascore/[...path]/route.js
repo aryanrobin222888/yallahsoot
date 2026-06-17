@@ -10,8 +10,6 @@ const ALLOWED_ORIGINS = [
   "https://www.kooralive-stream.online",
   "https://goolza.com",
   "https://www.goolza.com",
-  "https://www.chofmatch.live",
-  "https://chofmatch.live",
 ];
 
 function getCorsHeaders(origin) {
