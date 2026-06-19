@@ -9,6 +9,13 @@ import WCOpeningMatch from "./_components/WCOpeningMatch";
 import NationsMarquee from "./_components/NationsMarquee";
 import WorldCupMatchesList from "./_components/WorldCupMatchesList";
 
+function cleanArticleDomains(article) {
+  if (!article) return article;
+  const str = JSON.stringify(article);
+  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com)/gi, "yellashoots.com");
+  return JSON.parse(cleanedStr);
+}
+
 async function getArticles() {
   try {
     await connectDB();
@@ -17,11 +24,12 @@ async function getArticles() {
       .limit(4)
       .select("title slug excerpt imageUrl imageAlt tags author publishedAt")
       .lean();
-    return articles.map(a => ({
+    const mapped = articles.map(a => ({
       ...a,
       _id: a._id.toString(),
       publishedAt: a.publishedAt.toISOString()
     }));
+    return cleanArticleDomains(mapped);
   } catch {
     return [];
   }

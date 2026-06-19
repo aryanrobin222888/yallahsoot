@@ -144,12 +144,21 @@ export async function generateMetadata({ params }) {
   } catch { return { title: "يلا شوت" }; }
 }
 
+function cleanArticleDomains(article) {
+  if (!article) return article;
+  const str = JSON.stringify(article);
+  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com)/gi, "yellashoots.com");
+  return JSON.parse(cleanedStr);
+}
+
 async function getArticle(slug) {
   await connectDB();
   // Check new SiteArticle first, fall back to legacy WCArticle
-  const siteArticle = await SiteArticle.findOne({ site: "yallashoot", slug, status: "PUBLISHED" }).lean();
-  if (siteArticle) return siteArticle;
-  return WCArticle.findOne({ slug, status: "PUBLISHED" }).lean();
+  let siteArticle = await SiteArticle.findOne({ site: "yallashoot", slug, status: "PUBLISHED" }).lean();
+  if (!siteArticle) {
+    siteArticle = await WCArticle.findOne({ slug, status: "PUBLISHED" }).lean();
+  }
+  return cleanArticleDomains(siteArticle);
 }
 
 async function getRelated(slug) {
@@ -161,9 +170,10 @@ async function getRelated(slug) {
       .sort({ publishedAt: -1 }).limit(3)
       .select("title slug excerpt imageUrl tags publishedAt").lean(),
   ]);
-  return [...siteRelated, ...wcRelated]
+  const combined = [...siteRelated, ...wcRelated]
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
     .slice(0, 3);
+  return cleanArticleDomains(combined);
 }
 
 export default async function YallashootArticlePage({ params }) {

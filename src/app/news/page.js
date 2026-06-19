@@ -24,6 +24,13 @@ const TAG_COLORS = [
 ];
 function tagColor(i) { return TAG_COLORS[i % TAG_COLORS.length]; }
 
+function cleanArticleDomains(article) {
+  if (!article) return article;
+  const str = JSON.stringify(article);
+  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com)/gi, "yellashoots.com");
+  return JSON.parse(cleanedStr);
+}
+
 async function getArticles() {
   try {
     await connectDB();
@@ -40,7 +47,7 @@ async function getArticles() {
     const merged = [...siteArticles, ...wcArticles]
       .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
       .slice(0, 24);
-    return merged;
+    return cleanArticleDomains(merged);
   } catch { return []; }
 }
 
