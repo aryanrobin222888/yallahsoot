@@ -7,6 +7,14 @@ import { useRouter } from "next/navigation";
 import { generateMatchSlug } from "@/lib/matchSlug";
 import { useLocalTime } from "@/hooks/useLocalTime";
 
+const getProxiedLogo = (logoUrl) => {
+  if (!logoUrl) return logoUrl;
+  if (logoUrl.includes("api.sofascore.com")) {
+    return logoUrl.replace("https://api.sofascore.com/api/v1", "/api/sofascore");
+  }
+  return logoUrl;
+};
+
 export default function MatchRow({
   match,
   index,
@@ -37,10 +45,10 @@ export default function MatchRow({
          const end = new Date(start.getTime() + duration * 60 * 1000);
          
          if (now >= start && now <= end) {
-             isLive = true;
-         } else if (now > end) {
-             isFinished = true;
-         }
+              isLive = true;
+          } else if (now > end) {
+              isFinished = true;
+          }
       }
   }
 
@@ -70,7 +78,7 @@ export default function MatchRow({
           <div className="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center p-1 bg-slate-800 rounded-full border border-slate-700 shadow-sm overflow-hidden group-hover/team:scale-110 transition-transform">
             {match.home?.logo ? (
               <img
-                src={match.home.logo}
+                src={getProxiedLogo(match.home.logo)}
                 alt={match.home.name || "Home Team"}
                 width={48}
                 height={48}
@@ -126,7 +134,7 @@ export default function MatchRow({
            <div className="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center p-1 bg-slate-800 rounded-full border border-slate-700 shadow-sm overflow-hidden group-hover/team:scale-110 transition-transform">
             {match.away?.logo ? (
               <img
-                src={match.away.logo}
+                src={getProxiedLogo(match.away.logo)}
                 alt={match.away.name || "Away Team"}
                 width={48}
                 height={48}

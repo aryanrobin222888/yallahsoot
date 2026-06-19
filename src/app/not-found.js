@@ -13,7 +13,7 @@ export default function NotFound() {
         minHeight: "100vh",
         backgroundColor: "#020617",
         color: "#f8fafc",
-        fontFamily: "var(--font-cairo), var(--font-ibm), Arial, sans-serif",
+        fontFamily: "var(--font-cairo), Arial, sans-serif",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",

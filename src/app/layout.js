@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Toaster } from "sonner";
 import QueryProvider from "@/providers/QueryProvider";
-import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Cairo } from "next/font/google";
 import LeftSidebarAds from "@/components/LeftSidebarAds";
 import RightSidebarAds from "@/components/RightSidebarAds";
 import Script from "next/script";
@@ -14,13 +14,6 @@ const cairo = Cairo({
   subsets: ["arabic"],
   display: "swap",
   variable: "--font-cairo",
-});
-
-const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-ibm",
 });
 
 export const metadata = {
@@ -141,7 +134,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${ibmPlexSansArabic.variable}`} suppressHydrationWarning>
+    <html lang="ar" dir="rtl" className={cairo.variable} suppressHydrationWarning>
       <head>
         {/* Clickadu Domain Verification */}
         <meta name="clckd" content="2ea6cd5ea9214fdfa76c3e1bdf4c2e86" />
