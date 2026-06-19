@@ -136,7 +136,7 @@ export default async function SchedulePageV2() {
           المباريات من أبرز الدوريات العالمية كالدوري السعودي للمحترفين، دوري
           أبطال أوروبا، الدوري الإسباني، الدوري الإنجليزي الممتاز، والدوري
           المصري. يمكنك مشاهدة مباريات اليوم بث مباشر (yalla live) مجاناً وبدون تقطيع. 
-          نوفر عبر كوره لايف يلا شوت تجربة مشاهدة ممتعة عبر صفحة <a href="https://yellashoots.com/matches-today" className="text-emerald-500 hover:underline">مباريات اليوم</a>.
+          نوفر عبر كوره لايف يلا شوت تجربة مشاهدة ممتعة عبر صفحة <a href="https://yellashoots.com/" className="text-emerald-500 hover:underline">مباريات اليوم</a>.
         </p>
 
         <h3 className="text-xl font-bold text-emerald-500 mb-3 mt-8">

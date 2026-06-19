@@ -19,12 +19,6 @@ export default async function sitemap() {
       priority: 1,
     },
     {
-      url: `${baseUrl}/matches-today`,
-      lastModified: now,
-      changeFrequency: "always",
-      priority: 1,
-    },
-    {
       url: `${baseUrl}/about`,
       lastModified: new Date("2026-02-01"),
       changeFrequency: "monthly",

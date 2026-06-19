@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 // ── Keyword auto-linking ──────────────────────────────────────────────────────
 const KEYWORD_LINKS = [
   { keyword: "مباريات اليوم",       href: "/",               linkAlways: true },
-  { keyword: "نتائج المباريات",     href: "/matches-today",  linkAlways: true },
+  { keyword: "نتائج المباريات",     href: "/",               linkAlways: true },
   { keyword: "أخبار كرة القدم",     href: "/news",           linkAlways: true },
   { keyword: "آخر الأخبار",         href: "/news",           linkAlways: true },
   { keyword: "كأس العالم 2026",     href: "/world-cup",      linkAlways: false },
@@ -263,7 +263,7 @@ export default async function YallashootArticlePage({ params }) {
             <p className="text-slate-400 text-xs">نتائج مباشرة، جداول البطولات، وتحليلات يومية</p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <Link href="/matches-today" className="px-4 py-2 rounded-xl text-xs font-bold text-white transition-all"
+            <Link href="/" className="px-4 py-2 rounded-xl text-xs font-bold text-white transition-all"
                   style={{ background: "rgba(56,189,248,0.15)", border: "1px solid rgba(56,189,248,0.3)" }}>
               مباريات اليوم
             </Link>
