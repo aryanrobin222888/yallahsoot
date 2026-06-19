@@ -1,6 +1,6 @@
 # Yalla Shoot ⚽
 
-> The ultimate platform for live football scores, match schedules, and real-time updates..
+> The ultimate platform for live football scores, match schedules, and real-time updates.
 
 Yalla Shoot is a modern, high-performance web application designed to provide football fans with an immersive experience. Built with Next.js and Tailwind CSS, it features a sleek, futuristic design with a focus on usability and speed.
 

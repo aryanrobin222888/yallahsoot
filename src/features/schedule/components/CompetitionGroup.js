@@ -23,7 +23,8 @@ const TournamentLogo = ({ id, name, defaultLogo }) => {
 
   const handleError = () => {
       const strategies = [
-          `https://api.sofascore.app/api/v1/unique-tournament/${id}/image`,
+          `/api/sofascore/unique-tournament/${id}/image`,
+          `https://api.sofascore.com/api/v1/unique-tournament/${id}/image`,
           `https://www.sofascore.com/static/images/unique-tournaments/${id}.png`
       ];
 
@@ -62,10 +63,22 @@ export default function CompetitionGroup({ competition, index, selectedDate }) {
       competition.info.category?.fieldTranslations
   );
 
+  let utId = competition.info.uniqueTournament?.id;
+  let utLogo = competition.info.uniqueTournament?.logo;
+  if (
+    utId === 1 &&
+    (compName === "كأس العالم" ||
+      compName.includes("World Cup") ||
+      compName.includes("كأس العالم"))
+  ) {
+    utId = 16;
+    utLogo = "/api/sofascore/unique-tournament/16/image"; // force local proxy logo directly
+  }
+
   const tournamentLogo =
-    competition.info.uniqueTournament?.logo ||
-    (competition.info.uniqueTournament?.id
-      ? `https://res.cloudinary.com/dcssegtok/image/upload/koora-press/competitions/${competition.info.uniqueTournament.id}.png`
+    utLogo ||
+    (utId
+      ? `https://res.cloudinary.com/dcssegtok/image/upload/koora-press/competitions/${utId}.png`
       : null);
 
   // Stagger container variants
@@ -94,16 +107,16 @@ export default function CompetitionGroup({ competition, index, selectedDate }) {
         transition={{ delay: index * 0.1, duration: 0.5 }}
         className="flex items-center gap-3 mb-5 pl-1"
       >
-          {competition.info.uniqueTournament?.id && (
+          {utId && (
              <TournamentLogo 
-                id={competition.info.uniqueTournament.id} 
+                id={utId} 
                 name={compName} 
-                defaultLogo={competition.info.uniqueTournament?.logo}
+                defaultLogo={utLogo}
              />
           )}
           <div>
               {(() => {
-                const slug = getSlugById(competition.info.uniqueTournament?.id);
+                const slug = getSlugById(utId);
                 const displayName = compName.split(/, Group|، المجموعة|، مجموعة/)[0];
                 return slug ? (
                   <Link
