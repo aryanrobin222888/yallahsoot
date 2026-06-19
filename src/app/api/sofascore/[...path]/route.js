@@ -76,7 +76,7 @@ export async function GET(req, { params }) {
         headers: {
           ...corsHeaders,
           "Content-Type": contentType || "image/png",
-          "Cache-Control": "public, max-age=86400",
+          "Cache-Control": "public, max-age=31536000, immutable",
         },
       });
     }
@@ -102,7 +102,7 @@ export async function GET(req, { params }) {
         headers: {
           ...corsHeaders,
           "Content-Type": "image/png",
-          "Cache-Control": "public, max-age=86400",
+          "Cache-Control": "public, max-age=31536000, immutable",
         },
       });
     }
