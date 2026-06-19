@@ -26,7 +26,7 @@ function RatingBadge({ rating }) {
 function PlayerDot({ player, side }) {
   const img = `/api/sofascore/player/${player.player.id}/image`;
   const rating = player.avgRating || player.rating;
-  
+
   // Decide badge color based on rating logic
   let badgeBg = "bg-slate-800";
   let displayValue = player.shirtNumber;
@@ -54,12 +54,17 @@ function PlayerDot({ player, side }) {
             e.target.style.display = "none";
           }}
         />
-        <span className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 ${badgeBg} text-[10px] text-white font-bold h-4 flex items-center justify-center rounded-sm ${pxClass} border border-slate-900 shadow-md`}>
+        <span
+          className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 ${badgeBg} text-[10px] text-white font-bold h-4 flex items-center justify-center rounded-sm ${pxClass} border border-slate-900 shadow-md`}
+        >
           {displayValue}
         </span>
       </div>
       <span className="text-[10px] text-slate-200 text-center leading-tight truncate w-full mt-1 drop-shadow-md">
-        {getArabicName(player.player.shortName || player.player.name, player.player.fieldTranslations)}
+        {getArabicName(
+          player.player.shortName || player.player.name,
+          player.player.fieldTranslations,
+        )}
       </span>
     </div>
   );
@@ -92,8 +97,14 @@ export default function LineupsView({ data, event }) {
   const confirmed = data.confirmed;
   const isFallback = data.isFallback;
 
-  const homeName = getArabicName(event?.homeTeam?.shortName || event?.homeTeam?.name || "Home", event?.homeTeam?.fieldTranslations);
-  const awayName = getArabicName(event?.awayTeam?.shortName || event?.awayTeam?.name || "Away", event?.awayTeam?.fieldTranslations);
+  const homeName = getArabicName(
+    event?.homeTeam?.shortName || event?.homeTeam?.name || "Home",
+    event?.homeTeam?.fieldTranslations,
+  );
+  const awayName = getArabicName(
+    event?.awayTeam?.shortName || event?.awayTeam?.name || "Away",
+    event?.awayTeam?.fieldTranslations,
+  );
   const homeRating = data.home.players
     .filter((p) => !p.substitute && p.avgRating)
     .reduce((sum, p, _, a) => sum + p.avgRating / a.length, 0);
@@ -110,20 +121,26 @@ export default function LineupsView({ data, event }) {
     <div className="px-4 py-4">
       {/* Header */}
       <h3 className="text-sm font-bold text-white mb-3">
-        {confirmed 
-          ? "التشكيلات الأساسية" 
-          : isFallback 
-            ? "آخر تشكيلة لعب بها الفريق" 
+        {confirmed
+          ? "التشكيلات الأساسية"
+          : isFallback
+            ? "التشكيلات المتوقعة"
             : "التشكيلات المتوقعة"}
       </h3>
 
       {/* Team info row */}
       <div className="flex items-center justify-between mb-3">
-        <Link 
-          href={event?.homeTeam?.id ? `/team/${event.homeTeam.slug || "team"}/${event.homeTeam.id}` : "#"}
+        <Link
+          href={
+            event?.homeTeam?.id
+              ? `/team/${event.homeTeam.slug || "team"}/${event.homeTeam.id}`
+              : "#"
+          }
           className="flex items-center gap-2 group"
         >
-          <span className="text-sm font-semibold text-white group-hover:text-[#0aa674] transition-colors">{homeName}</span>
+          <span className="text-sm font-semibold text-white group-hover:text-[#0aa674] transition-colors">
+            {homeName}
+          </span>
           {homeRating > 0 && (
             <span className="bg-yellow-500 text-black text-[10px] font-bold px-1.5 py-0.5 rounded">
               {homeRating.toFixed(2)}
@@ -135,8 +152,12 @@ export default function LineupsView({ data, event }) {
           <span>—</span>
           <span className="font-semibold text-white">{awayFormation}</span>
         </div>
-        <Link 
-          href={event?.awayTeam?.id ? `/team/${event.awayTeam.slug || "team"}/${event.awayTeam.id}` : "#"}
+        <Link
+          href={
+            event?.awayTeam?.id
+              ? `/team/${event.awayTeam.slug || "team"}/${event.awayTeam.id}`
+              : "#"
+          }
           className="flex items-center gap-2 group"
         >
           {awayRating > 0 && (
@@ -144,7 +165,9 @@ export default function LineupsView({ data, event }) {
               {awayRating.toFixed(2)}
             </span>
           )}
-          <span className="text-sm font-semibold text-white group-hover:text-[#0aa674] transition-colors">{awayName}</span>
+          <span className="text-sm font-semibold text-white group-hover:text-[#0aa674] transition-colors">
+            {awayName}
+          </span>
         </Link>
       </div>
 
@@ -152,7 +175,8 @@ export default function LineupsView({ data, event }) {
       <div
         className="relative rounded-xl overflow-hidden"
         style={{
-          background: "linear-gradient(180deg, #1a3a1a 0%, #163016 50%, #1a3a1a 100%)",
+          background:
+            "linear-gradient(180deg, #1a3a1a 0%, #163016 50%, #1a3a1a 100%)",
         }}
       >
         {/* Pitch markings */}
@@ -171,7 +195,10 @@ export default function LineupsView({ data, event }) {
           {/* Home Team — top half */}
           <div className="flex flex-col items-center gap-6 py-6 px-2">
             {homeRows.map((pos) => (
-              <div key={`home-${pos}`} className="flex justify-around w-full px-2 md:px-8">
+              <div
+                key={`home-${pos}`}
+                className="flex justify-around w-full px-2 md:px-8"
+              >
                 {homeGroups[pos]?.map((p) => (
                   <PlayerDot key={p.player.id} player={p} side="home" />
                 ))}
@@ -185,7 +212,10 @@ export default function LineupsView({ data, event }) {
               .slice()
               .reverse()
               .map((pos) => (
-                <div key={`away-${pos}`} className="flex justify-around w-full px-2 md:px-8">
+                <div
+                  key={`away-${pos}`}
+                  className="flex justify-around w-full px-2 md:px-8"
+                >
                   {awayGroups[pos]?.map((p) => (
                     <PlayerDot key={p.player.id} player={p} side="away" />
                   ))}

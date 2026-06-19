@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
-import { getArabicName } from "@/features/schedule/utils/mappers";
 
 /** Map SofaScore rowName API fields to zone colors / labels */
 const ZONE_CONFIG = {
@@ -78,11 +77,11 @@ function TeamLogo({ id, name }) {
     );
   return (
     <img
-      src={`/api/sofascore/team/${id}/image`}
+      src={`/api/football/team/${id}/image`}
       alt={name}
       width={24}
       height={24}
-      className="w-6 h-6 object-contain rounded-full bg-slate-800"
+      className="w-6 h-6 object-contain rounded-full bg-slate-850"
       onError={() => setErr(true)}
       loading="lazy"
     />
@@ -157,8 +156,8 @@ export default function StandingsTable({ standings }) {
                 <tbody className="divide-y divide-slate-800/60">
                   {rows.map((row, idx) => {
                     const zone = getZone(row.promotion?.text);
-                    const form = (row.team?.shortName && row.form
-                      ? row.form.split(",")
+                    const form = (row.team?.nameAr && row.form
+                      ? row.form.split("")
                       : []
                     ).slice(0, 5);
 
@@ -181,7 +180,7 @@ export default function StandingsTable({ standings }) {
                                 zone ? "text-white" : "text-slate-500"
                               }`}
                             >
-                              {row.position}
+                              {row.rank}
                             </span>
                           </div>
                         </td>
@@ -194,29 +193,29 @@ export default function StandingsTable({ standings }) {
                           >
                             <TeamLogo id={row.team?.id} name={row.team?.name} />
                             <span className="text-white font-semibold text-sm truncate max-w-[95px] sm:max-w-[140px] group-hover/tlink:text-sky-300 transition-colors">
-                              {getArabicName(row.team?.shortName || row.team?.name, row.team?.fieldTranslations)}
+                              {row.team?.nameAr || row.team?.name}
                             </span>
                           </Link>
                         </td>
 
                         {/* Stats */}
                         <td className="py-2.5 px-2.5 text-center text-slate-300 tabular-nums">
-                          {row.matches}
+                          {row.played}
                         </td>
                         <td className="py-2.5 px-2.5 text-center text-slate-300 tabular-nums hidden sm:table-cell">
-                          {row.wins}
+                          {row.win}
                         </td>
                         <td className="py-2.5 px-2.5 text-center text-slate-300 tabular-nums hidden sm:table-cell">
-                          {row.draws}
+                          {row.draw}
                         </td>
                         <td className="py-2.5 px-2.5 text-center text-slate-300 tabular-nums hidden sm:table-cell">
-                          {row.losses}
+                          {row.lose}
                         </td>
                         <td className="py-2.5 px-2.5 text-center tabular-nums font-medium text-slate-300">
-                          {row.scoreDiffFormatted ?? (row.scoresFor - row.scoresAgainst > 0 ? `+${row.scoresFor - row.scoresAgainst}` : row.scoresFor - row.scoresAgainst)}
+                          {row.goalsDiff > 0 ? `+${row.goalsDiff}` : String(row.goalsDiff)}
                         </td>
                         <td className="py-2.5 px-2.5 text-center text-slate-400 tabular-nums text-xs hidden sm:table-cell">
-                          {row.scoresFor}:{row.scoresAgainst}
+                          {row.goalsFor}:{row.goalsAgainst}
                         </td>
 
                         {/* Points */}

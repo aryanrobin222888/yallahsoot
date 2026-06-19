@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { getArabicName } from "@/features/schedule/utils/mappers";
 import { Trophy } from "lucide-react";
 
 function PlayerPhoto({ playerId, name }) {
@@ -15,7 +14,7 @@ function PlayerPhoto({ playerId, name }) {
     );
   return (
     <img
-      src={`/api/sofascore/player/${playerId}/image`}
+      src={`/api/football/player/${playerId}/image`}
       alt={name}
       width={40}
       height={40}
@@ -32,7 +31,7 @@ function TeamBadge({ teamId, name }) {
     return <span className="text-[10px] text-slate-500">{name?.[0]}</span>;
   return (
     <img
-      src={`/api/sofascore/team/${teamId}/image`}
+      src={`/api/football/team/${teamId}/image`}
       alt={name}
       width={18}
       height={18}
@@ -108,7 +107,7 @@ export default function TopScorers({ scorers }) {
                 {/* Name + Team */}
                 <div className="flex-1 min-w-0">
                   <span className="font-bold text-[13px] text-white truncate max-w-[140px] group-hover:text-[#0aa674] transition-colors leading-tight">
-                    {getArabicName(player?.shortName || player?.name, player?.fieldTranslations)}
+                    {player?.nameAr || player?.name}
                   </span>
                   <div className="flex items-center gap-1 mt-0.5">
                     <Link 
@@ -117,7 +116,7 @@ export default function TopScorers({ scorers }) {
                     >
                       <TeamBadge teamId={team?.id} name={team?.name} />
                       <span className="text-[10px] text-slate-400 font-medium truncate max-w-[120px] hover:text-[#0aa674]">
-                        {getArabicName(team?.shortName || team?.name, team?.fieldTranslations)}
+                        {team?.nameAr || team?.name}
                       </span>
                     </Link>
                   </div>

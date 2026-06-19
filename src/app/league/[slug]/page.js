@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Link from "next/link";
 import { getTournamentBySlug } from "@/lib/tournamentConfig";
-import { fetchFromSofaScore } from "@/lib/sofascore";
+import { fetchFromApiFootball } from "@/lib/apiFootball";
+import { translateNameToArabic } from "@/lib/dbTranslations";
 import LeagueHeader from "@/features/league/components/LeagueHeader";
 import StandingsTable from "@/features/league/components/StandingsTable";
 import TopScorers from "@/features/league/components/TopScorers";
@@ -14,17 +15,6 @@ import { ArrowLeft } from "lucide-react";
 
 // ISR: revalidate every 5 minutes
 export const revalidate = 300;
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-async function safeFetch(url) {
-  try {
-    const { data } = await fetchFromSofaScore(url);
-    return data;
-  } catch {
-    return null;
-  }
-}
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
@@ -67,42 +57,122 @@ export async function generateMetadata({ params }) {
   };
 }
 
+// ─── League Mapping ───────────────────────────────────────────────────────────
+const LEAGUE_MAPPING = {
+  "16": { apiFootballId: 1, season: 2026 },    // World Cup 2026
+  "7": { apiFootballId: 2, season: 2025 },     // Champions League
+  "17": { apiFootballId: 39, season: 2025 },   // Premier League
+  "8": { apiFootballId: 140, season: 2025 },   // La Liga
+  "35": { apiFootballId: 78, season: 2025 },   // Bundesliga
+  "23": { apiFootballId: 135, season: 2025 },  // Serie A
+  "34": { apiFootballId: 61, season: 2025 },   // Ligue 1
+  "955": { apiFootballId: 307, season: 2025 }, // Saudi Pro League
+  "808": { apiFootballId: 233, season: 2025 }, // Egypt Premier League
+  "679": { apiFootballId: 3, season: 2025 },    // Europa League
+};
+
 // ─── Data Fetching ─────────────────────────────────────────────────────────────
 
 async function getLeagueData(tournament) {
-  const base = `https://api.sofascore.com/api/v1/unique-tournament/${tournament.id}/season/${tournament.seasonId}`;
-
-  const [standingsData, scorersData, seasonData] = await Promise.all([
-    safeFetch(`${base}/standings/total`),
-    safeFetch(
-      `${base}/statistics?limit=20&order=-goals&accumulation=total&group=summary`
-    ),
-    safeFetch(
-      `https://api.sofascore.com/api/v1/unique-tournament/${tournament.id}/seasons`
-    ),
-  ]);
-
-  // Extract season year
-  let season = null;
-  if (seasonData?.seasons) {
-    const found = seasonData.seasons.find(
-      (s) => s.id === tournament.seasonId
-    );
-    if (found) {
-      // e.g. "2025/2026" → year = 2025
-      const year = parseInt(found.year?.split("/")?.[0] ?? found.year);
-      season = { year: isNaN(year) ? null : year, name: found.name };
-    }
+  const mapInfo = LEAGUE_MAPPING[String(tournament.id)];
+  if (!mapInfo) {
+    return { standings: null, scorers: [], season: null };
   }
 
-  // SofaScore standings structure: could be a single table or multiple groups
-  const standings = standingsData?.standings ?? null;
+  const apiFootballId = mapInfo.apiFootballId;
+  const seasonYear = mapInfo.season;
 
-  // Statistics endpoint: data.results[] where each entry has
-  // { player, team, goals, assists, ... } fields directly
-  const scorers = scorersData?.results ?? [];
+  try {
+    const [standingsRes, scorersRes] = await Promise.all([
+      fetchFromApiFootball("standings", { league: apiFootballId, season: seasonYear }),
+      fetchFromApiFootball("players/topscorers", { league: apiFootballId, season: seasonYear }),
+    ]);
 
-  return { standings, scorers, season };
+    // Translate Standings
+    const standingsGroupList = standingsRes?.response?.[0]?.league?.standings || [];
+    const translatedStandings = await Promise.all(
+      standingsGroupList.map(async (groupStandings, groupIdx) => {
+        const groupName = groupStandings[0]?.group || `Group ${groupIdx + 1}`;
+        
+        const rows = await Promise.all(
+          groupStandings.map(async (row) => {
+            let promotionText = "";
+            const desc = (row.description || "").toLowerCase();
+            if (desc.includes("champions league")) {
+              promotionText = "Champions League";
+            } else if (desc.includes("europa league")) {
+              promotionText = "Europa League";
+            } else if (desc.includes("conference league")) {
+              promotionText = "Conference League";
+            } else if (desc.includes("relegation")) {
+              promotionText = "Relegation";
+            }
+
+            const arabicName = await translateNameToArabic(row.team?.name);
+
+            return {
+              rank: row.rank,
+              team: {
+                id: row.team?.id,
+                name: row.team?.name,
+                nameAr: arabicName,
+                logo: row.team?.logo,
+              },
+              played: row.all?.played || 0,
+              win: row.all?.win || 0,
+              draw: row.all?.draw || 0,
+              lose: row.all?.lose || 0,
+              goalsFor: row.all?.goals?.for || 0,
+              goalsAgainst: row.all?.goals?.against || 0,
+              goalsDiff: row.goalsDiff ?? 0,
+              points: row.points || 0,
+              form: row.form || "",
+              promotion: promotionText ? { text: promotionText } : null,
+            };
+          })
+        );
+
+        return {
+          name: groupName,
+          rows: rows,
+        };
+      })
+    );
+
+    // Translate Scorers
+    const scorersList = scorersRes?.response || [];
+    const translatedScorers = await Promise.all(
+      scorersList.map(async (item) => {
+        const playerArabic = await translateNameToArabic(item.player?.name);
+        const teamArabic = await translateNameToArabic(item.statistics?.[0]?.team?.name);
+        
+        return {
+          player: {
+            id: item.player?.id,
+            name: item.player?.name,
+            nameAr: playerArabic,
+            photo: item.player?.photo,
+          },
+          team: {
+            id: item.statistics?.[0]?.team?.id,
+            name: item.statistics?.[0]?.team?.name,
+            nameAr: teamArabic,
+            logo: item.statistics?.[0]?.team?.logo,
+          },
+          goals: item.statistics?.[0]?.goals?.total || 0,
+          assists: item.statistics?.[0]?.goals?.assists || 0,
+          matches: item.statistics?.[0]?.games?.appearences || 0,
+        };
+      })
+    );
+
+    const season = { year: seasonYear, name: `${seasonYear}/${seasonYear + 1}` };
+
+    return { standings: translatedStandings, scorers: translatedScorers, season };
+  } catch (err) {
+    console.error("Failed to fetch league data from API-Football:", err.message);
+    return { standings: null, scorers: [], season: null };
+  }
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
