@@ -331,7 +331,7 @@ export async function generateMetadata({ params }) {
       images: images.map((img) => img.url),
     },
     alternates: {
-      canonical: `https://yalashout.com/match/${slug}`,
+      canonical: `https://yellashoots.com/match/${slug}`,
     },
     other: {
       "match-slug": slug,
@@ -417,11 +417,11 @@ export default async function MatchPage({ params }) {
     "@type": "SportsEvent",
     name: `${home} vs ${away} بث مباشر | يلا شوت`,
     sport: "Football",
-    url: `https://yalashout.com/match/${slug}`,
+    url: `https://yellashoots.com/match/${slug}`,
     description: dynamicDescription,
     image: [
-      match.home?.logo || "https://yalashout.com/og-image.jpg",
-      match.away?.logo || "https://yalashout.com/og-image.jpg",
+      match.home?.logo || "https://yellashoots.com/og-image.jpg",
+      match.away?.logo || "https://yellashoots.com/og-image.jpg",
     ].filter(Boolean),
     startDate: startDateISO,
     endDate: endDateISO,
@@ -433,7 +433,7 @@ export default async function MatchPage({ params }) {
     organizer: {
       "@type": "Organization",
       name: "Yallashoot",
-      url: "https://yalashout.com",
+      url: "https://yellashoots.com",
     },
     location: {
       "@type": "Place",
@@ -442,7 +442,7 @@ export default async function MatchPage({ params }) {
     },
     offers: {
       "@type": "Offer",
-      url: `https://yalashout.com/match/${slug}`,
+      url: `https://yellashoots.com/match/${slug}`,
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
@@ -504,13 +504,13 @@ export default async function MatchPage({ params }) {
     name: `${home} vs ${away} بث مباشر — ${comp} | يلا شوت`,
     description: `شاهد مباراة ${home} ضد ${away} بث مباشر${match.time ? ` الساعة ${match.time}` : ""} ضمن ${comp}${match.channel ? ` على قناة ${match.channel}` : ""}. بجودة HD بدون تقطيع على يلا شوت.`,
     thumbnailUrl: [
-      match.home?.logo || "https://yalashout.com/og-image.jpg",
-      match.away?.logo || "https://yalashout.com/og-image.jpg",
+      match.home?.logo || "https://yellashoots.com/og-image.jpg",
+      match.away?.logo || "https://yellashoots.com/og-image.jpg",
     ].filter(Boolean),
     uploadDate: startDateISO,
     duration: "PT2H",
-    embedUrl: match.streamPageUrl || `https://yalashout.com/match/${slug}`,
-    contentUrl: match.streamPageUrl || `https://yalashout.com/match/${slug}`,
+    embedUrl: match.streamPageUrl || `https://yellashoots.com/match/${slug}`,
+    contentUrl: match.streamPageUrl || `https://yellashoots.com/match/${slug}`,
     publication: {
       "@type": "BroadcastEvent",
       isLiveBroadcast: isLive,
@@ -522,7 +522,7 @@ export default async function MatchPage({ params }) {
       name: "يلا شوت",
       logo: {
         "@type": "ImageObject",
-        url: "https://yalashout.com/logo.png",
+        url: "https://yellashoots.com/logo.png",
       },
     },
   };
@@ -536,13 +536,13 @@ export default async function MatchPage({ params }) {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://yalashout.com/",
+        item: "https://yellashoots.com/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: `بث مباشر مباراة ${home} و${away}`,
-        item: `https://yalashout.com/match/${slug}`,
+        item: `https://yellashoots.com/match/${slug}`,
       },
     ],
   };
@@ -573,7 +573,7 @@ export default async function MatchPage({ params }) {
         name: `أين أشاهد مباراة ${home} و${away} بث مباشر؟`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `يمكنك متابعة مباراة ${home} ضد ${away} بث مباشر مجاناً عبر موقع يلا شوت yalashout.com بجودة عالية HD بدون تقطيع.`,
+          text: `يمكنك متابعة مباراة ${home} ضد ${away} بث مباشر مجاناً عبر موقع يلا شوت yellashoots.com بجودة عالية HD بدون تقطيع.`,
         },
       },
     ],
@@ -589,7 +589,7 @@ export default async function MatchPage({ params }) {
     // Google Discover requires at minimum one image >= 1200px wide
     image: [
       article.imageUrl ||
-      `https://yalashout.com/api/og?title=${encodeURIComponent(article.title)}&home=${encodeURIComponent(match.home?.logo || '')}&away=${encodeURIComponent(match.away?.logo || '')}`,
+      `https://yellashoots.com/api/og?title=${encodeURIComponent(article.title)}&home=${encodeURIComponent(match.home?.logo || '')}&away=${encodeURIComponent(match.away?.logo || '')}`,
     ],
     datePublished: article.createdAt
       ? new Date(article.createdAt).toISOString()
@@ -600,22 +600,22 @@ export default async function MatchPage({ params }) {
     author: [{
       "@type": "Organization",
       name: "يلا شوت",
-      url: "https://yalashout.com",
+      url: "https://yellashoots.com",
     }],
     publisher: {
       "@type": "Organization",
       name: "يلا شوت",
       logo: {
         "@type": "ImageObject",
-        url: "https://yalashout.com/logo.png",
+        url: "https://yellashoots.com/logo.png",
         width: 200,
         height: 60,
       },
     },
-    url: `https://yalashout.com/match/${slug}`,
+    url: `https://yellashoots.com/match/${slug}`,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://yalashout.com/match/${slug}`,
+      "@id": `https://yellashoots.com/match/${slug}`,
     },
     articleSection: "كرة القدم",
     inLanguage: "ar",
@@ -639,13 +639,13 @@ export default async function MatchPage({ params }) {
           address: "المدينة, الدولة"
         },
         image: [
-          match.home?.logo || "https://yalashout.com/og-image.jpg",
-          match.away?.logo || "https://yalashout.com/og-image.jpg",
+          match.home?.logo || "https://yellashoots.com/og-image.jpg",
+          match.away?.logo || "https://yellashoots.com/og-image.jpg",
         ].filter(Boolean),
         organizer: {
           "@type": "Organization",
           name: "Yallashoot",
-          url: "https://yalashout.com",
+          url: "https://yellashoots.com",
         },
         performer: [
           {
@@ -661,7 +661,7 @@ export default async function MatchPage({ params }) {
         ],
         offers: {
           "@type": "Offer",
-          url: `https://yalashout.com/match/${slug}`,
+          url: `https://yellashoots.com/match/${slug}`,
           price: "0",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",

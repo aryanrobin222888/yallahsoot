@@ -4,7 +4,7 @@
  * Command line tool to submit a list of dead/deleted links to IndexNow.
  *
  * Usage:
- *   node scripts/ping-dead-links.js https://yalashout.com/match/old-link-1 https://yalashout.com/match/old-link-2
+ *   node scripts/ping-dead-links.js https://yellashoots.com/match/old-link-1 https://yellashoots.com/match/old-link-2
  */
 
 const https = require('https');
@@ -32,7 +32,7 @@ try {
 }
 
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "0a54166f64e0492eb7c27829b8dbfa76";
-const SITE_HOST = "yalashout.com";
+const SITE_HOST = "yellashoots.com";
 
 const args = process.argv.slice(2);
 if (args.length === 0) {
@@ -42,8 +42,8 @@ if (args.length === 0) {
 
 // Filter and validate URLs
 const urls = args.filter(url => {
-  if (!url.startsWith("https://yalashout.com/") && !url.startsWith("https://www.yalashout.com/")) {
-    console.warn(`[Warning] Skipping invalid URL (must start with yalashout.com): ${url}`);
+  if (!url.startsWith("https://yellashoots.com/") && !url.startsWith("https://www.yellashoots.com/")) {
+    console.warn(`[Warning] Skipping invalid URL (must start with yellashoots.com): ${url}`);
     return false;
   }
   return true;

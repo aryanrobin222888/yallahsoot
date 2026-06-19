@@ -49,12 +49,12 @@ export async function generateMetadata({ params }) {
       "Yallashoot",
     ],
     alternates: {
-      canonical: `https://yalashout.com/league/${slug}`,
+      canonical: `https://yellashoots.com/league/${slug}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://yalashout.com/league/${slug}`,
+      url: `https://yellashoots.com/league/${slug}`,
       siteName: "يلا شوت - Yalla Shoot",
       locale: "ar_AR",
       type: "website",
@@ -138,13 +138,13 @@ export default async function LeaguePage({ params }) {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://yalashout.com/",
+        item: "https://yellashoots.com/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: tournament.nameAr,
-        item: `https://yalashout.com/league/${slug}`,
+        item: `https://yellashoots.com/league/${slug}`,
       },
     ],
   };
@@ -155,7 +155,7 @@ export default async function LeaguePage({ params }) {
     "@type": "SportsOrganization",
     name: tournament.name,
     alternateName: tournament.nameAr,
-    url: `https://yalashout.com/league/${slug}`,
+    url: `https://yellashoots.com/league/${slug}`,
     sport: "Football",
     location: {
       "@type": "Place",

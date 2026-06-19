@@ -15,8 +15,8 @@
  *     },
  *     body: JSON.stringify({ 
  *       urls: [
- *         'https://yalashout.com/match/deleted-match-1',
- *         'https://yalashout.com/match/deleted-match-2'
+ *         'https://yellashoots.com/match/deleted-match-1',
+ *         'https://yellashoots.com/match/deleted-match-2'
  *       ] 
  *     })
  *   })
@@ -56,11 +56,11 @@ export async function POST(req) {
     );
   }
 
-  // Validate that all URLs are yalashout.com or www.yalashout.com URLs (prevents abuse)
+  // Validate that all URLs are yellashoots.com or www.yellashoots.com URLs (prevents abuse)
   for (const url of urls) {
-    if (typeof url !== "string" || (!url.startsWith("https://yalashout.com/") && !url.startsWith("https://www.yalashout.com/"))) {
+    if (typeof url !== "string" || (!url.startsWith("https://yellashoots.com/") && !url.startsWith("https://www.yellashoots.com/"))) {
       return NextResponse.json(
-        { error: `URL must be a yalashout.com or www.yalashout.com URL: ${url}` },
+        { error: `URL must be a yellashoots.com or www.yellashoots.com URL: ${url}` },
         { status: 400 }
       );
     }

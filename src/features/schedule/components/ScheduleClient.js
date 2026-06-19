@@ -54,7 +54,7 @@ export default function ScheduleClient({ initialMatches, serverDateStr, children
               <a href="https://t.me/+kDM7uK-Kq20wODlk" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="text-white hover:text-[#0aa674] transition-colors duration-300 p-2 hover:bg-slate-800 rounded-full">
                 <TelegramIcon className="w-5 h-5" />
               </a>
-              <a href="https://www.tiktok.com/@yalashout.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-white hover:text-[#0aa674] transition-colors duration-300 p-2 hover:bg-slate-800 rounded-full">
+              <a href="https://www.tiktok.com/@yellashoots.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-white hover:text-[#0aa674] transition-colors duration-300 p-2 hover:bg-slate-800 rounded-full">
                 <TikTokIcon className="w-5 h-5" />
               </a>
               <a href="https://x.com/six1398361" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="text-white hover:text-[#0aa674] transition-colors duration-300 p-2 hover:bg-slate-800 rounded-full">

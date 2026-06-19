@@ -34,7 +34,7 @@ export default function ContactForm() {
             {
               icon: Mail,
               title: "البريد الإلكتروني",
-              value: "contact@yalashout.com",
+              value: "contact@yellashoots.com",
             },
             {
               icon: Phone,

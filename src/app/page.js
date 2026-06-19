@@ -41,7 +41,7 @@ export const metadata = {
     "yalla shoot",
   ],
   alternates: {
-    canonical: "https://yalashout.com",
+    canonical: "https://yellashoots.com",
   },
 };
 
@@ -49,7 +49,7 @@ const faqData = [
   {
     question: "أين أشاهد مباريات اليوم بث مباشر مجاناً؟",
     answer:
-      "يمكنك متابعة جميع مباريات اليوم بث مباشر مجاناً عبر موقع يلا شوت yalashout.com، الذي يجمع روابط البث المباشر لجميع المباريات في صفحة واحدة محدّثة لحظياً.",
+      "يمكنك متابعة جميع مباريات اليوم بث مباشر مجاناً عبر موقع يلا شوت yellashoots.com، الذي يجمع روابط البث المباشر لجميع المباريات في صفحة واحدة محدّثة لحظياً.",
   },
   {
     question: "ما هي مباريات اليوم في دوري أبطال أوروبا؟",
@@ -136,7 +136,7 @@ export default async function SchedulePageV2() {
           المباريات من أبرز الدوريات العالمية كالدوري السعودي للمحترفين، دوري
           أبطال أوروبا، الدوري الإسباني، الدوري الإنجليزي الممتاز، والدوري
           المصري. يمكنك مشاهدة مباريات اليوم بث مباشر (yalla live) مجاناً وبدون تقطيع. 
-          نوفر عبر كوره لايف يلا شوت تجربة مشاهدة ممتعة عبر صفحة <a href="https://yalashout.com/matches-today" className="text-emerald-500 hover:underline">مباريات اليوم</a>.
+          نوفر عبر كوره لايف يلا شوت تجربة مشاهدة ممتعة عبر صفحة <a href="https://yellashoots.com/matches-today" className="text-emerald-500 hover:underline">مباريات اليوم</a>.
         </p>
 
         <h3 className="text-xl font-bold text-emerald-500 mb-3 mt-8">

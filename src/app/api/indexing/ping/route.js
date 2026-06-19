@@ -10,7 +10,7 @@
  *   fetch('/api/indexing/ping', {
  *     method: 'POST',
  *     headers: { 'Content-Type': 'application/json', 'x-ping-secret': process.env.INDEXING_PING_SECRET },
- *     body: JSON.stringify({ url: 'https://yalashout.com/match/real-madrid-vs-getafe-123' })
+ *     body: JSON.stringify({ url: 'https://yellashoots.com/match/real-madrid-vs-getafe-123' })
  *   })
  */
 
@@ -49,10 +49,10 @@ export async function POST(req) {
     );
   }
 
-  // Validate URL is a yalashout.com URL (prevents pinging arbitrary domains)
-  if (!url.startsWith("https://yalashout.com/")) {
+  // Validate URL is a yellashoots.com URL (prevents pinging arbitrary domains)
+  if (!url.startsWith("https://yellashoots.com/")) {
     return NextResponse.json(
-      { error: "URL must be a yalashout.com URL" },
+      { error: "URL must be a yellashoots.com URL" },
       { status: 400 }
     );
   }

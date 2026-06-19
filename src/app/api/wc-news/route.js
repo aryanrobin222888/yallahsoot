@@ -75,7 +75,7 @@ export async function POST(req) {
 
     // ── Ping Google + Bing if article is published (fire-and-forget) ──────────
     if (status === "PUBLISHED") {
-      const articleUrl = `https://yalashout.com/world-cup/news/${slug}`;
+      const articleUrl = `https://yellashoots.com/world-cup/news/${slug}`;
       pingGoogleIndex(articleUrl).catch(() => {});
       pingIndexNow(articleUrl).catch(() => {});
     }

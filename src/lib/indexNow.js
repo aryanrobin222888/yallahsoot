@@ -12,13 +12,13 @@
  */
 
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "0a54166f64e0492eb7c27829b8dbfa76";
-const SITE_HOST = "yalashout.com";
+const SITE_HOST = "yellashoots.com";
 const BING_ENDPOINT = "https://www.bing.com/indexnow";
 
 /**
  * Submits a single URL to Bing via IndexNow.
  *
- * @param {string} url - Full canonical URL, e.g. "https://yalashout.com/match/real-madrid-vs-getafe-123"
+ * @param {string} url - Full canonical URL, e.g. "https://yellashoots.com/match/real-madrid-vs-getafe-123"
  * @returns {Promise<{ success: boolean, message: string }>}
  */
 export async function pingIndexNow(url) {

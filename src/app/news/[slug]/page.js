@@ -118,15 +118,15 @@ export async function generateMetadata({ params }) {
     const article = await SiteArticle.findOne({ site: "yallashoot", slug, status: "PUBLISHED" }).lean();
     if (!article) return { title: "مقال غير موجود | يلا شوت" };
 
-    const imageUrl = article.imageUrl || `https://yalashout.com/api/og?title=${encodeURIComponent(article.title)}`;
+    const imageUrl = article.imageUrl || `https://yellashoots.com/api/og?title=${encodeURIComponent(article.title)}`;
     return {
       title: `${article.title} | يلا شوت`,
       description: article.excerpt,
-      alternates: { canonical: `https://yalashout.com/news/${article.slug}` },
+      alternates: { canonical: `https://yellashoots.com/news/${article.slug}` },
       openGraph: {
         title: article.title,
         description: article.excerpt,
-        url: `https://yalashout.com/news/${article.slug}`,
+        url: `https://yellashoots.com/news/${article.slug}`,
         type: "article",
         publishedTime: article.publishedAt,
         authors: [article.author || "يلا شوت"],
@@ -173,16 +173,16 @@ export default async function YallashootArticlePage({ params }) {
 
   const related = await getRelated(slug);
   const publishedDate = new Date(article.publishedAt).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
-  const articleUrl = `https://yalashout.com/news/${article.slug}`;
+  const articleUrl = `https://yellashoots.com/news/${article.slug}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: article.title,
     description: article.excerpt,
-    image: article.imageUrl || `https://yalashout.com/api/og?title=${encodeURIComponent(article.title)}`,
-    author: { "@type": "Organization", name: article.author || "يلا شوت", url: "https://yalashout.com" },
-    publisher: { "@type": "Organization", name: "يلا شوت", url: "https://yalashout.com", logo: { "@type": "ImageObject", url: "https://yalashout.com/logo.png" } },
+    image: article.imageUrl || `https://yellashoots.com/api/og?title=${encodeURIComponent(article.title)}`,
+    author: { "@type": "Organization", name: article.author || "يلا شوت", url: "https://yellashoots.com" },
+    publisher: { "@type": "Organization", name: "يلا شوت", url: "https://yellashoots.com", logo: { "@type": "ImageObject", url: "https://yellashoots.com/logo.png" } },
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
@@ -194,8 +194,8 @@ export default async function YallashootArticlePage({ params }) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://yalashout.com" },
-      { "@type": "ListItem", position: 2, name: "أخبار كرة القدم", item: "https://yalashout.com/news" },
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://yellashoots.com" },
+      { "@type": "ListItem", position: 2, name: "أخبار كرة القدم", item: "https://yellashoots.com/news" },
       { "@type": "ListItem", position: 3, name: article.title, item: articleUrl },
     ],
   };

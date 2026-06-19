@@ -10,12 +10,12 @@ export const metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://yalashout.com/terms",
+    canonical: "https://yellashoots.com/terms",
   },
   openGraph: {
     title: "الشروط والأحكام — يلا شوت",
     description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت. تعرف على سياسة الاستخدام والقواعد المنظمة.",
-    url: "https://yalashout.com/terms",
+    url: "https://yellashoots.com/terms",
     images: ["/og-image.jpg"],
     type: "website",
     siteName: "يلا شوت",

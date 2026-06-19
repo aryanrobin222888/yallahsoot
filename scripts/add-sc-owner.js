@@ -15,7 +15,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE_URL = "https://yalashout.com/"; // must match Search Console property exactly
+const SITE_URL = "https://yellashoots.com/"; // must match Search Console property exactly
 const SERVICE_ACCOUNT_EMAIL = "yallashoot-indexer@yallashoot-indexing.iam.gserviceaccount.com";
 const KEY_PATH = path.join(__dirname, "../google-indexing-key.json");
 

@@ -100,7 +100,7 @@ export default function Footer() {
             <a href="https://t.me/+kDM7uK-Kq20wODlk" target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="text-white hover:text-[#0aa674] transition-colors duration-300" title="Telegram">
               <TelegramIcon className="w-5 h-5" />
             </a>
-            <a href="https://www.tiktok.com/@yalashout.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-white hover:text-[#0aa674] transition-colors duration-300" title="TikTok">
+            <a href="https://www.tiktok.com/@yellashoots.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-white hover:text-[#0aa674] transition-colors duration-300" title="TikTok">
               <TikTokIcon className="w-5 h-5" />
             </a>
             <a href="https://x.com/six1398361" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="text-white hover:text-[#0aa674] transition-colors duration-300" title="X (Twitter)">

@@ -24,7 +24,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://yalashout.com"),
+  metadataBase: new URL("https://yellashoots.com"),
   manifest: "/manifest.json",
   title: {
     default: "يلا شوت | مباريات اليوم بث مباشر لايف | Yalla Shoot",
@@ -69,7 +69,7 @@ export const metadata = {
   creator: "Yallashoot",
   publisher: "Yallashoot",
   alternates: {
-    canonical: "https://yalashout.com",
+    canonical: "https://yellashoots.com",
   },
   verification: {
     google: "a_BdI3p-yHYsUxcVQ_4PdB9iVR98xbnTf0aHEhhe47w", // Replace with your actual Google Search Console verification code
@@ -78,7 +78,7 @@ export const metadata = {
     title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
     description:
       "تابع مباريات اليوم بث مباشر ونتائج البطولات العالمية والمحلية عبر يلا شوت Yalla Shoot الجديد بدون تقطيع وبشكل حصري.",
-    url: "https://yalashout.com",
+    url: "https://yellashoots.com",
     siteName: "يلا شوت",
     locale: "ar_AR",
     type: "website",
@@ -116,10 +116,10 @@ const websiteJsonLd = {
   "@type": "WebSite",
   name: "يلا شوت",
   alternateName: "Yallashoot",
-  url: "https://yalashout.com",
+  url: "https://yellashoots.com",
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://yalashout.com/?q={search_term_string}",
+    target: "https://yellashoots.com/?q={search_term_string}",
     "query-input": "required name=search_term_string",
   },
 };
@@ -129,12 +129,12 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "يلا شوت",
   alternateName: "Yallashoot",
-  url: "https://yalashout.com",
-  logo: "https://yalashout.com/logo.png",
+  url: "https://yellashoots.com",
+  logo: "https://yellashoots.com/logo.png",
   sameAs: [
     "https://www.facebook.com/profile.php?id=61584373584701",
     "https://t.me/+kDM7uK-Kq20wODlk",
-    "https://www.tiktok.com/@yalashout.com",
+    "https://www.tiktok.com/@yellashoots.com",
     "https://x.com/six1398361",
   ],
 };

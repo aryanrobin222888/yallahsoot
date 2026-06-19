@@ -10,12 +10,12 @@ export const metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://yalashout.com/privacy",
+    canonical: "https://yellashoots.com/privacy",
   },
   openGraph: {
     title: "سياسة الخصوصية — يلا شوت",
     description: "سياسة الخصوصية الخاصة بموقع يلا شوت (Yallashoot). تعرف على كيفية حماية معلوماتك أثناء استخدام الموقع.",
-    url: "https://yalashout.com/privacy",
+    url: "https://yellashoots.com/privacy",
     images: ["/og-image.jpg"],
     type: "website",
     siteName: "يلا شوت",

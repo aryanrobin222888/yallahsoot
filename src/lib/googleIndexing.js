@@ -135,7 +135,7 @@ function loadServiceAccount() {
 /**
  * Pings the Google Indexing API to request immediate crawl of a URL.
  *
- * @param {string} url  - Full canonical URL to index, e.g. "https://yalashout.com/match/real-madrid-vs-getafe-123"
+ * @param {string} url  - Full canonical URL to index, e.g. "https://yellashoots.com/match/real-madrid-vs-getafe-123"
  * @param {"URL_UPDATED"|"URL_DELETED"} type - Notification type (default: URL_UPDATED)
  * @returns {Promise<{ success: boolean, message: string }>}
  */

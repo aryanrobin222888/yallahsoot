@@ -122,7 +122,7 @@ export async function POST(req) {
     // ── Ping Google + Bing for each new match URL (fire-and-forget) ──────
     const urls = matches
       .filter((m) => m.id)
-      .map((m) => `https://yalashout.com/match/${generateMatchSlug(m)}`);
+      .map((m) => `https://yellashoots.com/match/${generateMatchSlug(m)}`);
 
     // Don't await — both run in the background so the API response is instant
     pingGoogleIndexBatch(urls).catch(() => {});

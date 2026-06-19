@@ -14,7 +14,7 @@ export const metadata = {
     "يلا شوت مباريات اليوم",
   ],
   alternates: {
-    canonical: "https://yalashout.com/matches-today",
+    canonical: "https://yellashoots.com/matches-today",
   },
 };
 

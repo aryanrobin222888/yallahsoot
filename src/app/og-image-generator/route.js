@@ -85,7 +85,7 @@ export async function GET() {
             display: "flex",
           }}
         >
-          yalashout.com
+          yellashoots.com
         </div>
         <div
           style={{

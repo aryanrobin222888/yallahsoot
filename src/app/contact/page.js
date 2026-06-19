@@ -9,12 +9,12 @@ export const metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://yalashout.com/contact",
+    canonical: "https://yellashoots.com/contact",
   },
   openGraph: {
     title: "تواصل معنا — يلا شوت",
     description: "تواصل مع فريق يلا شوت لأي استفسار حول مباريات اليوم، البث المباشر، الإعلانات، أو الإبلاغ عن أي مشاكل تقنية تواجهك أثناء تصفح الموقع.",
-    url: "https://yalashout.com/contact",
+    url: "https://yellashoots.com/contact",
     images: ["/og-image.jpg"],
     type: "website",
     siteName: "يلا شوت",
