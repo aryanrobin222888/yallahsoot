@@ -69,6 +69,7 @@ const LEAGUE_MAPPING = {
   "955": { apiFootballId: 307, season: 2025 }, // Saudi Pro League
   "808": { apiFootballId: 233, season: 2025 }, // Egypt Premier League
   "679": { apiFootballId: 3, season: 2025 },    // Europa League
+  "200": { apiFootballId: 239, season: 2025 }, // Morocco Botola Pro
 };
 
 // ─── Data Fetching ─────────────────────────────────────────────────────────────

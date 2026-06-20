@@ -13,6 +13,7 @@ const LEAGUE_MAPPING = {
   "955": { apiFootballId: 307, season: 2025 }, // Saudi Pro League
   "808": { apiFootballId: 233, season: 2025 }, // Egypt Premier League
   "679": { apiFootballId: 3, season: 2025 },    // Europa League
+  "200": { apiFootballId: 239, season: 2025 }, // Morocco Botola Pro
 };
 
 export const dynamic = "force-dynamic";
@@ -35,8 +36,13 @@ export async function GET(req, { params }) {
         if (match) cdnUrl = `https://media.api-sports.io/football/players/${match[1]}.png`;
       } else if (pathStr.includes("unique-tournament/")) {
         const match = pathStr.match(/unique-tournament\/(\d+)/);
-        if (match && LEAGUE_MAPPING[match[1]]) {
-          cdnUrl = `https://media.api-sports.io/football/leagues/${LEAGUE_MAPPING[match[1]].apiFootballId}.png`;
+        if (match) {
+          const tournamentId = match[1];
+          if (LEAGUE_MAPPING[tournamentId]) {
+            cdnUrl = `https://media.api-sports.io/football/leagues/${LEAGUE_MAPPING[tournamentId].apiFootballId}.png`;
+          } else {
+            cdnUrl = `https://api.sofascore.com/api/v1/unique-tournament/${tournamentId}/image`;
+          }
         }
       }
 

@@ -6,17 +6,11 @@ import MatchRow from "./MatchRow";
 import { getArabicName, mapEventToMatch } from "@/features/schedule/utils/mappers";
 import { getSlugById } from "@/lib/tournamentConfig";
 
-// Inject Cloudinary transformation params to serve a small WebP
-function cloudinaryOptimized(url, size = 32) {
-  if (!url || !url.includes('res.cloudinary.com')) return url;
-  return url.replace('/upload/', `/upload/w_${size},h_${size},c_fit,f_auto,q_auto/`);
-}
 
 // Internal Component for Logo Fallback
 const TournamentLogo = ({ id, name, defaultLogo }) => {
   const [imgSrc, setImgSrc] = useState(
-    cloudinaryOptimized(defaultLogo) ||
-    cloudinaryOptimized(`https://res.cloudinary.com/dcssegtok/image/upload/koora-press/competitions/${id}.png`)
+    `/api/football/unique-tournament/${id}/image`
   );
   
   const [attempt, setAttempt] = useState(0);
@@ -72,14 +66,12 @@ export default function CompetitionGroup({ competition, index, selectedDate }) {
       compName.includes("كأس العالم"))
   ) {
     utId = 16;
-    utLogo = "/api/sofascore/unique-tournament/16/image"; // force local proxy logo directly
+    utLogo = "/api/football/unique-tournament/16/image"; // force local proxy logo directly
   }
 
-  const tournamentLogo =
-    utLogo ||
-    (utId
-      ? `https://res.cloudinary.com/dcssegtok/image/upload/koora-press/competitions/${utId}.png`
-      : null);
+  const tournamentLogo = utId
+    ? `/api/football/unique-tournament/${utId}/image`
+    : null;
 
   // Stagger container variants
   const containerVariants = {
