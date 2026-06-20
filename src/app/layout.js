@@ -62,7 +62,12 @@ export const metadata = {
     canonical: "https://yellashoots.com",
   },
   verification: {
-    google: "a_BdI3p-yHYsUxcVQ_4PdB9iVR98xbnTf0aHEhhe47w", // Replace with your actual Google Search Console verification code
+    google: "a_BdI3p-yHYsUxcVQ_4PdB9iVR98xbnTf0aHEhhe47w",
+    // ── Bing Webmaster Tools ──
+    // الحصول على الكود: https://www.bing.com/webmasters → Add Site → Meta Tag
+    other: {
+      "msvalidate.01": "E985DFA56D4E53E2ABC376166D48BBE4",
+    },
   },
   openGraph: {
     title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",

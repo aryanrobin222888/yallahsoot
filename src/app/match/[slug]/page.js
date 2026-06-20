@@ -508,7 +508,7 @@ export default async function MatchPage({ params }) {
     eventStatus: ["CANCELLED", "cancelled"].includes(match.status)
       ? "https://schema.org/EventCancelled"
       : isFinished
-      ? "https://schema.org/EventMoved"
+      ? "https://schema.org/EventCompleted"
       : "https://schema.org/EventScheduled",
     organizer: {
       "@type": "Organization",
@@ -711,7 +711,7 @@ export default async function MatchPage({ params }) {
         eventStatus: ["CANCELLED", "cancelled"].includes(match.status)
           ? "https://schema.org/EventCancelled"
           : isFinished
-          ? "https://schema.org/EventMoved"
+          ? "https://schema.org/EventCompleted"
           : "https://schema.org/EventScheduled",
         location: {
           "@type": "Place",

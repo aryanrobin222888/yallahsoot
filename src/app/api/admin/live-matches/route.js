@@ -127,6 +127,8 @@ export async function POST(req) {
     // Don't await — both run in the background so the API response is instant
     pingGoogleIndexBatch(urls).catch(() => {});
     pingIndexNowBatch(urls).catch(() => {});
+    // ── Ping Bing Sitemap (notifies Bing crawler of sitemap update) ──
+    fetch("https://www.bing.com/ping?sitemap=https://yellashoots.com/sitemap.xml").catch(() => {});
 
     return NextResponse.json({
       success: true,
