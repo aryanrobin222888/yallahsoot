@@ -73,14 +73,14 @@ export default function CompetitionGroup({ competition, index, selectedDate }) {
     ? `/api/football/unique-tournament/${utId}/image`
     : null;
 
-  // Stagger container variants
+  // Stagger container variants — minimal delay to avoid blocking LCP
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: index * 0.1 // Stagger groups as well
+        staggerChildren: 0.04,
+        delayChildren: index === 0 ? 0 : index * 0.03 // first group = instant
       }
     }
   };
@@ -94,9 +94,9 @@ export default function CompetitionGroup({ competition, index, selectedDate }) {
     >
       {/* Header - Simple & Clean */}
       <m.div 
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: index * 0.1, duration: 0.5 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: index === 0 ? 0 : index * 0.05, duration: 0.3 }}
         className="flex items-center gap-3 mb-5 pl-1"
       >
           {utId && (

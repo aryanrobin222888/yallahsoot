@@ -2,10 +2,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import QueryProvider from "@/providers/QueryProvider";
 import { Cairo } from "next/font/google";
-import LeftSidebarAds from "@/components/LeftSidebarAds";
-import RightSidebarAds from "@/components/RightSidebarAds";
 import Script from "next/script";
-import CappedPopunder from "@/components/CappedPopunder";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 
 
@@ -136,26 +133,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl" className={cairo.variable} suppressHydrationWarning>
       <head>
-        {/* Clickadu Domain Verification */}
-        <meta name="clckd" content="2ea6cd5ea9214fdfa76c3e1bdf4c2e86" />
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0CR319JR3"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-
-              gtag('config', 'G-J0CR319JR3');
-            `,
-          }}
-        />
         {/* ── Preconnect hints for critical origins (reduce latency) ── */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://img.sofascore.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://api.sofascore.com" />
         <link rel="dns-prefetch" href="https://img.sofascore.com" />
+        <link rel="dns-prefetch" href="https://flagcdn.com" />
+        {/* ── Preload LCP image (logo) ── */}
+        <link rel="preload" href="/logo.webp" as="image" type="image/webp" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -166,34 +152,24 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body style={{ backgroundColor: "#020617", color: "#f8fafc" }} suppressHydrationWarning>
-            <QueryProvider>
-              {/* Capped Popunder Loader (Runs once per user per 24h) */}
-              <CappedPopunder />
-              {/* Content and Sidebar Wrapper */}
-              <div className="relative z-10 min-h-screen flex flex-col">
-                <div className="flex-1 w-full max-w-[1600px] mx-auto px-4 md:px-6 flex gap-6 relative">
-                  {/* Sticky Left Sidebar Ads Column (يمين في وضع RTL) */}
-                  <LeftSidebarAds />
-
-                  {/* Main Content Column */}
-                  <div className="flex-1 min-w-0">
-                    {children}
-                  </div>
-
-                  {/* Sticky Right Sidebar Ads Column (يسار في وضع RTL) */}
-                  <RightSidebarAds />
-                </div>
-              </div>
-
-              {/* Toast */}
-              <Toaster
-                position="bottom-left"
-                richColors
-                closeButton
-              />
-              {/* PWA Install Prompt */}
-              <PWAInstallPrompt />
-            </QueryProvider>
+        <QueryProvider>
+          {children}
+          <Toaster position="bottom-left" richColors closeButton />
+          <PWAInstallPrompt />
+          {/* ── Google Analytics (deferred — does NOT block rendering) ── */}
+          <Script
+            src="https://www.googletagmanager.com/gtag/js?id=G-J0CR319JR3"
+            strategy="afterInteractive"
+          />
+          <Script id="gtag-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-J0CR319JR3', { send_page_view: true });
+            `}
+          </Script>
+        </QueryProvider>
       </body>
     </html>
   );

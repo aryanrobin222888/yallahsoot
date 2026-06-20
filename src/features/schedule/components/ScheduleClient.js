@@ -89,9 +89,9 @@ export default function ScheduleClient({ initialMatches, serverDateStr, children
                     كأس العالم 2026 FIFA™
                   </h2>
                   <div className="flex items-center gap-1.5 shrink-0" dir="ltr">
-                    <img src="https://flagcdn.com/w40/us.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm" alt="USA" />
-                    <img src="https://flagcdn.com/w40/ca.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm -ml-2" alt="Canada" />
-                    <img src="https://flagcdn.com/w40/mx.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm -ml-2" alt="Mexico" />
+                    <img src="https://flagcdn.com/w40/us.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm" alt="USA" width={24} height={24} fetchPriority="low" />
+                    <img src="https://flagcdn.com/w40/ca.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm -ml-2" alt="Canada" width={24} height={24} fetchPriority="low" />
+                    <img src="https://flagcdn.com/w40/mx.png" className="w-6 h-6 rounded-full border border-[#2e3192] object-cover shadow-sm -ml-2" alt="Mexico" width={24} height={24} fetchPriority="low" />
                   </div>
                 </div>
 
