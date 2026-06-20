@@ -981,39 +981,47 @@ export default async function MatchPage({ params }) {
                 </p>
 
                 {/* Dynamic Lineups */}
-                {sofaDetails.lineups && (sofaDetails.lineups.home?.players || sofaDetails.lineups.away?.players) && (
-                  <div className="my-8">
-                    <h3 className="text-lg font-bold text-white mb-4">
-                      تشكيلة الفريقين المتوقعة / الرسمية
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
-                        <h4 className="text-[#0aa674] font-bold mb-3 text-sm border-b border-slate-800 pb-2">{home}</h4>
-                        <ul className="space-y-1.5 text-xs text-gray-300">
-                          {sofaDetails.lineups.home?.players?.slice(0, 11).map((p, idx) => (
-                            <li key={idx} className="flex items-center gap-2">
-                              <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold text-[10px]">{p.shirtNumber || (idx + 1)}</span>
-                              <span>{p.player?.name}</span>
-                              <span className="text-[10px] text-slate-500 font-semibold uppercase">({p.player?.position})</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
-                        <h4 className="text-[#0aa674] font-bold mb-3 text-sm border-b border-slate-800 pb-2">{away}</h4>
-                        <ul className="space-y-1.5 text-xs text-gray-300">
-                          {sofaDetails.lineups.away?.players?.slice(0, 11).map((p, idx) => (
-                            <li key={idx} className="flex items-center gap-2">
-                              <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold text-[10px]">{p.shirtNumber || (idx + 1)}</span>
-                              <span>{p.player?.name}</span>
-                              <span className="text-[10px] text-slate-500 font-semibold uppercase">({p.player?.position})</span>
-                            </li>
-                          ))}
-                        </ul>
+                {(() => {
+                  const homePlayers = sofaDetails?.lineups?.home?.players;
+                  const awayPlayers = sofaDetails?.lineups?.away?.players;
+                  if (!Array.isArray(homePlayers) && !Array.isArray(awayPlayers)) return null;
+
+                  return (
+                    <div className="my-8">
+                      <h3 className="text-lg font-bold text-white mb-4">
+                        تشكيلة الفريقين المتوقعة / الرسمية
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+                          <h4 className="text-[#0aa674] font-bold mb-3 text-sm border-b border-slate-800 pb-2">{home}</h4>
+                          <ul className="space-y-1.5 text-xs text-gray-300">
+                            {Array.isArray(homePlayers) && homePlayers.slice(0, 11).map((p, idx) => (
+                              <li key={idx} className="flex items-center gap-2">
+                                <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold text-[10px]">{p?.shirtNumber || (idx + 1)}</span>
+                                <span>{p?.player?.name || "لاعب"}</span>
+                                {p?.player?.position && <span className="text-[10px] text-slate-500 font-semibold uppercase">({p.player.position})</span>}
+                              </li>
+                            ))}
+                            {!Array.isArray(homePlayers) && <li>التشكيلة غير متوفرة حالياً</li>}
+                          </ul>
+                        </div>
+                        <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+                          <h4 className="text-[#0aa674] font-bold mb-3 text-sm border-b border-slate-800 pb-2">{away}</h4>
+                          <ul className="space-y-1.5 text-xs text-gray-300">
+                            {Array.isArray(awayPlayers) && awayPlayers.slice(0, 11).map((p, idx) => (
+                              <li key={idx} className="flex items-center gap-2">
+                                <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold text-[10px]">{p?.shirtNumber || (idx + 1)}</span>
+                                <span>{p?.player?.name || "لاعب"}</span>
+                                {p?.player?.position && <span className="text-[10px] text-slate-500 font-semibold uppercase">({p.player.position})</span>}
+                              </li>
+                            ))}
+                            {!Array.isArray(awayPlayers) && <li>التشكيلة غير متوفرة حالياً</li>}
+                          </ul>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
 
                 {/* Injuries & Absences statement */}
                 <h3 className="text-lg font-bold text-white mb-3 mt-6">
@@ -1025,57 +1033,61 @@ export default async function MatchPage({ params }) {
 
                 {/* Dynamic Stats Table */}
                 {(() => {
-                  const allPeriod = sofaDetails.statistics?.statistics?.find(s => s.period === "ALL");
-                  if (allPeriod) {
-                    const items = [];
-                    allPeriod.groups.forEach(g => {
+                  const statsArray = sofaDetails.statistics?.statistics;
+                  if (!Array.isArray(statsArray)) return null;
+
+                  const allPeriod = statsArray.find(s => s?.period === "ALL");
+                  if (!allPeriod || !Array.isArray(allPeriod.groups)) return null;
+
+                  const items = [];
+                  allPeriod.groups.forEach(g => {
+                    if (Array.isArray(g?.statisticsItems)) {
                       g.statisticsItems.forEach(item => {
-                        if (["Ball possession", "Total shots", "Shots on target", "Corner kicks", "Fouls", "Yellow cards"].includes(item.name)) {
+                        if (item && ["Ball possession", "Total shots", "Shots on target", "Corner kicks", "Fouls", "Yellow cards"].includes(item.name)) {
                           items.push(item);
                         }
                       });
-                    });
-
-                    if (items.length > 0) {
-                      const arabicNames = {
-                        "Ball possession": "الاستحواذ",
-                        "Total shots": "إجمالي التسديدات",
-                        "Shots on target": "التسديدات على المرمى",
-                        "Corner kicks": "الضربات الركنية",
-                        "Fouls": "الأخطاء",
-                        "Yellow cards": "البطاقات الصفراء"
-                      };
-
-                      return (
-                        <div className="my-8">
-                          <h3 className="text-lg font-bold text-white mb-4">
-                            إحصائيات المواجهة المباشرة
-                          </h3>
-                          <div className="overflow-x-auto">
-                            <table className="w-full text-sm text-right text-gray-300 border-collapse border border-slate-800">
-                              <thead>
-                                <tr className="bg-slate-800 text-white">
-                                  <th className="border border-slate-700 p-2.5 text-right">{home}</th>
-                                  <th className="border border-slate-700 p-2.5 text-center">الإحصائية</th>
-                                  <th className="border border-slate-700 p-2.5 text-left">{away}</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {items.map((item, idx) => (
-                                  <tr key={idx} className={idx % 2 === 1 ? "bg-slate-900/30" : ""}>
-                                    <td className="border border-slate-850 p-2.5 text-right font-bold text-white">{item.home}</td>
-                                    <td className="border border-slate-850 p-2.5 text-center text-slate-400">{arabicNames[item.name] || item.name}</td>
-                                    <td className="border border-slate-850 p-2.5 text-left font-bold text-white">{item.away}</td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                      );
                     }
-                  }
-                  return null;
+                  });
+
+                  if (items.length === 0) return null;
+
+                  const arabicNames = {
+                    "Ball possession": "الاستحواذ",
+                    "Total shots": "إجمالي التسديدات",
+                    "Shots on target": "التسديدات على المرمى",
+                    "Corner kicks": "الضربات الركنية",
+                    "Fouls": "الأخطاء",
+                    "Yellow cards": "البطاقات الصفراء"
+                  };
+
+                  return (
+                    <div className="my-8">
+                      <h3 className="text-lg font-bold text-white mb-4">
+                        إحصائيات المواجهة المباشرة
+                      </h3>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-sm text-right text-gray-300 border-collapse border border-slate-800">
+                          <thead>
+                            <tr className="bg-slate-800 text-white">
+                              <th className="border border-slate-700 p-2.5 text-right">{home}</th>
+                              <th className="border border-slate-700 p-2.5 text-center">الإحصائية</th>
+                              <th className="border border-slate-700 p-2.5 text-left">{away}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {items.map((item, idx) => (
+                              <tr key={idx} className={idx % 2 === 1 ? "bg-slate-900/30" : ""}>
+                                <td className="border border-slate-850 p-2.5 text-right font-bold text-white">{item.home || "0"}</td>
+                                <td className="border border-slate-850 p-2.5 text-center text-slate-400">{arabicNames[item.name] || item.name}</td>
+                                <td className="border border-slate-850 p-2.5 text-left font-bold text-white">{item.away || "0"}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  );
                 })()}
 
                 <h3 className="text-lg font-bold text-white mb-3 mt-6">
