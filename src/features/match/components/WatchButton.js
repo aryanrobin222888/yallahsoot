@@ -97,10 +97,9 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
     if (isWithin4Hours && streamPageUrl) {
       return (
         <div className="flex flex-col items-center gap-4">
-          <Link
-            href={streamPageUrl}
-            target="_blank"
-            className="group/btn relative inline-flex items-center gap-2 sm:gap-3 bg-[#0aa674] hover:bg-[#08c285] text-white font-bold text-sm sm:text-base md:text-xl px-6 py-3 sm:px-10 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg shadow-[#0aa674]/30 hover:shadow-[#0aa674]/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden"
+          <button
+            onClick={() => window.open(streamPageUrl, "_blank", "noopener,noreferrer")}
+            className="group/btn relative inline-flex items-center gap-2 sm:gap-3 bg-[#0aa674] hover:bg-[#08c285] text-white font-bold text-sm sm:text-base md:text-xl px-6 py-3 sm:px-10 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg shadow-[#0aa674]/30 hover:shadow-[#0aa674]/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden cursor-pointer"
           >
             {/* Shimmer sweep on hover */}
             <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 pointer-events-none" />
@@ -109,7 +108,7 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
               <path fillRule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clipRule="evenodd" />
             </svg>
             شاهد البث من هنا
-          </Link>
+          </button>
           <p className="text-slate-400 text-sm text-center font-medium">
             المباراة انتهت — البث ما زال متوفراً للمشاهدة
           </p>
@@ -215,10 +214,9 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
   // ── Ready (button enabled) ──
   return (
     <div className="flex flex-col items-center gap-4">
-      <Link
-        href={streamPageUrl}
-        target="_blank"
-        className="group/btn relative inline-flex items-center gap-2 sm:gap-3 bg-[#0aa674] hover:bg-[#08c285] text-white font-bold text-sm sm:text-base md:text-xl px-6 py-3 sm:px-10 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg shadow-[#0aa674]/30 hover:shadow-[#0aa674]/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden"
+      <button
+        onClick={() => window.open(streamPageUrl, "_blank", "noopener,noreferrer")}
+        className="group/btn relative inline-flex items-center gap-2 sm:gap-3 bg-[#0aa674] hover:bg-[#08c285] text-white font-bold text-sm sm:text-base md:text-xl px-6 py-3 sm:px-10 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg shadow-[#0aa674]/30 hover:shadow-[#0aa674]/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden cursor-pointer"
       >
         {/* Shimmer sweep on hover */}
         <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 pointer-events-none" />
@@ -227,7 +225,7 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
           <path fillRule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clipRule="evenodd" />
         </svg>
         شاهد البث من هنا
-      </Link>
+      </button>
       <p className="text-slate-400 text-sm text-center font-medium">
         انقر للمشاهدة — بث مباشر بجودة عالية
       </p>
