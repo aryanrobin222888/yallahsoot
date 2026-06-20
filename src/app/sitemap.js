@@ -2,6 +2,7 @@ import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
 import WCArticle from "@/models/WCArticle";
 import Article from "@/models/Article";
+import SiteArticle from "@/models/SiteArticle";
 import { generateMatchSlug } from "@/lib/matchSlug";
 import { TOURNAMENT_MAP } from "@/lib/tournamentConfig";
 
@@ -10,13 +11,18 @@ export const dynamic = "force-dynamic";
 export default async function sitemap() {
   const baseUrl = "https://yellashoots.com";
   const now = new Date();
-
   const staticRoutes = [
     {
       url: baseUrl,
       lastModified: now,
       changeFrequency: "always",
       priority: 1,
+    },
+    {
+      url: `${baseUrl}/news`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
@@ -43,7 +49,6 @@ export default async function sitemap() {
       priority: 0.1,
     },
   ];
-
   const leagueRoutes = Object.keys(TOURNAMENT_MAP).map((slug) => ({
     url: `${baseUrl}/league/${slug}`,
     lastModified: now,
@@ -62,6 +67,7 @@ export default async function sitemap() {
 
   let dynamicRoutes = [];
   let wcArticleRoutes = [];
+  let siteArticleRoutes = [];
   try {
     await connectDB();
 
@@ -72,6 +78,18 @@ export default async function sitemap() {
 
     wcArticleRoutes = wcArticles.map((a) => ({
       url: `${baseUrl}/world-cup/news/${a.slug}`,
+      lastModified: a.updatedAt || a.publishedAt || now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    }));
+
+    // ── Site Articles ──────────────────────────────────────────────────────────
+    const siteArticles = await SiteArticle.find({ site: "yallashoot", status: "PUBLISHED" })
+      .select("slug publishedAt updatedAt")
+      .lean();
+
+    siteArticleRoutes = siteArticles.map((a) => ({
+      url: `${baseUrl}/news/${a.slug}`,
       lastModified: a.updatedAt || a.publishedAt || now,
       changeFrequency: "weekly",
       priority: 0.9,
@@ -152,5 +170,5 @@ export default async function sitemap() {
     console.error("Failed to generate dynamic sitemap routes:", error);
   }
 
-  return [...staticRoutes, ...leagueRoutes, ...wcRoutes, ...wcArticleRoutes, ...dynamicRoutes];
+  return [...staticRoutes, ...leagueRoutes, ...wcRoutes, ...wcArticleRoutes, ...siteArticleRoutes, ...dynamicRoutes];
 }
