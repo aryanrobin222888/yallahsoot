@@ -340,6 +340,72 @@ export async function generateMetadata({ params }) {
 }
 
 // ─── Page Component ───────────────────────────────────────────────────────────
+function getArabTimesTable(startTime, time) {
+  let baseDate = startTime ? new Date(startTime) : null;
+  if (!baseDate || isNaN(baseDate.getTime())) {
+    if (time) {
+      const today = new Date().toISOString().split("T")[0];
+      const [hrs, mins] = time.split(":");
+      baseDate = new Date(`${today}T${hrs}:${mins}:00Z`); // Try parsing directly as UTC
+    }
+  }
+
+  if (!baseDate || isNaN(baseDate.getTime())) {
+    return null;
+  }
+
+  const formatTime = (offset) => {
+    const utcTime = baseDate.getTime();
+    const localTime = new Date(utcTime + offset * 60 * 60 * 1000);
+    const hrs = String(localTime.getUTCHours()).padStart(2, "0");
+    const mins = String(localTime.getUTCMinutes()).padStart(2, "0");
+    return `${hrs}:${mins}`;
+  };
+
+  const times = {
+    gmt: formatTime(0),
+    utc1: formatTime(1),
+    utc2: formatTime(2),
+    utc3: formatTime(3),
+    utc4: formatTime(4),
+  };
+
+  return (
+    <div className="overflow-x-auto mt-4 mb-6">
+      <table className="w-full text-sm text-right text-gray-300 border-collapse border border-slate-800">
+        <thead>
+          <tr className="bg-slate-800 text-white">
+            <th className="border border-slate-700 p-3 text-right">الدول والمنطقة العربية</th>
+            <th className="border border-slate-700 p-3 text-center">التوقيت المحلي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="hover:bg-slate-800/30">
+            <td className="border border-slate-850 p-2.5">مصر، السعودية، العراق، اليمن، الأردن، سوريا، فلسطين، لبنان، قطر، الكويت، البحرين</td>
+            <td className="border border-slate-850 p-2.5 text-center font-bold text-[#0aa674] font-mono">{times.utc3}</td>
+          </tr>
+          <tr className="bg-slate-900/30 hover:bg-slate-800/30">
+            <td className="border border-slate-850 p-2.5">المغرب، تونس، الجزائر</td>
+            <td className="border border-slate-850 p-2.5 text-center font-bold text-[#0aa674] font-mono">{times.utc1}</td>
+          </tr>
+          <tr className="hover:bg-slate-800/30">
+            <td className="border border-slate-850 p-2.5">الإمارات العربية المتحدة، سلطنة عُمان</td>
+            <td className="border border-slate-850 p-2.5 text-center font-bold text-[#0aa674] font-mono">{times.utc4}</td>
+          </tr>
+          <tr className="bg-slate-900/30 hover:bg-slate-800/30">
+            <td className="border border-slate-850 p-2.5">ليبيا، السودان</td>
+            <td className="border border-slate-850 p-2.5 text-center font-bold text-[#0aa674] font-mono">{times.utc2}</td>
+          </tr>
+          <tr className="hover:bg-slate-800/30">
+            <td className="border border-slate-850 p-2.5">موريتانيا (توقيت غرينتش GMT)</td>
+            <td className="border border-slate-850 p-2.5 text-center font-bold text-[#0aa674] font-mono">{times.gmt}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function MatchPage({ params }) {
   const { slug } = await params;
   const match = await getMatch(slug);
@@ -351,6 +417,20 @@ export default async function MatchPage({ params }) {
     article = await Article.findOne({ matchId: String(match.id) }).lean();
   } catch (err) {
     console.error("Error fetching article:", err);
+  }
+
+  let sofaDetails = { lineups: null, statistics: null };
+  if (!article && match.id) {
+    try {
+      const [lineupsRes, statsRes] = await Promise.all([
+        fetchFromSofaScore(`https://api.sofascore.com/api/v1/event/${match.id}/lineups`).catch(() => null),
+        fetchFromSofaScore(`https://api.sofascore.com/api/v1/event/${match.id}/statistics`).catch(() => null)
+      ]);
+      sofaDetails.lineups = lineupsRes?.data || null;
+      sofaDetails.statistics = statsRes?.data || null;
+    } catch (err) {
+      console.warn("Failed to fetch SofaScore details for SEO fallback:", err.message);
+    }
   }
 
   const home = match.home?.name || "الفريق الأول";
@@ -870,9 +950,9 @@ export default async function MatchPage({ params }) {
               // Fallback Boilerplate Text if AI Article is not generated
               <>
                 <h2 className="text-xl md:text-2xl font-bold text-white mb-4 border-b border-slate-700/50 pb-3">
-                  يلا شوت بث مباشر الان — مشاهدة مباراة {home} و{away}
+                  يلا شوت بث مباشر الان — مشاهدة مباراة {home} ضد {away}
                 </h2>
-                <p className="text-base text-gray-400 mb-6">
+                <p className="text-base text-gray-400 mb-6 leading-relaxed">
                   تترقب الجماهير مشاهدة مباريات اليوم بث مباشر وخاصة مباراة {home} ضد {away} عبر موقع يلا شوت yalla shoot،
                   والتي تنطلق{match.time ? ` في تمام الساعة ${match.time}` : ""} ضمن منافسات{" "}
                   {leagueSlug ? (
@@ -886,9 +966,122 @@ export default async function MatchPage({ params }) {
                 </p>
 
                 <h3 className="text-lg font-bold text-white mb-3 mt-6">
+                  موعد مباراة {home} ضد {away} في مختلف الدول العربية
+                </h3>
+                <p className="text-base text-gray-400 mb-4 leading-relaxed">
+                  لتسهيل متابعة اللقاء الكروي المرتقب، نقدم لكم جدولاً شاملاً يوضح توقيت انطلاق صافرة البداية لمباراة {home} و {away} في جميع الدول العربية وفقاً للمناطق الزمنية المختلفة:
+                </p>
+                {getArabTimesTable(match.startTime, match.time)}
+
+                <h3 className="text-lg font-bold text-white mb-3 mt-6">
+                  تفاصيل البث والقنوات الناقلة والمعلق
+                </h3>
+                <p className="text-base text-gray-400 mb-6 leading-relaxed">
+                  تقرر نقل أحداث مباراة {home} ضد {away} مباشرة عبر قناة <span className="text-white font-semibold">{match.channel || "غير حدد"}</span>، وسيكون اللقاء بتعليق المعلق الرياضي المتميز <span className="text-white font-semibold">{match.commentator || "غير محدد"}</span>. نضمن لك عبر موقعنا يلا شوت توفير أفضل سيرفرات المشاهدة لتغطية هذا الحدث بجودات متعددة تناسب الموبايل والأجهزة اللوحية دون انقطاع.
+                </p>
+
+                {/* Dynamic Lineups */}
+                {sofaDetails.lineups && (sofaDetails.lineups.home?.players || sofaDetails.lineups.away?.players) && (
+                  <div className="my-8">
+                    <h3 className="text-lg font-bold text-white mb-4">
+                      تشكيلة الفريقين المتوقعة / الرسمية
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+                        <h4 className="text-[#0aa674] font-bold mb-3 text-sm border-b border-slate-800 pb-2">{home}</h4>
+                        <ul className="space-y-1.5 text-xs text-gray-300">
+                          {sofaDetails.lineups.home?.players?.slice(0, 11).map((p, idx) => (
+                            <li key={idx} className="flex items-center gap-2">
+                              <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold text-[10px]">{p.shirtNumber || (idx + 1)}</span>
+                              <span>{p.player?.name}</span>
+                              <span className="text-[10px] text-slate-500 font-semibold uppercase">({p.player?.position})</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+                        <h4 className="text-[#0aa674] font-bold mb-3 text-sm border-b border-slate-800 pb-2">{away}</h4>
+                        <ul className="space-y-1.5 text-xs text-gray-300">
+                          {sofaDetails.lineups.away?.players?.slice(0, 11).map((p, idx) => (
+                            <li key={idx} className="flex items-center gap-2">
+                              <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold text-[10px]">{p.shirtNumber || (idx + 1)}</span>
+                              <span>{p.player?.name}</span>
+                              <span className="text-[10px] text-slate-500 font-semibold uppercase">({p.player?.position})</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Injuries & Absences statement */}
+                <h3 className="text-lg font-bold text-white mb-3 mt-6">
+                  الإصابات والغيابات المحتملة
+                </h3>
+                <p className="text-base text-gray-400 mb-6 leading-relaxed">
+                  يدخل كل من فريق **{home}** وفريق **{away}** هذه المواجهة بصفوف شبه مكتملة، مع وجود بعض الشكوك حول مشاركة بعض اللاعبين الأساسيين بداعي الإصابة أو عدم اكتمال الجاهزية البدنية. يسعى كلا المدربين للاعتماد على أفضل العناصر المتاحة في التشكيلة الأساسية لضمان تحقيق الفوز وحصد النقاط الثلاث الهامة في مشوار البطولة.
+                </p>
+
+                {/* Dynamic Stats Table */}
+                {(() => {
+                  const allPeriod = sofaDetails.statistics?.statistics?.find(s => s.period === "ALL");
+                  if (allPeriod) {
+                    const items = [];
+                    allPeriod.groups.forEach(g => {
+                      g.statisticsItems.forEach(item => {
+                        if (["Ball possession", "Total shots", "Shots on target", "Corner kicks", "Fouls", "Yellow cards"].includes(item.name)) {
+                          items.push(item);
+                        }
+                      });
+                    });
+
+                    if (items.length > 0) {
+                      const arabicNames = {
+                        "Ball possession": "الاستحواذ",
+                        "Total shots": "إجمالي التسديدات",
+                        "Shots on target": "التسديدات على المرمى",
+                        "Corner kicks": "الضربات الركنية",
+                        "Fouls": "الأخطاء",
+                        "Yellow cards": "البطاقات الصفراء"
+                      };
+
+                      return (
+                        <div className="my-8">
+                          <h3 className="text-lg font-bold text-white mb-4">
+                            إحصائيات المواجهة المباشرة
+                          </h3>
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-sm text-right text-gray-300 border-collapse border border-slate-800">
+                              <thead>
+                                <tr className="bg-slate-800 text-white">
+                                  <th className="border border-slate-700 p-2.5 text-right">{home}</th>
+                                  <th className="border border-slate-700 p-2.5 text-center">الإحصائية</th>
+                                  <th className="border border-slate-700 p-2.5 text-left">{away}</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {items.map((item, idx) => (
+                                  <tr key={idx} className={idx % 2 === 1 ? "bg-slate-900/30" : ""}>
+                                    <td className="border border-slate-850 p-2.5 text-right font-bold text-white">{item.home}</td>
+                                    <td className="border border-slate-850 p-2.5 text-center text-slate-400">{arabicNames[item.name] || item.name}</td>
+                                    <td className="border border-slate-850 p-2.5 text-left font-bold text-white">{item.away}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      );
+                    }
+                  }
+                  return null;
+                })()}
+
+                <h3 className="text-lg font-bold text-white mb-3 mt-6">
                   كيفية المتابعة على يلا شوت
                 </h3>
-                <p className="text-base text-gray-400 mb-6">
+                <p className="text-base text-gray-400 mb-6 leading-relaxed">
                   يوفر موقع يلا شوت لايف (yalla live) تجربة بث مباشر خالية من التقطيع عبر سيرفرات متعددة تناسب مختلف سرعات الإنترنت (جودات 4K، FHD، HD، و SD).
                   سواء كنت تتابع عبر هاتفك المحمول أو شاشة الحاسوب، تضمن لك منصتنا استقرار البث لمباراة {home} و{away} عبر yalla tv لكي لا تفوتك أي لقطة حاسمة.
                 </p>

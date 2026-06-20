@@ -73,10 +73,30 @@ export default function MatchStatus({
   }
 
   const getEffectiveState = () => {
-    if (status === "LIVE") return "LIVE";
-    if (status === "ENDED" || status === "finished") return "ENDED";
-    if (status === "postponed") return "postponed";
-    if (status === "canceled") return "canceled";
+    let effStatus = status;
+    // Auto-expire LIVE status if the match is older than 3.5 hours
+    if (effStatus === "LIVE") {
+      let startStr = startTime;
+      if (!startStr && matchDate && matchTime) {
+        const dateStr = format(matchDate, "yyyy-MM-dd");
+        startStr = `${dateStr}T${matchTime}:00`;
+      }
+      if (startStr) {
+        const start = new Date(startStr);
+        if (!isNaN(start.getTime())) {
+          const now = new Date();
+          const hoursPassed = (now.getTime() - start.getTime()) / (1000 * 60 * 60);
+          if (hoursPassed > 3.5) {
+            effStatus = "ENDED";
+          }
+        }
+      }
+    }
+
+    if (effStatus === "LIVE") return "LIVE";
+    if (effStatus === "ENDED" || effStatus === "finished") return "ENDED";
+    if (effStatus === "postponed") return "postponed";
+    if (effStatus === "canceled") return "canceled";
     return matchState;
   };
 

@@ -28,7 +28,20 @@ export default function MatchRow({
 
   // Calculate isLive and isFinished based on time if status is not explicit
   let isLive = match.status === "LIVE";
-  let isFinished = match.status === "ENDED" || match.status === "finished";
+  let isFinished = ["ENDED", "finished", "FT", "AET", "PEN", "Match Finished"].includes(match.status) || match.status?.toLowerCase() === "ended";
+
+  // Force-expire live status if start time was more than 3.5 hours ago
+  if (match.startTime) {
+      const now = new Date();
+      const start = new Date(match.startTime);
+      if (!isNaN(start.getTime())) {
+          const hoursPassed = (now.getTime() - start.getTime()) / (1000 * 60 * 60);
+          if (hoursPassed > 3.5) {
+              isLive = false;
+              isFinished = true;
+          }
+      }
+  }
 
   if (!isLive && !isFinished && match.startTime) {
       const now = new Date();
