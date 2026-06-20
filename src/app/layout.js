@@ -62,7 +62,7 @@ export const metadata = {
     canonical: "https://yellashoots.com",
   },
   verification: {
-    google: "a_BdI3p-yHYsUxcVQ_4PdB9iVR98xbnTf0aHEhhe47w",
+    google: "zi3MaFlJS4uyF0iUB7pphX7skxaNQMC4rar9NErGyGE",
     // ── Bing Webmaster Tools ──
     // الحصول على الكود: https://www.bing.com/webmasters → Add Site → Meta Tag
     other: {
