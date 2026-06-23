@@ -16,6 +16,15 @@ const cairo = Cairo({
 export const metadata = {
   metadataBase: new URL("https://yellashoots.com"),
   manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+  },
   title: {
     default: "يلا شوت | مباريات اليوم بث مباشر لايف | Yalla Shoot",
     template: "%s | يلا شوت - Yalla Shoot",
