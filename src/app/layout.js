@@ -163,7 +163,7 @@ export default function RootLayout({ children }) {
           <PWAInstallPrompt />
           {/* ── Google Analytics (deferred — does NOT block rendering) ── */}
           <Script
-            src="https://www.googletagmanager.com/gtag/js?id=G-J0CR319JR3"
+            src="https://www.googletagmanager.com/gtag/js?id=G-9E1PW5Y7B4"
             strategy="afterInteractive"
           />
           <Script id="gtag-init" strategy="afterInteractive">
@@ -171,7 +171,7 @@ export default function RootLayout({ children }) {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-J0CR319JR3', { send_page_view: true });
+              gtag('config', 'G-9E1PW5Y7B4');
             `}
           </Script>
         </QueryProvider>
