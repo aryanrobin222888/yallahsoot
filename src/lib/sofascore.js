@@ -1757,13 +1757,26 @@ function getCacheTTL(url) {
   if (url.includes('/image')) {
     return 86400 * 30; // 30 days for images
   }
+  
+  // Check if it's World Cup 2026 (unique-tournament/16)
+  const isWorldCup = url.includes('/unique-tournament/16/') || url.includes('/unique-tournament/16?');
+
   if (url.includes('/standings')) {
+    if (isWorldCup) {
+      return 3600; // 1 hour for World Cup standings
+    }
     return 3600 * 6; // 6 hours for standings
   }
   if (url.includes('/statistics')) {
+    if (isWorldCup) {
+      return 3600; // 1 hour for World Cup stats
+    }
     return 3600 * 6; // 6 hours for stats
   }
   if (url.includes('/events/')) {
+    if (isWorldCup) {
+      return 600; // 10 minutes for World Cup fixtures (so live scores update fast)
+    }
     return 1800; // 30 minutes for fixtures
   }
   return 3600;

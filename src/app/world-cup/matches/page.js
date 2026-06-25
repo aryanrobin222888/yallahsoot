@@ -1,5 +1,7 @@
 import WorldCupMatchesList from "../_components/WorldCupMatchesList";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "مباريات كأس العالم 2026 | جدول شامل | يلا شوت",
   description: "جدول مواعيد مباريات كأس العالم 2026 كاملاً مع التوقيت والقنوات الناقلة. تابع نتائج مباريات اليوم في المونديال، بث مباشر للأدوار الإقصائية والنهائي على يلا شوت."
