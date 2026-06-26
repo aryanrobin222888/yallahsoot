@@ -46,7 +46,8 @@ export async function GET(req, { params }) {
   try {
     const { path } = await params;
     pathStr = Array.isArray(path) ? path.join("/") : path;
-    const sofaUrl = `https://api.sofascore.com/api/v1/${pathStr}`;
+    const { search } = new URL(req.url);
+    const sofaUrl = `https://api.sofascore.com/api/v1/${pathStr}${search}`;
 
     // ── Secret validation: only reject if secret is PRESENT but WRONG ─────────
     // (yallashoot's own frontend never sends the header, so this doesn't block it)
