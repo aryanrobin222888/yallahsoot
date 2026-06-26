@@ -4,7 +4,7 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/private/'],
+        disallow: ['/api/', '/private/', '/go/'],
       },
     ],
     sitemap: 'https://yellashoots.com/sitemap.xml',

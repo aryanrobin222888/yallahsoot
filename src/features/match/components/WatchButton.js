@@ -35,7 +35,7 @@ function getSecondsUntilEnable(matchTime, matchStartTime) {
   return diff > 0 ? diff : 0;
 }
 
-export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTime, matchStartTime, hasStreamUrl }) {
+export default function WatchButton({ slug, hasStreamPageUrl, isFinished, isLive, matchTime, matchStartTime, hasStreamUrl }) {
   const [secondsLeft, setSecondsLeft] = useState(() =>
     getSecondsUntilEnable(matchTime, matchStartTime)
   );
@@ -76,6 +76,13 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
     return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
   }, []);
 
+  const handlePlay = useCallback(() => {
+    if (!slug) return;
+    // Base64 encoded "/go/" is "L2dvLw=="
+    const path = atob("L2dvLw==") + slug;
+    window.open(path, "_blank", "noopener,noreferrer");
+  }, [slug]);
+
   // ── Finished state ──
   if (isFinished) {
     const now = new Date();
@@ -94,11 +101,11 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
     }
 
     // Keep the button active for up to 4 hours since kickoff if stream URL is present
-    if (isWithin4Hours && streamPageUrl) {
+    if (isWithin4Hours && hasStreamPageUrl) {
       return (
         <div className="flex flex-col items-center gap-4">
           <button
-            onClick={() => window.open(streamPageUrl, "_blank", "noopener,noreferrer")}
+            onClick={handlePlay}
             className="group/btn relative inline-flex items-center gap-2 sm:gap-3 bg-[#0aa674] hover:bg-[#08c285] text-white font-bold text-sm sm:text-base md:text-xl px-6 py-3 sm:px-10 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg shadow-[#0aa674]/30 hover:shadow-[#0aa674]/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden cursor-pointer"
           >
             {/* Shimmer sweep on hover */}
@@ -130,7 +137,7 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
   }
 
   // ── No stream URL ──
-  if (!streamPageUrl) {
+  if (!hasStreamPageUrl) {
     return (
       <div className="flex flex-col items-center gap-4">
         <div className="inline-flex items-center gap-2 sm:gap-3 bg-[#0aa674]/20 border border-[#0aa674]/30 text-[#0aa674] font-bold text-sm sm:text-base md:text-xl px-6 py-3 sm:px-10 sm:py-4 rounded-xl sm:rounded-2xl cursor-default">
@@ -215,7 +222,7 @@ export default function WatchButton({ streamPageUrl, isFinished, isLive, matchTi
   return (
     <div className="flex flex-col items-center gap-4">
       <button
-        onClick={() => window.open(streamPageUrl, "_blank", "noopener,noreferrer")}
+        onClick={handlePlay}
         className="group/btn relative inline-flex items-center gap-2 sm:gap-3 bg-[#0aa674] hover:bg-[#08c285] text-white font-bold text-sm sm:text-base md:text-xl px-6 py-3 sm:px-10 sm:py-4 rounded-xl sm:rounded-2xl shadow-lg shadow-[#0aa674]/30 hover:shadow-[#0aa674]/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden cursor-pointer"
       >
         {/* Shimmer sweep on hover */}
