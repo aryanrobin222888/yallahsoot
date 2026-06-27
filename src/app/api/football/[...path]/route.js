@@ -20,6 +20,15 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req, { params }) {
   try {
+    const incomingSecret = req.headers.get("x-internal-secret");
+    const INTERNAL_SECRET = process.env.INTERNAL_API_SECRET;
+    if (INTERNAL_SECRET && (!incomingSecret || incomingSecret !== INTERNAL_SECRET)) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
     const { path } = await params;
     const pathStr = Array.isArray(path) ? path.join("/") : path;
     const { searchParams } = new URL(req.url);

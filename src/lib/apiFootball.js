@@ -6,17 +6,42 @@ const API_FOOTBALL_URL = process.env.API_FOOTBALL_URL || "https://v3.football.ap
 const API_FOOTBALL_KEY = process.env.API_FOOTBALL_KEY;
 
 function getCacheTTL(endpoint, params) {
-  // Standings and top scorers change slowly, cache for 6 hours
-  if (endpoint.includes("standings") || endpoint.includes("topscorers")) {
-    return 3600 * 6; // 6 hours
+  // 1. Head-to-head (H2H) and predictions: 24 hours
+  if (endpoint.includes("fixtures/headtohead") || endpoint === "predictions") {
+    return 3600 * 24; // 24 hours
+  }
+
+  // 2. Standings, top scorers, and team statistics: 24 hours
+  if (endpoint.includes("standings") || endpoint.includes("topscorers") || endpoint.includes("teams/statistics")) {
+    return 3600 * 24; // 24 hours
+  }
+
+  // 3. Player squads & profiles: 7 days
+  if (endpoint.includes("players/squads") || endpoint === "players") {
+    return 3600 * 24 * 7; // 7 days
+  }
+
+  // 4. Transfers: 3 days
+  if (endpoint === "transfers") {
+    return 3600 * 24 * 3; // 3 days
+  }
+
+  // 5. Coaches: 7 days
+  if (endpoint === "coaches") {
+    return 3600 * 24 * 7; // 7 days
+  }
+
+  // 6. Odds (Pre-match or Live): 1 hour
+  if (endpoint === "odds" || endpoint.includes("odds")) {
+    return 3600; // 1 hour
   }
   
-  // Fixtures list, cache for 15 mins
+  // 7. Fixtures list, cache for 15 mins
   if (endpoint === "fixtures" && !params.id) {
     return 900; 
   }
   
-  // Live stats, lineups, and match incidents: 30 seconds if live, otherwise 15 minutes
+  // 8. Live stats, lineups, and match incidents: 30 seconds if live, otherwise 15 minutes
   if (endpoint.startsWith("fixtures/")) {
     return 60; // 1 minute default for live match assets
   }
