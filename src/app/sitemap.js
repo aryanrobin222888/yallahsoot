@@ -3,7 +3,7 @@ import LiveMatch from "@/models/LiveMatch";
 import WCArticle from "@/models/WCArticle";
 import Article from "@/models/Article";
 import SiteArticle from "@/models/SiteArticle";
-import { generateMatchSlug } from "@/lib/matchSlug";
+import { generateMatchSlug, toSlugSegment } from "@/lib/matchSlug";
 import { TOURNAMENT_MAP } from "@/lib/tournamentConfig";
 
 export const dynamic = "force-dynamic";
@@ -68,6 +68,7 @@ export default async function sitemap() {
   let dynamicRoutes = [];
   let wcArticleRoutes = [];
   let siteArticleRoutes = [];
+  let teamRoutes = [];
   try {
     await connectDB();
 
@@ -134,14 +135,14 @@ export default async function sitemap() {
       });
     });
 
-    const threeDaysAgo = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);
+    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
     dynamicRoutes = Array.from(matchEntries.entries())
       .map(([slug, info]) => {
         const matchDate = info.date ? new Date(info.date) : now;
         const hasArticle = articleMatchMap.has(info.id);
         const shouldInclude = 
-          matchDate >= threeDaysAgo || 
+          matchDate >= thirtyDaysAgo || 
           !info.isFinished || 
           hasArticle;
 
@@ -166,9 +167,43 @@ export default async function sitemap() {
           priority: hasArticle ? 0.9 : (isPastMatch ? 0.3 : 0.8),
         };
       });
+
+    // ── Team Pages ──────────────────────────────────────────────────────────
+    const teamEntries = new Map();
+    liveMatches.forEach((record) => {
+      record.matches.forEach((match) => {
+        if (match.home?.id) {
+          const homeId = String(match.home.id);
+          if (!teamEntries.has(homeId)) {
+            teamEntries.set(homeId, match.home.slug || toSlugSegment(match.home.name));
+          }
+        }
+        if (match.away?.id) {
+          const awayId = String(match.away.id);
+          if (!teamEntries.has(awayId)) {
+            teamEntries.set(awayId, match.away.slug || toSlugSegment(match.away.name));
+          }
+        }
+      });
+    });
+
+    teamRoutes = Array.from(teamEntries.entries()).map(([id, slug]) => ({
+      url: `${baseUrl}/team/${slug}/${id}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
   } catch (error) {
     console.error("Failed to generate dynamic sitemap routes:", error);
   }
 
-  return [...staticRoutes, ...leagueRoutes, ...wcRoutes, ...wcArticleRoutes, ...siteArticleRoutes, ...dynamicRoutes];
+  return [
+    ...staticRoutes,
+    ...leagueRoutes,
+    ...wcRoutes,
+    ...wcArticleRoutes,
+    ...siteArticleRoutes,
+    ...dynamicRoutes,
+    ...teamRoutes,
+  ];
 }

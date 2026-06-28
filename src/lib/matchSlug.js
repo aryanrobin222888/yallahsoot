@@ -25,7 +25,7 @@ const AR_MAP = {
  * e.g. "ريال مدريد" → "ryal-mdrd"
  *      "Real Madrid" → "real-madrid"
  */
-function toSlugSegment(name) {
+export function toSlugSegment(name) {
   if (!name) return "team";
 
   // Replace Arabic chars using map
