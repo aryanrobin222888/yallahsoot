@@ -91,6 +91,86 @@ const nextConfig = {
 
   async redirects() {
     return [
+      // ── Redirect team and player images directly to the API-Sports CDN ──
+      {
+        source: '/api/sofascore/team/:id/image',
+        destination: 'https://media.api-sports.io/football/teams/:id.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/player/:id/image',
+        destination: 'https://media.api-sports.io/football/players/:id.png',
+        permanent: true,
+      },
+      {
+        source: '/api/football/team/:id/image',
+        destination: 'https://media.api-sports.io/football/teams/:id.png',
+        permanent: true,
+      },
+      {
+        source: '/api/football/player/:id/image',
+        destination: 'https://media.api-sports.io/football/players/:id.png',
+        permanent: true,
+      },
+
+      // ── Redirect league images to their corresponding API-Sports CDN URLs ──
+      {
+        source: '/api/sofascore/unique-tournament/16/image',
+        destination: 'https://media.api-sports.io/football/leagues/1.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/7/image',
+        destination: 'https://media.api-sports.io/football/leagues/2.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/17/image',
+        destination: 'https://media.api-sports.io/football/leagues/39.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/8/image',
+        destination: 'https://media.api-sports.io/football/leagues/140.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/35/image',
+        destination: 'https://media.api-sports.io/football/leagues/78.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/23/image',
+        destination: 'https://media.api-sports.io/football/leagues/135.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/34/image',
+        destination: 'https://media.api-sports.io/football/leagues/61.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/955/image',
+        destination: 'https://media.api-sports.io/football/leagues/307.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/808/image',
+        destination: 'https://media.api-sports.io/football/leagues/233.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/679/image',
+        destination: 'https://media.api-sports.io/football/leagues/3.png',
+        permanent: true,
+      },
+      {
+        source: '/api/sofascore/unique-tournament/200/image',
+        destination: 'https://media.api-sports.io/football/leagues/239.png',
+        permanent: true,
+      },
+
+      // ── Legacy Redirects ──
       {
         source: '/matches-today',
         destination: '/',
