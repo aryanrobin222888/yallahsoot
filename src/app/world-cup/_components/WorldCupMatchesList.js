@@ -8,6 +8,17 @@ import WCDatePicker from "./WCDatePicker";
 import { getArabicTeamName } from "@/lib/teamTranslations";
 import { generateMatchSlug } from "@/lib/matchSlug";
 
+function isPlaceholderTeam(name) {
+  if (!name) return true;
+  const n = name.trim();
+  if (n === "TBD") return true;
+  if (/^[1-3][A-L]$/.test(n)) return true;
+  if (/^[A-Z][1-2]$/.test(n)) return true;
+  if (/^[W|RU]\d+$/.test(n)) return true;
+  if (n.includes("/")) return true;
+  return false;
+}
+
 export default function WorldCupMatchesList({
   tournamentId = 16,
   seasonId = 58210,
@@ -146,9 +157,29 @@ export default function WorldCupMatchesList({
     return Array.from(rSet).sort((a, b) => a - b);
   }, [events]);
 
+  const determinedRounds = useMemo(() => {
+    const roundsSet = new Set();
+    events.forEach((e) => {
+      const isRealMatch = typeof e.id === "number" || (typeof e.id === "string" && !e.id.startsWith("wc_"));
+      if (isRealMatch && e.homeTeam?.name && e.awayTeam?.name) {
+        if (!isPlaceholderTeam(e.homeTeam.name) && !isPlaceholderTeam(e.awayTeam.name)) {
+          if (e.roundInfo?.name) {
+            roundsSet.add(e.roundInfo.name);
+          }
+        }
+      }
+    });
+    return roundsSet;
+  }, [events]);
+
   // Filter events
   const filteredEvents = useMemo(() => {
     return events.filter((e) => {
+      const isPlaceholder = typeof e.id === "string" && e.id.startsWith("wc_");
+      if (isPlaceholder && e.roundInfo?.name && determinedRounds.has(e.roundInfo.name)) {
+        return false;
+      }
+
       const status = e.status?.type; // 'inprogress', 'finished', 'notstarted'
       if (filter === "live" && status !== "inprogress") return false;
       if (filter === "finished" && status !== "finished") return false;
@@ -192,7 +223,7 @@ export default function WorldCupMatchesList({
 
       return true;
     });
-  }, [events, filter, roundFilter, dateFilter]);
+  }, [events, filter, roundFilter, dateFilter, determinedRounds]);
 
   // Group ALL events to find available dates for the dropdown to show indicators
   const availableDates = useMemo(() => {
