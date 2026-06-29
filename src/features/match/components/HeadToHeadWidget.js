@@ -3,7 +3,7 @@ import React from "react";
 const LEAGUE_TRANSLATIONS = {
   "Premier League": "الدوري الإنجليزي الممتاز",
   "La Liga": "الدوري الإسباني",
-  "Bundesliga": "الدوري الألماني",
+  Bundesliga: "الدوري الألماني",
   "Serie A": "الدوري الإيطالي",
   "Ligue 1": "الدوري الفرنسي",
   "UEFA Champions League": "دوري أبطال أوروبا",
@@ -57,17 +57,28 @@ export default function HeadToHeadWidget({ h2hData, homeTeam, awayTeam }) {
     }
   });
 
-  const homeWinsPercent = totalMatches ? Math.round((homeWins / totalMatches) * 100) : 0;
-  const awayWinsPercent = totalMatches ? Math.round((awayWins / totalMatches) * 100) : 0;
-  const drawsPercent = totalMatches ? Math.round((draws / totalMatches) * 100) : 0;
-  const avgGoals = totalMatches ? (totalGoals / totalMatches).toFixed(1) : "0.0";
+  const homeWinsPercent = totalMatches
+    ? Math.round((homeWins / totalMatches) * 100)
+    : 0;
+  const awayWinsPercent = totalMatches
+    ? Math.round((awayWins / totalMatches) * 100)
+    : 0;
+  const drawsPercent = totalMatches
+    ? Math.round((draws / totalMatches) * 100)
+    : 0;
+  const avgGoals = totalMatches
+    ? (totalGoals / totalMatches).toFixed(1)
+    : "0.0";
 
   return (
-    <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-sm p-6 space-y-6 w-full text-right" dir="rtl">
+    <div
+      className="bg-slate-900 rounded-2xl border border-slate-800 shadow-sm p-6 space-y-6 w-full text-right"
+      dir="rtl"
+    >
       {/* Widget Title */}
       <div className="border-b border-slate-800 pb-3 flex items-center justify-between">
         <h3 className="text-lg font-bold text-white flex items-center gap-2">
-          <span className="w-1.5 h-6 bg-red-600 rounded-full" />
+          <span className="w-1.5 h-6 bg-green-600 rounded-full" />
           تاريخ المواجهات المباشرة (H2H)
         </h3>
         <span className="text-xs text-slate-400 font-medium bg-slate-800 px-3 py-1 rounded-full">
@@ -80,16 +91,32 @@ export default function HeadToHeadWidget({ h2hData, homeTeam, awayTeam }) {
         {/* Win/Loss Bar */}
         <div className="space-y-3">
           <div className="flex justify-between text-xs font-semibold text-slate-300">
-            <span>فوز {homeTeam.name} ({homeWins})</span>
+            <span>
+              فوز {homeTeam.name} ({homeWins})
+            </span>
             <span className="text-slate-400">تعادل ({draws})</span>
-            <span>فوز {awayTeam.name} ({awayWins})</span>
+            <span>
+              فوز {awayTeam.name} ({awayWins})
+            </span>
           </div>
-          
+
           {/* Multi-segment progress bar */}
           <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden flex">
-            <div className="bg-red-600 h-full transition-all duration-500" style={{ width: `${homeWinsPercent}%` }} title={`فوز ${homeTeam.name}: ${homeWinsPercent}%`} />
-            <div className="bg-slate-500 h-full transition-all duration-500" style={{ width: `${drawsPercent}%` }} title={`تعادل: ${drawsPercent}%`} />
-            <div className="bg-red-900 h-full transition-all duration-500" style={{ width: `${awayWinsPercent}%` }} title={`فوز ${awayTeam.name}: ${awayWinsPercent}%`} />
+            <div
+              className="bg-green-600 h-full transition-all duration-500"
+              style={{ width: `${homeWinsPercent}%` }}
+              title={`فوز ${homeTeam.name}: ${homeWinsPercent}%`}
+            />
+            <div
+              className="bg-slate-500 h-full transition-all duration-500"
+              style={{ width: `${drawsPercent}%` }}
+              title={`تعادل: ${drawsPercent}%`}
+            />
+            <div
+              className="bg-green-900 h-full transition-all duration-500"
+              style={{ width: `${awayWinsPercent}%` }}
+              title={`فوز ${awayTeam.name}: ${awayWinsPercent}%`}
+            />
           </div>
 
           <div className="flex justify-between text-[10px] text-slate-500 font-mono">
@@ -103,7 +130,7 @@ export default function HeadToHeadWidget({ h2hData, homeTeam, awayTeam }) {
         <div className="bg-slate-950/40 rounded-xl p-4 border border-slate-800/60 flex items-center justify-around text-center">
           <div className="space-y-1">
             <span className="text-xs text-slate-400">معدل الأهداف</span>
-            <p className="text-2xl font-black text-red-500">{avgGoals}</p>
+            <p className="text-2xl font-black text-green-500">{avgGoals}</p>
           </div>
           <div className="w-px h-10 bg-slate-800" />
           <div className="space-y-1">
@@ -115,15 +142,29 @@ export default function HeadToHeadWidget({ h2hData, homeTeam, awayTeam }) {
 
       {/* Last 5 Encounters */}
       <div className="space-y-3">
-        <h4 className="text-sm font-bold text-slate-300">آخر 5 مواجهات مباشرة</h4>
+        <h4 className="text-sm font-bold text-slate-300">
+          آخر 5 مواجهات مباشرة
+        </h4>
         <div className="divide-y divide-slate-800/60 border border-slate-850 rounded-xl overflow-hidden bg-slate-950/20">
           {fixtures.map((item) => {
-            const dateStr = item.fixture.date ? item.fixture.date.split("T")[0] : "";
-            const isHomeCurrent = String(item.teams.home.id) === String(homeTeam.id);
-            const isAwayCurrent = String(item.teams.away.id) === String(awayTeam.id);
+            const dateStr = item.fixture.date
+              ? item.fixture.date.split("T")[0]
+              : "";
+            const isHomeCurrent =
+              String(item.teams.home.id) === String(homeTeam.id);
+            const isAwayCurrent =
+              String(item.teams.away.id) === String(awayTeam.id);
 
-            const homeDisplayName = isHomeCurrent ? homeTeam.name : (isAwayCurrent ? awayTeam.name : item.teams.home.name);
-            const awayDisplayName = isAwayCurrent ? awayTeam.name : (isHomeCurrent ? homeTeam.name : item.teams.away.name);
+            const homeDisplayName = isHomeCurrent
+              ? homeTeam.name
+              : isAwayCurrent
+                ? awayTeam.name
+                : item.teams.home.name;
+            const awayDisplayName = isAwayCurrent
+              ? awayTeam.name
+              : isHomeCurrent
+                ? homeTeam.name
+                : item.teams.away.name;
 
             const homeScore = item.goals.home ?? 0;
             const awayScore = item.goals.away ?? 0;
@@ -132,7 +173,10 @@ export default function HeadToHeadWidget({ h2hData, homeTeam, awayTeam }) {
             let scoreColor = "text-slate-300 bg-slate-800";
 
             return (
-              <div key={item.fixture.id} className={`flex flex-col sm:flex-row items-center justify-between p-3.5 gap-3 transition-colors ${rowBg}`}>
+              <div
+                key={item.fixture.id}
+                className={`flex flex-col sm:flex-row items-center justify-between p-3.5 gap-3 transition-colors ${rowBg}`}
+              >
                 {/* Meta info (Date + League) */}
                 <div className="flex items-center gap-2.5 text-xs text-slate-400 shrink-0 w-full sm:w-auto justify-between sm:justify-start">
                   <span className="font-mono">{dateStr}</span>
@@ -145,17 +189,23 @@ export default function HeadToHeadWidget({ h2hData, homeTeam, awayTeam }) {
                 {/* Scoreline */}
                 <div className="flex items-center justify-center gap-4 w-full sm:w-auto max-w-md flex-1">
                   {/* Home Team */}
-                  <span className={`text-sm text-left flex-1 truncate ${homeScore > awayScore ? "font-bold text-white" : "text-slate-400"}`}>
+                  <span
+                    className={`text-sm text-left flex-1 truncate ${homeScore > awayScore ? "font-bold text-white" : "text-slate-400"}`}
+                  >
                     {homeDisplayName}
                   </span>
 
                   {/* Score */}
-                  <div className={`px-3 py-1 rounded-lg text-sm font-black font-mono shrink-0 ${scoreColor}`}>
+                  <div
+                    className={`px-3 py-1 rounded-lg text-sm font-black font-mono shrink-0 ${scoreColor}`}
+                  >
                     {homeScore} - {awayScore}
                   </div>
 
                   {/* Away Team */}
-                  <span className={`text-sm text-right flex-1 truncate ${awayScore > homeScore ? "font-bold text-white" : "text-slate-400"}`}>
+                  <span
+                    className={`text-sm text-right flex-1 truncate ${awayScore > homeScore ? "font-bold text-white" : "text-slate-400"}`}
+                  >
                     {awayDisplayName}
                   </span>
                 </div>
