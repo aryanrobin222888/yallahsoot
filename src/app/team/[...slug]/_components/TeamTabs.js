@@ -7,15 +7,15 @@ import TeamMatches from "./TeamMatches";
 import TeamStandings from "./TeamStandings";
 
 const TABS = [
-  { id: "stats",     label: "الإحصائيات", icon: "📊" },
-  { id: "players",   label: "اللاعبون",   icon: "👥" },
   { id: "matches",   label: "المباريات",  icon: "⚽" },
+  { id: "players",   label: "اللاعبون",   icon: "👥" },
+  { id: "stats",     label: "الإحصائيات", icon: "📊" },
   { id: "standings", label: "الترتيب",    icon: "🏆" },
   { id: "details",   label: "التفاصيل",  icon: "ℹ️"  },
 ];
 
 export default function TeamTabs({ teamId, team, primaryTournamentId }) {
-  const [activeTab, setActiveTab] = useState("stats");
+  const [activeTab, setActiveTab] = useState("matches");
 
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">

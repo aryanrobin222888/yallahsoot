@@ -112,7 +112,21 @@ export default function TeamStandings({ teamId, primaryTournamentId }) {
       .catch(() => { setError(true); setLoading(false); });
   }, [selectedTid, selectedSid]);
 
-  const rows = standings?.[0]?.rows || [];
+  const standingsList = Array.isArray(standings) ? standings : standings ? [standings] : [];
+  const [activeGroupIdx, setActiveGroupIdx] = useState(0);
+
+  // Auto-detect which group contains the current team
+  useEffect(() => {
+    if (standingsList.length > 0) {
+      const idx = standingsList.findIndex(group =>
+        group.rows?.some(row => String(row.team?.id) === String(teamId))
+      );
+      setActiveGroupIdx(idx !== -1 ? idx : 0);
+    }
+  }, [standings, teamId]);
+
+  const currentGroup = standingsList[activeGroupIdx] || null;
+  const rows = currentGroup?.rows || [];
 
   // Collect legend zones
   const zones = [];
@@ -126,24 +140,26 @@ export default function TeamStandings({ teamId, primaryTournamentId }) {
 
       {/* ── Selectors ── */}
       <div className="flex flex-wrap gap-3">
-        {tournaments.length > 1 && (
+        {tournaments.length > 0 && (
           <select
             value={selectedTid || ""}
             onChange={e => setSelectedTid(Number(e.target.value))}
             className="text-sm font-semibold rounded-xl px-4 py-2 outline-none cursor-pointer"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
+            disabled={tournaments.length === 1}
           >
             {tournaments.map(t => (
               <option key={t.id} value={t.id} style={{ background: "#0f172a" }}>{getArabicName(t.name, t.fieldTranslations)}</option>
             ))}
           </select>
         )}
-        {seasons.length > 1 && (
+        {seasons.length > 0 && (
           <select
             value={selectedSid || ""}
             onChange={e => setSelectedSid(Number(e.target.value))}
             className="text-sm font-semibold rounded-xl px-4 py-2 outline-none cursor-pointer"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
+            disabled={seasons.length === 1}
           >
             {seasons.map(s => (
               <option key={s.id} value={s.id} style={{ background: "#0f172a" }}>{s.name || s.year}</option>
@@ -152,6 +168,39 @@ export default function TeamStandings({ teamId, primaryTournamentId }) {
         )}
       </div>
 
+      {/* ── Group Switcher (For Multi-Group Tournaments e.g. World Cup, Euro) ── */}
+      {!loading && !error && standingsList.length > 1 && (
+        <div className="flex gap-1.5 p-1 rounded-xl overflow-x-auto scrollbar-hide flex-row-reverse justify-start"
+          style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
+          {standingsList.map((group, idx) => {
+            const groupName = group.name || `المجموعة ${idx + 1}`;
+            const displayGroupName = groupName
+              .replace(/Group\s+/i, "المجموعة ")
+              .replace(/Group-/i, "المجموعة ");
+            const hasCurrentTeam = group.rows?.some(row => String(row.team?.id) === String(teamId));
+            const isActive = activeGroupIdx === idx;
+
+            return (
+              <button
+                key={idx}
+                onClick={() => setActiveGroupIdx(idx)}
+                className="px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 whitespace-nowrap flex-shrink-0 flex items-center gap-1.5"
+                style={{
+                  background: isActive ? "rgba(56,189,248,0.08)" : "transparent",
+                  color: isActive ? "#38bdf8" : "rgba(255,255,255,0.35)",
+                  border: isActive ? "1px solid rgba(56,189,248,0.18)" : "1px solid transparent",
+                }}
+              >
+                {displayGroupName}
+                {hasCurrentTeam && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* ── Loading / Error ── */}
       {loading && (
         <div className="flex flex-col items-center justify-center py-20 gap-3">
@@ -159,14 +208,23 @@ export default function TeamStandings({ teamId, primaryTournamentId }) {
           <span className="text-slate-500 text-sm">جاري تحميل الترتيب...</span>
         </div>
       )}
-      {!loading && error && (
-        <div className="text-center py-16 text-slate-500 text-sm">تعذّر تحميل الترتيب</div>
+      {!loading && (error || rows.length === 0) && (
+        <div className="text-center py-16 text-slate-400 bg-white/[0.015] border border-white/[0.05] rounded-2xl text-sm font-medium">
+          ⚠️ لا يتوفر ترتيب للموسم المختار. يرجى اختيار بطولة أو موسم آخر من القائمة أعلاه.
+        </div>
       )}
 
       {/* ── Table ── */}
       {!loading && !error && rows.length > 0 && (
         <div className="rounded-2xl overflow-hidden"
           style={{ background: "rgba(255,255,255,0.015)", border: "1px solid rgba(255,255,255,0.06)" }}>
+          {standingsList.length > 1 && currentGroup?.name && (
+            <div className="border-b px-5 py-3.5 bg-white/[0.02]" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
+              <span className="font-bold text-xs text-sky-400">
+                {currentGroup.name.replace(/Group\s+/i, "المجموعة ").replace(/Group-/i, "المجموعة ")}
+              </span>
+            </div>
+          )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm min-w-[580px]">
               <thead>

@@ -136,12 +136,13 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
       {/* ── Selectors ── */}
       <div className="flex flex-wrap gap-3 items-center">
         {/* Tournament picker */}
-        {tournaments.length > 1 && (
+        {tournaments.length > 0 && (
           <select
             value={selectedTid || ""}
             onChange={e => setSelectedTid(Number(e.target.value))}
             className="text-sm font-semibold rounded-xl px-4 py-2 outline-none cursor-pointer"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
+            disabled={tournaments.length === 1}
           >
             {tournaments.map(t => (
               <option key={t.id} value={t.id} style={{ background: "#0f172a" }}>{getArabicName(t.name, t.fieldTranslations)}</option>
@@ -149,12 +150,13 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
           </select>
         )}
         {/* Season picker */}
-        {seasons.length > 1 && (
+        {seasons.length > 0 && (
           <select
             value={selectedSid || ""}
             onChange={e => setSelectedSid(Number(e.target.value))}
             className="text-sm font-semibold rounded-xl px-4 py-2 outline-none cursor-pointer"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
+            disabled={seasons.length === 1}
           >
             {seasons.map(s => (
               <option key={s.id} value={s.id} style={{ background: "#0f172a" }}>{s.name || s.year}</option>
@@ -170,8 +172,10 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
           <span className="text-slate-500 text-sm">جاري تحميل الإحصائيات...</span>
         </div>
       )}
-      {!loading && error && (
-        <div className="text-center py-16 text-slate-500 text-sm">تعذّر تحميل الإحصائيات</div>
+      {!loading && (error || !stats) && (
+        <div className="text-center py-16 text-slate-400 bg-white/[0.015] border border-white/[0.05] rounded-2xl text-sm font-medium">
+          ⚠️ لا تتوفر إحصائيات للموسم المختار. يرجى اختيار بطولة أو موسم آخر من القائمة أعلاه.
+        </div>
       )}
 
       {/* ── Data ── */}
