@@ -65,11 +65,13 @@ function mapApiFootballSquadToSofa(apiResponse) {
 async function mapApiFootballLeaguesToSofa(apiResponse, db) {
   const list = apiResponse?.response || [];
   const uniqueTournaments = [];
+  const addedIds = new Set();
   
   for (const entry of list) {
     const apiLeagueId = entry.league.id;
     const sofaId = REVERSE_LEAGUE_MAPPING[apiLeagueId];
-    if (sofaId) {
+    if (sofaId && !addedIds.has(sofaId)) {
+      addedIds.add(sofaId);
       const arabicName = await getArabicNameFromDb(entry.league.name, db);
       uniqueTournaments.push({
         id: Number(sofaId),
@@ -1152,7 +1154,7 @@ async function fetchFromApiFootballAndMap(url) {
       
       console.log(`[API-Football Proxy] Fetching team tournaments for team ${teamId}`);
       const res = await axios.get(`${apiUrl}/leagues`, {
-        params: { team: teamId, season: 2025 },
+        params: { team: teamId },
         headers: { "x-apisports-key": apiKey }
       });
       

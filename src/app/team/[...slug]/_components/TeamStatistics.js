@@ -94,10 +94,16 @@ export default function TeamStatistics({ teamId, primaryTournamentId }) {
       .then(d => {
         const list = d.uniqueTournaments || [];
         setTournaments(list);
-        if (!selectedTid && list.length) setSelectedTid(list[0].id);
+        if (list.length) {
+          if (!selectedTid) setSelectedTid(list[0].id);
+        } else {
+          setLoading(false);
+        }
       })
-      .catch(() => {});
-  }, [teamId]);
+      .catch(() => {
+        setLoading(false);
+      });
+  }, [teamId, selectedTid]);
 
   // 2. Load seasons when tournament changes
   useEffect(() => {
