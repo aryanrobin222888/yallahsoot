@@ -1,6 +1,6 @@
 import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
-import { format, startOfToday } from "date-fns";
+import { format, startOfToday, subDays } from "date-fns";
 import { groupMatches } from "@/lib/matchUtils";
 import ScheduleClient from "@/features/schedule/components/ScheduleClient";
 import { syncMatchWithSofaScore } from "@/lib/matchSync";
@@ -76,11 +76,15 @@ export default async function SchedulePageV2() {
     await connectDB();
     const liveMatches = await LiveMatch.findOne({ date: todayStr }).lean();
 
-    if (liveMatches && liveMatches.matches) {
-      let matches = Array.isArray(liveMatches.matches)
-        ? liveMatches.matches
-        : [];
+    // Parse yesterday's date
+    const yesterdayStr = format(subDays(startOfToday(), 1), "yyyy-MM-dd");
+    const yesterdayDoc = await LiveMatch.findOne({ date: yesterdayStr }).lean();
 
+    let matches = liveMatches && Array.isArray(liveMatches.matches) ? liveMatches.matches : [];
+    let yesterdayMatches = yesterdayDoc && Array.isArray(yesterdayDoc.matches) ? yesterdayDoc.matches : [];
+
+    // Merge Sofascore for today's matches
+    if (matches.length > 0) {
       try {
         const sofaData = await fetchSofaScoreEvents(todayStr);
         const events = sofaData.events || [];
@@ -97,8 +101,52 @@ export default async function SchedulePageV2() {
       } catch (err) {
         console.warn("Failed to fetch fresh sofascore data:", err.message);
       }
+    }
 
-      const groupedData = groupMatches(matches);
+    // Merge Sofascore for yesterday's matches
+    if (yesterdayMatches.length > 0) {
+      try {
+        const sofaDataYesterday = await fetchSofaScoreEvents(yesterdayStr);
+        const eventsYesterday = sofaDataYesterday.events || [];
+        if (eventsYesterday.length > 0) {
+          yesterdayMatches.forEach((match) => {
+            const event = eventsYesterday.find(
+              (e) => e.id?.toString() === match.id?.toString()
+            );
+            if (event) {
+              syncMatchWithSofaScore(match, event);
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("Failed to fetch fresh sofascore data for yesterday:", err.message);
+      }
+    }
+
+    // Filter live matches from yesterday
+    const now = new Date();
+    const yesterdayLiveMatches = yesterdayMatches.filter((match) => {
+      const isLive = match.status === "LIVE" || match.status === "inprogress" || match.status === "live";
+      const isFinished = ["ENDED", "finished", "canceled", "postponed", "ended"].includes(match.status);
+
+      if (isFinished) return false;
+      if (isLive) return true;
+
+      if (match.startTime) {
+        const start = new Date(match.startTime);
+        if (!isNaN(start.getTime())) {
+          const duration = 180; // 3 hours
+          const end = new Date(start.getTime() + duration * 60 * 1000);
+          return now >= start && now <= end;
+        }
+      }
+      return false;
+    });
+
+    const combinedMatches = [...yesterdayLiveMatches, ...matches];
+
+    if (combinedMatches.length > 0) {
+      const groupedData = groupMatches(combinedMatches);
       initialMatches = JSON.parse(JSON.stringify(groupedData));
     }
   } catch (error) {
