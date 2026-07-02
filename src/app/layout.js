@@ -183,6 +183,61 @@ export default function RootLayout({ children }) {
               gtag('config', 'G-9E1PW5Y7B4');
             `}
           </Script>
+          <Script id="smart-popunder" strategy="afterInteractive">
+            {`
+              (function() {
+                if (typeof window === 'undefined') return;
+
+                var AD_URL = "https://fluffy-machine.com/bT3vV.0QP-3/pgvsbKmoV/JYZWDf0h3/MYTRgH4pMDjGA/xpLVTxcLxJOvDSgwytM/D/UZ";
+                var CAPPING_KEY = "ys_pop_capped_ys";
+                var CAP_DURATION_MS = 5 * 60 * 1000; // 5 minutes capping
+
+                function triggerPopunder() {
+                  var last = localStorage.getItem(CAPPING_KEY);
+                  if (last && (Date.now() - parseInt(last, 10) < CAP_DURATION_MS)) {
+                    return;
+                  }
+
+                  try {
+                    var win = window.open(AD_URL, "_blank");
+                    if (win) {
+                      localStorage.setItem(CAPPING_KEY, Date.now().toString());
+                      removeListeners();
+                    }
+                  } catch (e) {
+                    console.error("Popunder blocked:", e);
+                  }
+                }
+
+                function handleInteraction() {
+                  triggerPopunder();
+                }
+
+                function addListeners() {
+                  var events = ["click", "mousedown", "keydown", "touchstart"];
+                  events.forEach(function(event) {
+                    window.addEventListener(event, handleInteraction, { capture: true, passive: true });
+                  });
+                }
+
+                function removeListeners() {
+                  var events = ["click", "mousedown", "keydown", "touchstart"];
+                  events.forEach(function(event) {
+                    window.removeEventListener(event, handleInteraction, { capture: true });
+                  });
+                }
+
+                var last = localStorage.getItem(CAPPING_KEY);
+                if (!last || (Date.now() - parseInt(last, 10) >= CAP_DURATION_MS)) {
+                  if (document.readyState === "loading") {
+                    document.addEventListener("DOMContentLoaded", addListeners);
+                  } else {
+                    addListeners();
+                  }
+                }
+              })();
+            `}
+          </Script>
         </QueryProvider>
       </body>
     </html>
