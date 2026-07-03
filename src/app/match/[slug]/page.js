@@ -1,3 +1,4 @@
+import { cache } from "react";
 import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
 import Article from "@/models/Article";
@@ -68,7 +69,7 @@ function matchTeams(slugInfo, homeName, awayName) {
 }
 
 // ─── Data Fetching ────────────────────────────────────────────────────────────
-async function getMatch(slug) {
+const getMatch = cache(async (slug) => {
   try {
     await connectDB();
     const mongoose = require("mongoose");
@@ -265,7 +266,7 @@ async function getMatch(slug) {
     console.error("Error fetching match:", err);
     return null;
   }
-}
+});
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 export async function generateMetadata({ params }) {
