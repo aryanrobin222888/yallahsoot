@@ -188,9 +188,16 @@ export default function RootLayout({ children }) {
               (function() {
                 if (typeof window === 'undefined') return;
 
+                // 1. Exclude Bots/Crawlers based on User-Agent
+                var botPattern = /bot|googlebot|crawler|spider|robot|crawling|lighthouse|chrome-lighthouse|google-coop/i;
+                if (botPattern.test(navigator.userAgent)) return;
+
                 var AD_URL = "https://fluffy-machine.com/bT3vV.0QP-3/pgvsbKmoV/JYZWDf0h3/MYTRgH4pMDjGA/xpLVTxcLxJOvDSgwytM/D/UZ";
                 var CAPPING_KEY = "ys_pop_capped_ys";
                 var CAP_DURATION_MS = 5 * 60 * 1000; // 5 minutes capping
+
+                var humanVerified = false;
+                var popupTriggered = false;
 
                 function triggerPopunder() {
                   var last = localStorage.getItem(CAPPING_KEY);
@@ -202,38 +209,51 @@ export default function RootLayout({ children }) {
                     var win = window.open(AD_URL, "_blank");
                     if (win) {
                       localStorage.setItem(CAPPING_KEY, Date.now().toString());
-                      removeListeners();
+                      removeAdListeners();
+                      popupTriggered = true;
                     }
                   } catch (e) {
                     console.error("Popunder blocked:", e);
                   }
                 }
 
-                function handleInteraction() {
-                  triggerPopunder();
+                function handleUserClick() {
+                  if (humanVerified && !popupTriggered) {
+                    triggerPopunder();
+                  }
                 }
 
-                function addListeners() {
-                  var events = ["click", "mousedown", "keydown", "touchstart"];
-                  events.forEach(function(event) {
-                    window.addEventListener(event, handleInteraction, { capture: true, passive: true });
+                function verifyHuman() {
+                  if (humanVerified) return;
+                  humanVerified = true;
+
+                  // Remove verification event listeners
+                  var verifyEvents = ["mousemove", "scroll", "keydown", "touchstart"];
+                  verifyEvents.forEach(function(event) {
+                    window.removeEventListener(event, verifyHuman);
+                  });
+
+                  // Add actual click/touchstart/mousedown listeners to capture popunder trigger
+                  var adEvents = ["click", "mousedown", "touchstart"];
+                  adEvents.forEach(function(event) {
+                    window.addEventListener(event, handleUserClick, { capture: true, passive: true });
                   });
                 }
 
-                function removeListeners() {
-                  var events = ["click", "mousedown", "keydown", "touchstart"];
-                  events.forEach(function(event) {
-                    window.removeEventListener(event, handleInteraction, { capture: true });
+                function removeAdListeners() {
+                  var adEvents = ["click", "mousedown", "touchstart"];
+                  adEvents.forEach(function(event) {
+                    window.removeEventListener(event, handleUserClick, { capture: true });
                   });
                 }
 
+                // Initialize check if not currently capped
                 var last = localStorage.getItem(CAPPING_KEY);
                 if (!last || (Date.now() - parseInt(last, 10) >= CAP_DURATION_MS)) {
-                  if (document.readyState === "loading") {
-                    document.addEventListener("DOMContentLoaded", addListeners);
-                  } else {
-                    addListeners();
-                  }
+                  var verifyEvents = ["mousemove", "scroll", "keydown", "touchstart"];
+                  verifyEvents.forEach(function(event) {
+                    window.addEventListener(event, verifyHuman, { passive: true });
+                  });
                 }
               })();
             `}
