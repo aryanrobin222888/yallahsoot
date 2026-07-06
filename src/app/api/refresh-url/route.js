@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { signStreamUrl } from "@/lib/secure-link";
 import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
+import { extractIdFromSlug } from "@/lib/matchSlug";
 
 export const dynamic = "force-dynamic";
 
@@ -29,17 +30,22 @@ export async function POST(request) {
       );
     }
 
+    const matchId = extractIdFromSlug(slug);
+    const matchIdNum = Number(matchId);
+
+    const query = isNaN(matchIdNum)
+      ? { "matches.id": matchId }
+      : { $or: [{ "matches.id": matchId }, { "matches.id": matchIdNum }] };
+
     await connectDB();
-    const liveMatchDoc = await LiveMatch.findOne({
-      "matches.slug": slug,
-    }).sort({ _id: -1 }).lean();
+    const liveMatchDoc = await LiveMatch.findOne(query).sort({ _id: -1 }).lean();
 
     if (!liveMatchDoc) {
       return NextResponse.json({ error: "Match not found" }, { status: 404 });
     }
 
     const match = liveMatchDoc.matches.find(
-      (m) => m.slug === slug
+      (m) => String(m.id) === String(matchId)
     );
 
     if (!match) {
