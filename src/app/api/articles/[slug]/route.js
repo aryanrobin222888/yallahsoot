@@ -52,7 +52,7 @@ export async function DELETE(req, { params }) {
     }
 
     // إبلاغ Google بالحذف (URL_DELETED) + Bing
-    const articleUrl = `https://yellashoots.com/news/${slug}`;
+    const articleUrl = `https://www.yellashoots.com/news/${slug}`;
     pingGoogleIndex(articleUrl, "URL_DELETED").catch(() => {});
     pingIndexNow(articleUrl).catch(() => {});
 

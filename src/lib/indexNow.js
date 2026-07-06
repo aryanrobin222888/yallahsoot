@@ -18,7 +18,7 @@ const BING_ENDPOINT = "https://www.bing.com/indexnow";
 /**
  * Submits a single URL to Bing via IndexNow.
  *
- * @param {string} url - Full canonical URL, e.g. "https://yellashoots.com/match/real-madrid-vs-getafe-123"
+ * @param {string} url - Full canonical URL, e.g. "https://www.yellashoots.com/match/real-madrid-vs-getafe-123"
  * @returns {Promise<{ success: boolean, message: string }>}
  */
 export async function pingIndexNow(url) {

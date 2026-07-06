@@ -9,7 +9,7 @@ import { TOURNAMENT_MAP } from "@/lib/tournamentConfig";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
-  const baseUrl = "https://yellashoots.com";
+  const baseUrl = "https://www.yellashoots.com";
   const now = new Date();
   const staticRoutes = [
     {

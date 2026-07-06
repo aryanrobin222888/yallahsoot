@@ -7,6 +7,6 @@ export default function robots() {
         disallow: ['/api/', '/private/', '/go/'],
       },
     ],
-    sitemap: 'https://yellashoots.com/sitemap.xml',
+    sitemap: 'https://www.yellashoots.com/sitemap.xml',
   };
 }

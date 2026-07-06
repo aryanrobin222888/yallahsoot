@@ -15,8 +15,8 @@
  *     },
  *     body: JSON.stringify({ 
  *       urls: [
- *         'https://yellashoots.com/match/deleted-match-1',
- *         'https://yellashoots.com/match/deleted-match-2'
+ *         'https://www.yellashoots.com/match/deleted-match-1',
+ *         'https://www.yellashoots.com/match/deleted-match-2'
  *       ] 
  *     })
  *   })
@@ -58,7 +58,7 @@ export async function POST(req) {
 
   // Validate that all URLs are yellashoots.com or www.yellashoots.com URLs (prevents abuse)
   for (const url of urls) {
-    if (typeof url !== "string" || (!url.startsWith("https://yellashoots.com/") && !url.startsWith("https://www.yellashoots.com/"))) {
+    if (typeof url !== "string" || (!url.startsWith("https://www.yellashoots.com/") && !url.startsWith("https://www.yellashoots.com/"))) {
       return NextResponse.json(
         { error: `URL must be a yellashoots.com or www.yellashoots.com URL: ${url}` },
         { status: 400 }

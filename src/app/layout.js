@@ -14,7 +14,7 @@ const cairo = Cairo({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://yellashoots.com"),
+  metadataBase: new URL("https://www.yellashoots.com"),
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -68,7 +68,7 @@ export const metadata = {
   creator: "Yallashoot",
   publisher: "Yallashoot",
   alternates: {
-    canonical: "https://yellashoots.com",
+    canonical: "https://www.yellashoots.com",
   },
   verification: {
     google: "zi3MaFlJS4uyF0iUB7pphX7skxaNQMC4rar9NErGyGE",
@@ -82,7 +82,7 @@ export const metadata = {
     title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
     description:
       "تابع مباريات اليوم بث مباشر ونتائج البطولات العالمية والمحلية عبر يلا شوت Yalla Shoot الجديد بدون تقطيع وبشكل حصري.",
-    url: "https://yellashoots.com",
+    url: "https://www.yellashoots.com",
     siteName: "يلا شوت",
     locale: "ar_AR",
     type: "website",
@@ -120,10 +120,10 @@ const websiteJsonLd = {
   "@type": "WebSite",
   name: "يلا شوت",
   alternateName: "Yallashoot",
-  url: "https://yellashoots.com",
+  url: "https://www.yellashoots.com",
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://yellashoots.com/?q={search_term_string}",
+    target: "https://www.yellashoots.com/?q={search_term_string}",
     "query-input": "required name=search_term_string",
   },
 };
@@ -133,8 +133,8 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "يلا شوت",
   alternateName: "Yallashoot",
-  url: "https://yellashoots.com",
-  logo: "https://yellashoots.com/logo.png",
+  url: "https://www.yellashoots.com",
+  logo: "https://www.yellashoots.com/logo.png",
   sameAs: [
     "https://www.facebook.com/profile.php?id=61584373584701",
     "https://t.me/+kDM7uK-Kq20wODlk",
@@ -181,81 +181,6 @@ export default function RootLayout({ children }) {
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
               gtag('config', 'G-9E1PW5Y7B4');
-            `}
-          </Script>
-          <Script id="smart-popunder" strategy="afterInteractive">
-            {`
-              (function() {
-                if (typeof window === 'undefined') return;
-
-                // 1. Exclude Bots/Crawlers based on User-Agent
-                var botPattern = /bot|googlebot|crawler|spider|robot|crawling|lighthouse|chrome-lighthouse|google-coop/i;
-                if (botPattern.test(navigator.userAgent)) return;
-
-                var AD_URL = "https://fluffy-machine.com/bT3vV.0QP-3/pgvsbKmoV/JYZWDf0h3/MYTRgH4pMDjGA/xpLVTxcLxJOvDSgwytM/D/UZ";
-                var CAPPING_KEY = "ys_pop_capped_ys";
-                var CAP_DURATION_MS = 5 * 60 * 1000; // 5 minutes capping
-
-                var humanVerified = false;
-                var popupTriggered = false;
-
-                function triggerPopunder() {
-                  var last = localStorage.getItem(CAPPING_KEY);
-                  if (last && (Date.now() - parseInt(last, 10) < CAP_DURATION_MS)) {
-                    return;
-                  }
-
-                  try {
-                    var win = window.open(AD_URL, "_blank");
-                    if (win) {
-                      localStorage.setItem(CAPPING_KEY, Date.now().toString());
-                      removeAdListeners();
-                      popupTriggered = true;
-                    }
-                  } catch (e) {
-                    console.error("Popunder blocked:", e);
-                  }
-                }
-
-                function handleUserClick() {
-                  if (humanVerified && !popupTriggered) {
-                    triggerPopunder();
-                  }
-                }
-
-                function verifyHuman() {
-                  if (humanVerified) return;
-                  humanVerified = true;
-
-                  // Remove verification event listeners
-                  var verifyEvents = ["mousemove", "scroll", "keydown", "touchstart"];
-                  verifyEvents.forEach(function(event) {
-                    window.removeEventListener(event, verifyHuman);
-                  });
-
-                  // Add actual click/touchstart/mousedown listeners to capture popunder trigger
-                  var adEvents = ["click", "mousedown", "touchstart"];
-                  adEvents.forEach(function(event) {
-                    window.addEventListener(event, handleUserClick, { capture: true, passive: true });
-                  });
-                }
-
-                function removeAdListeners() {
-                  var adEvents = ["click", "mousedown", "touchstart"];
-                  adEvents.forEach(function(event) {
-                    window.removeEventListener(event, handleUserClick, { capture: true });
-                  });
-                }
-
-                // Initialize check if not currently capped
-                var last = localStorage.getItem(CAPPING_KEY);
-                if (!last || (Date.now() - parseInt(last, 10) >= CAP_DURATION_MS)) {
-                  var verifyEvents = ["mousemove", "scroll", "keydown", "touchstart"];
-                  verifyEvents.forEach(function(event) {
-                    window.addEventListener(event, verifyHuman, { passive: true });
-                  });
-                }
-              })();
             `}
           </Script>
         </QueryProvider>

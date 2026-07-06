@@ -17,7 +17,7 @@ const ALLOWED_ORIGINS = [
 function getCorsHeaders(origin) {
   const isAllowed = ALLOWED_ORIGINS.includes(origin || "");
   return {
-    "Access-Control-Allow-Origin": isAllowed ? origin : "https://yellashoots.com",
+    "Access-Control-Allow-Origin": isAllowed ? origin : "https://www.yellashoots.com",
     "Access-Control-Allow-Methods": "GET, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, x-internal-secret",
     "Access-Control-Max-Age": "86400",

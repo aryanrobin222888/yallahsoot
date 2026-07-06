@@ -113,7 +113,7 @@ export async function generateMetadata({ params }) {
       images: images.map((img) => img.url || img),
     },
     alternates: {
-      canonical: `https://yellashoots.com/match/${generateMatchSlug(match)}`,
+      canonical: `https://www.yellashoots.com/match/${generateMatchSlug(match)}`,
     },
   };
 }

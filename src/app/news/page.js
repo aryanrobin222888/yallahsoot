@@ -9,11 +9,11 @@ export const metadata = {
   title: "أخبار ومقالات كرة القدم | يلا شوت",
   description:
     "تابع أحدث أخبار وتحليلات كرة القدم والدوريات الكبرى على يلا شوت. تغطية شاملة وحصرية لأهم مباريات وأخبار الملاعب العالمية.",
-  alternates: { canonical: "https://yellashoots.com/news" },
+  alternates: { canonical: "https://www.yellashoots.com/news" },
   openGraph: {
     title: "أخبار كرة القدم | يلا شوت",
     description: "أحدث أخبار وتحليلات كرة القدم على يلا شوت. تغطية حصرية وشاملة لأهم البطولات.",
-    url: "https://yellashoots.com/news",
+    url: "https://www.yellashoots.com/news",
     type: "website",
   },
 };
@@ -59,8 +59,8 @@ export default async function YallashootNewsPage() {
     "@type": "CollectionPage",
     name: "أخبار كرة القدم | يلا شوت",
     description: "أحدث أخبار وتحليلات كرة القدم على موقع يلا شوت",
-    url: "https://yellashoots.com/news",
-    publisher: { "@type": "Organization", name: "يلا شوت", url: "https://yellashoots.com" },
+    url: "https://www.yellashoots.com/news",
+    publisher: { "@type": "Organization", name: "يلا شوت", url: "https://www.yellashoots.com" },
   };
 
   return (

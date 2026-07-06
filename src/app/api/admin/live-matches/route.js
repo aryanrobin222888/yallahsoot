@@ -210,13 +210,13 @@ export async function POST(req) {
     // ── Ping Google + Bing for each new match URL (fire-and-forget) ──────
     const urls = matches
       .filter((m) => m.id)
-      .map((m) => `https://yellashoots.com/match/${generateMatchSlug(m)}`);
+      .map((m) => `https://www.yellashoots.com/match/${generateMatchSlug(m)}`);
 
     // Don't await — both run in the background so the API response is instant
     pingGoogleIndexBatch(urls).catch(() => {});
     pingIndexNowBatch(urls).catch(() => {});
     // ── Ping Bing Sitemap (notifies Bing crawler of sitemap update) ──
-    fetch("https://www.bing.com/ping?sitemap=https://yellashoots.com/sitemap.xml").catch(() => {});
+    fetch("https://www.bing.com/ping?sitemap=https://www.yellashoots.com/sitemap.xml").catch(() => {});
 
     return NextResponse.json({
       success: true,

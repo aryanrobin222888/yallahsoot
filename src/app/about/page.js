@@ -6,12 +6,12 @@ export const metadata = {
   title: "من نحن — يلا شوت",
   description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في تقديم جداول مباريات اليوم بث مباشر ونتائج الماتشات.",
   alternates: {
-    canonical: "https://yellashoots.com/about",
+    canonical: "https://www.yellashoots.com/about",
   },
   openGraph: {
     title: "من نحن — يلا شوت",
     description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في مباريات اليوم بث مباشر.",
-    url: "https://yellashoots.com/about",
+    url: "https://www.yellashoots.com/about",
     images: ["/og-image.jpg"],
     type: "website",
     siteName: "يلا شوت",

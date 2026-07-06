@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${teamName} - إحصائيات واللاعبون | يلا شوت`,
     description: `تابع آخر إحصائيات نادي ${teamName} في الموسم الحالي. تشكيلة اللاعبين، نتائج المباريات السابقة، مواعيد اللقاءات القادمة، وترتيب الفريق في الدوري بالتفصيل على يلا شوت.`,
-    alternates: { canonical: `https://yellashoots.com/team/${team.slug}/${id}` },
+    alternates: { canonical: `https://www.yellashoots.com/team/${team.slug}/${id}` },
   };
 }
 
