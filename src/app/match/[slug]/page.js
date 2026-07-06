@@ -21,6 +21,9 @@ import WatchButton from "@/features/match/components/WatchButton";
 import HeadToHeadWidget from "@/features/match/components/HeadToHeadWidget";
 import PredictionsWidget from "@/features/match/components/PredictionsWidget";
 import OddsWidget from "@/features/match/components/OddsWidget";
+import { headers } from "next/headers";
+import { signStreamUrl } from "@/lib/secure-link";
+import StreamSection from "@/components/video/StreamSection";
 
 export const dynamic = "force-dynamic";
 
@@ -493,6 +496,34 @@ export default async function MatchPage({ params }) {
     }
   }
 
+  // Extract client IP and User-Agent for stream signing
+  const headersList = await headers();
+  const clientIp =
+    headersList.get("x-forwarded-for")?.split(",")[0].trim() ||
+    headersList.get("x-real-ip") ||
+    "";
+  const userAgent = headersList.get("user-agent") || "";
+
+  const edgeDomain =
+    process.env.EDGE_DOMAINS?.split(",")[0] || "stream.yalashout.online";
+
+  // ── Sign ALL stream URLs at SSR time (primary + alternates) ──
+  const rawUrls = [
+    ...(match.streamUrl && !match.streamUrl.includes("iframe") && match.streamUrl !== "غير محدد"
+      ? [match.streamUrl.replace("stream.chofmatch.live", edgeDomain)]
+      : []),
+    ...(match.alternateStreamUrls || [])
+      .filter((u) => u && u.trim() !== "" && !u.includes("iframe"))
+      .map((u) => u.replace("stream.chofmatch.live", edgeDomain)),
+  ];
+
+  const servers = rawUrls.map((url, i) => ({
+    label: i === 0 ? "سيرفر 1" : `سيرفر ${i + 1}`,
+    signedUrl:
+      signStreamUrl(url, process.env.STREAM_SECRET_KEY, clientIp, userAgent) ??
+      url,
+  }));
+
   // ── Computed dates for schema ──
   const startDateISO = match.startTime
     ? new Date(match.startTime).toISOString()
@@ -913,42 +944,15 @@ export default async function MatchPage({ params }) {
           </div>
         </div>
 
-        {/* ── Watch CTA ── */}
-        <div className="w-full rounded-2xl overflow-hidden shadow-xl relative bg-[#0d1f2d] border border-[#0aa674]/20">
-          {/* Animated background glow */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#0aa67420_0%,_transparent_70%)] pointer-events-none" />
-
-          <div className="py-8 sm:py-12 md:py-0 md:aspect-video flex flex-col items-center justify-center gap-6 sm:gap-8 px-4 sm:px-6 relative">
-
-            {/* LIVE badge */}
-            {isLive && (
-              <div className="relative flex items-center justify-center">
-                <span className="absolute w-20 h-20 rounded-full bg-red-500/20 animate-ping" />
-                <span className="relative inline-flex items-center gap-2 bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg shadow-red-900/50">
-                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
-                  LIVE
-                </span>
-              </div>
-            )}
-
-            {/* Ripple rings behind the button */}
-            <div className="relative flex items-center justify-center">
-              <span className="absolute w-40 h-40 rounded-full border border-[#0aa674]/10 animate-ping" style={{ animationDuration: "2.5s" }} />
-              <span className="absolute w-56 h-56 rounded-full border border-[#0aa674]/5 animate-ping" style={{ animationDuration: "3.2s", animationDelay: "0.4s" }} />
-
-              {/* CTA Button with Countdown */}
-              <WatchButton
-                slug={slug}
-                hasStreamPageUrl={!!match.streamPageUrl && match.streamPageUrl.trim() !== ""}
-                isFinished={isFinished}
-                isLive={isLive}
-                matchTime={match.time}
-                matchStartTime={match.startTime}
-                hasStreamUrl={!!match.streamUrl && match.streamUrl.trim() !== "" && match.streamUrl !== "غير محدد"}
-              />
-            </div>
-          </div>
-        </div>
+        {/* ── Stream Player Section ── */}
+        <StreamSection
+          slug={slug}
+          servers={servers}
+          iframeHtml={match.streamUrl && match.streamUrl.includes("iframe") ? match.streamUrl : null}
+          serverCount={servers.length}
+          matchStatus={isFinished ? "finished" : isLive ? "live" : "coming_soon"}
+          matchTime={match.time}
+        />
 
         {/* ── Match Tabs (Live Details / Lineups / Stats) ── */}
         <MatchTabs eventId={match.id} isLive={isLive} isFinished={isFinished} />
