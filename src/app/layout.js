@@ -28,17 +28,17 @@ export const metadata = {
     ],
   },
   title: {
-    default: "يلا شوت | مباريات اليوم بث مباشر لايف | Yallah Soot",
-    template: "%s | يلا شوت - Yallah Soot",
+    default: "يلا شوت | مباريات اليوم بث مباشر لايف | Yalla Shoot",
+    template: "%s | يلا شوت - Yalla Shoot",
   },
   description:
-    "جدول مباريات اليوم بث مباشر ونتائج المباريات للدوريات العالمية والمحلية عبر يلا شوت الجديد Yallah Soot. تغطية حصرية ومباشرة.",
+    "جدول مباريات اليوم بث مباشر ونتائج المباريات للدوريات العالمية والمحلية عبر يلا شوت Yalla Shoot. تغطية حصرية ومباشرة.",
   keywords: [
-    "yallah soot",
+    "yalla shoot",
     "يلا شوت",
-    "yallahsoot",
+    "yallashoot",
     "بث مباشر مباريات اليوم",
-    "yallah soot live",
+    "yalla shoot live",
     "يلا شوت بث مباشر",
     "مباريات اليوم بث مباشر",
     "yalla live",
@@ -66,9 +66,9 @@ export const metadata = {
     "كرة القدم",
     "Live Football",
   ],
-  authors: [{ name: "Yallahsoot Team" }],
-  creator: "Yallahsoot",
-  publisher: "Yallahsoot",
+  authors: [{ name: "Yallashoot Team" }],
+  creator: "Yallashoot",
+  publisher: "Yallashoot",
   alternates: {
     canonical: SITE_URL,
   },
@@ -81,9 +81,9 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Yallah Soot | يلا شوت | مباريات اليوم بث مباشر لايف | yallahsoot",
+    title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
     description:
-      "تابع مباريات اليوم بث مباشر ونتائج البطولات العالمية والمحلية عبر يلا شوت Yallah Soot الجديد بدون تقطيع وبشكل حصري.",
+      "تابع مباريات اليوم بث مباشر ونتائج البطولات العالمية والمحلية عبر يلا شوت Yalla Shoot الجديد بدون تقطيع وبشكل حصري.",
     url: SITE_URL,
     siteName: "يلا شوت",
     locale: "ar_AR",
@@ -99,9 +99,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yallah Soot | يلا شوت | مباريات اليوم بث مباشر لايف | yallahsoot",
+    title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
     description: "تابع نتائج المباريات وجداول البطولات العالمية والمحلية وتغطية حصرية لأهم الأحداث الرياضية والبث المباشر عبر يلا شوت.",
-    site: "@Yallahsoot",
+    site: "@Yallashoot",
     images: ["/og-image-generator"],
   },
   robots: {
@@ -121,7 +121,7 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "يلا شوت",
-  alternateName: "Yallahsoot",
+  alternateName: "Yallashoot",
   url: SITE_URL,
   potentialAction: {
     "@type": "SearchAction",
@@ -134,13 +134,13 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "يلا شوت",
-  alternateName: "Yallahsoot",
+  alternateName: "Yallashoot",
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
   sameAs: [
     "https://www.facebook.com/profile.php?id=61584373584701",
     "https://t.me/+kDM7uK-Kq20wODlk",
-    "https://www.tiktok.com/@yallahsoot.com",
+    "https://www.tiktok.com/@yellashoots.com",
     "https://x.com/six1398361",
   ],
 };

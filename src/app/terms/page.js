@@ -5,8 +5,8 @@ import Logo from "@/components/ui/Logo";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yallahsoot.com";
 
 export const metadata = {
-  title: "الشروط والأحكام — يلا شوت الجديد",
-  description: "الشروط والأحكام الخاصة بموقع يلا شوت الجديد Yallahsoot. تعرف على قواعد الاستخدام وحقوق الملكية المنظمة لمتابعة مباريات اليوم.",
+  title: "الشروط والأحكام — يلا شوت",
+  description: "الشروط والأحكام الخاصة بموقع يلا شوت Yallashoot. تعرف على قواعد الاستخدام وحقوق الملكية المنظمة لمتابعة مباريات اليوم.",
   robots: {
     index: false,
     follow: true,
@@ -15,18 +15,18 @@ export const metadata = {
     canonical: `${SITE_URL}/terms`,
   },
   openGraph: {
-    title: "الشروط والأحكام — يلا شوت الجديد",
-    description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت الجديد. تعرف على سياسة الاستخدام والقواعد المنظمة.",
+    title: "الشروط والأحكام — يلا شوت",
+    description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت. تعرف على سياسة الاستخدام والقواعد المنظمة.",
     url: `${SITE_URL}/terms`,
     images: ["/og-image.jpg"],
     type: "website",
-    siteName: "يلا شوت الجديد",
+    siteName: "يلا شوت",
     locale: "ar_AR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "الشروط والأحكام — يلا شوت الجديد",
-    description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت الجديد. تعرف على سياسة الاستخدام وحقوق الملكية.",
+    title: "الشروط والأحكام — يلا شوت",
+    description: "الشروط والأحكام الخاصة باستخدام موقع يلا شوت. تعرف على سياسة الاستخدام وحقوق الملكية.",
     images: ["/og-image.jpg"],
   },
 };

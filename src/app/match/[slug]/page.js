@@ -328,7 +328,7 @@ export async function generateMetadata({ params }) {
       images,
       // video.other tells social crawlers this is a video stream page
       type: "video.other",
-      siteName: "يلا شوت الجديد - Yallah Soot",
+      siteName: "يلا شوت - Yalla Shoot",
       locale: "ar_SA",
     },
     twitter: {
@@ -551,7 +551,7 @@ export default async function MatchPage({ params }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
-    name: `${home} vs ${away} بث مباشر | يلا شوت الجديد`,
+    name: `${home} vs ${away} بث مباشر | يلا شوت`,
     sport: "Football",
     url: `${SITE_URL}/match/${slug}`,
     description: dynamicDescription,
@@ -568,7 +568,7 @@ export default async function MatchPage({ params }) {
       : "https://schema.org/EventScheduled",
     organizer: {
       "@type": "Organization",
-      name: "Yallahsoot",
+      name: "Yallashoot",
       url: SITE_URL,
     },
     location: {
@@ -637,8 +637,8 @@ export default async function MatchPage({ params }) {
   const videoObjectLd = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: `${home} vs ${away} بث مباشر — ${comp} | يلا شوت الجديد`,
-    description: `شاهد مباراة ${home} ضد ${away} بث مباشر${match.time ? ` الساعة ${match.time}` : ""} ضمن ${comp}${match.channel ? ` على قناة ${match.channel}` : ""}. بجودة HD بدون تقطيع على يلا شوت الجديد.`,
+    name: `${home} vs ${away} بث مباشر — ${comp} | يلا شوت`,
+    description: `شاهد مباراة ${home} ضد ${away} بث مباشر${match.time ? ` الساعة ${match.time}` : ""} ضمن ${comp}${match.channel ? ` على قناة ${match.channel}` : ""}. بجودة HD بدون تقطيع على يلا شوت.`,
     thumbnailUrl: [
       match.home?.logo || `${SITE_URL}/og-image.jpg`,
       match.away?.logo || `${SITE_URL}/og-image.jpg`,
@@ -655,7 +655,7 @@ export default async function MatchPage({ params }) {
     },
     publisher: {
       "@type": "Organization",
-      name: "يلا شوت الجديد",
+      name: "يلا شوت",
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo.png`,
@@ -693,7 +693,7 @@ export default async function MatchPage({ params }) {
         name: `ما هي القناة الناقلة لمباراة ${home} و${away}؟`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `يمكنك مشاهدة مباراة ${home} ضد ${away} عبر قناة ${match.channel || "غير محدد"} أو عبر البث المباشر على يلا شوت الجديد.`,
+          text: `يمكنك مشاهدة مباراة ${home} ضد ${away} عبر قناة ${match.channel || "غير محدد"} أو عبر البث المباشر على يلا شوت.`,
         },
       },
       {
@@ -709,7 +709,7 @@ export default async function MatchPage({ params }) {
         name: `أين أشاهد مباراة ${home} و${away} بث مباشر؟`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `يمكنك متابعة مباراة ${home} ضد ${away} بث مباشر مجاناً عبر موقع يلا شوت الجديد yallahsoot.com بجودة عالية HD بدون تقطيع.`,
+          text: `يمكنك متابعة مباراة ${home} ضد ${away} بث مباشر مجاناً عبر موقع يلا شوت yallahsoot.com بجودة عالية HD بدون تقطيع.`,
         },
       },
     ],
@@ -735,12 +735,12 @@ export default async function MatchPage({ params }) {
       : startDateISO,
     author: [{
       "@type": "Organization",
-      name: "يلا شوت الجديد",
+      name: "يلا شوت",
       url: SITE_URL,
     }],
     publisher: {
       "@type": "Organization",
-      name: "يلا شوت الجديد",
+      name: "يلا شوت",
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo.png`,
@@ -780,7 +780,7 @@ export default async function MatchPage({ params }) {
         ].filter(Boolean),
         organizer: {
           "@type": "Organization",
-          name: "Yallahsoot",
+          name: "Yallashoot",
           url: SITE_URL,
         },
         performer: [

@@ -7,13 +7,13 @@ import { SITE_URL, SITE_HOST } from "@/lib/siteConfig";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "أخبار ومقالات كرة القدم | يلا شوت الجديد",
+  title: "أخبار ومقالات كرة القدم | يلا شوت",
   description:
-    "تابع أحدث أخبار وتحليلات كرة القدم والدوريات الكبرى على يلا شوت الجديد. تغطية شاملة وحصرية لأهم مباريات وأخبار الملاعب العالمية.",
+    "تابع أحدث أخبار وتحليلات كرة القدم والدوريات الكبرى على يلا شوت. تغطية شاملة وحصرية لأهم مباريات وأخبار الملاعب العالمية.",
   alternates: { canonical: `${SITE_URL}/news` },
   openGraph: {
-    title: "أخبار كرة القدم | يلا شوت الجديد",
-    description: "أحدث أخبار وتحليلات كرة القدم على يلا شوت الجديد. تغطية حصرية وشاملة لأهم البطولات.",
+    title: "أخبار كرة القدم | يلا شوت",
+    description: "أحدث أخبار وتحليلات كرة القدم على يلا شوت. تغطية حصرية وشاملة لأهم البطولات.",
     url: `${SITE_URL}/news`,
     type: "website",
   },
@@ -58,10 +58,10 @@ export default async function YallashootNewsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "أخبار كرة القدم | يلا شوت الجديد",
-    description: "أحدث أخبار وتحليلات كرة القدم على موقع يلا شوت الجديد",
+    name: "أخبار كرة القدم | يلا شوت",
+    description: "أحدث أخبار وتحليلات كرة القدم على موقع يلا شوت",
     url: `${SITE_URL}/news`,
-    publisher: { "@type": "Organization", name: "يلا شوت الجديد", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "يلا شوت", url: SITE_URL },
   };
 
   return (

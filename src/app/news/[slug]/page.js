@@ -117,11 +117,11 @@ export async function generateMetadata({ params }) {
     await connectDB();
     const { slug } = await params;
     const article = await SiteArticle.findOne({ site: "yallashoot", slug, status: "PUBLISHED" }).lean();
-    if (!article) return { title: "مقال غير موجود | يلا شوت الجديد" };
+    if (!article) return { title: "مقال غير موجود | يلا شوت" };
 
     const imageUrl = article.imageUrl || `${SITE_URL}/api/og?title=${encodeURIComponent(article.title)}`;
     return {
-      title: `${article.title} | يلا شوت الجديد`,
+      title: `${article.title} | يلا شوت`,
       description: article.excerpt,
       alternates: { canonical: `${SITE_URL}/news/${article.slug}` },
       openGraph: {
@@ -130,9 +130,9 @@ export async function generateMetadata({ params }) {
         url: `${SITE_URL}/news/${article.slug}`,
         type: "article",
         publishedTime: article.publishedAt,
-        authors: [article.author || "يلا شوت الجديد"],
+        authors: [article.author || "يلا شوت"],
         images: [{ url: imageUrl, width: 1200, height: 630, alt: article.imageAlt || article.title }],
-        siteName: "يلا شوت الجديد",
+        siteName: "يلا شوت",
         locale: "ar_AR",
       },
       twitter: {
@@ -192,8 +192,8 @@ export default async function YallashootArticlePage({ params }) {
     headline: article.title,
     description: article.excerpt,
     image: article.imageUrl || `${SITE_URL}/api/og?title=${encodeURIComponent(article.title)}`,
-    author: { "@type": "Organization", name: article.author || "يلا شوت الجديد", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "يلا شوت الجديد", url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
+    author: { "@type": "Organization", name: article.author || "يلا شوت", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "يلا شوت", url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },

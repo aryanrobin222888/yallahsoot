@@ -5,18 +5,18 @@ import Logo from "@/components/ui/Logo";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yallahsoot.com";
 
 export const metadata = {
-  title: "من نحن — يلا شوت الجديد",
-  description: "تعرف على فريق يلا شوت الجديد ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في تقديم جداول مباريات اليوم بث مباشر ونتائج الماتشات.",
+  title: "من نحن — يلا شوت",
+  description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في تقديم جداول مباريات اليوم بث مباشر ونتائج الماتشات.",
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
   openGraph: {
-    title: "من نحن — يلا شوت الجديد",
-    description: "تعرف على فريق يلا شوت الجديد ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في مباريات اليوم بث مباشر.",
+    title: "من نحن — يلا شوت",
+    description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في مباريات اليوم بث مباشر.",
     url: `${SITE_URL}/about`,
     images: ["/og-image.jpg"],
     type: "website",
-    siteName: "يلا شوت الجديد",
+    siteName: "يلا شوت",
     locale: "ar_AR",
   },
   twitter: {
