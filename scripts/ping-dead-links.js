@@ -32,7 +32,15 @@ try {
 }
 
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "0a54166f64e0492eb7c27829b8dbfa76";
-const SITE_HOST = "yellashoots.com";
+let SITE_HOST = "www.yallahsoot.com";
+let SITE_URL = "https://www.yallahsoot.com";
+
+if (process.env.NEXT_PUBLIC_SITE_URL) {
+  SITE_URL = process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  try {
+    SITE_HOST = new URL(SITE_URL).hostname;
+  } catch (e) {}
+}
 
 const args = process.argv.slice(2);
 if (args.length === 0) {
@@ -42,8 +50,8 @@ if (args.length === 0) {
 
 // Filter and validate URLs
 const urls = args.filter(url => {
-  if (!url.startsWith("https://yellashoots.com/") && !url.startsWith("https://www.yellashoots.com/")) {
-    console.warn(`[Warning] Skipping invalid URL (must start with yellashoots.com): ${url}`);
+  if (!url.startsWith(SITE_URL) && !url.includes(SITE_HOST)) {
+    console.warn(`[Warning] Skipping invalid URL (must belong to ${SITE_HOST}): ${url}`);
     return false;
   }
   return true;

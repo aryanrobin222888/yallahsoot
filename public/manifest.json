@@ -1,7 +1,7 @@
 {
-  "name": "يلا شوت | Yalla Shoot",
-  "short_name": "يلا شوت",
-  "description": "البث المباشر لمباريات اليوم بدون تقطيع وبجودة عالية على يلا شوت.",
+  "name": "يلا شوت الجديد | Yallah Soot",
+  "short_name": "يلا شوت الجديد",
+  "description": "البث المباشر لمباريات اليوم بدون تقطيع وبجودة عالية على يلا شوت الجديد.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",

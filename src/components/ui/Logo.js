@@ -4,8 +4,8 @@ import Image from "next/image";
 export default function Logo() {
   return (
     <Image
-      src="/logo.webp"
-      alt="يلا شوت - Yalla Shoot"
+      src="/logo.png"
+      alt="يلا شوت - Yallah Soot"
       width={120}
       height={40}
       priority

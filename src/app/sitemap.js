@@ -5,11 +5,12 @@ import Article from "@/models/Article";
 import SiteArticle from "@/models/SiteArticle";
 import { generateMatchSlug, toSlugSegment } from "@/lib/matchSlug";
 import { TOURNAMENT_MAP } from "@/lib/tournamentConfig";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
-  const baseUrl = "https://www.yellashoots.com";
+  const baseUrl = SITE_URL;
   const now = new Date();
   const staticRoutes = [
     {

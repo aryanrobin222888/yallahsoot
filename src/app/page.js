@@ -5,6 +5,7 @@ import { groupMatches } from "@/lib/matchUtils";
 import ScheduleClient from "@/features/schedule/components/ScheduleClient";
 import { syncMatchWithSofaScore } from "@/lib/matchSync";
 import { fetchSofaScoreEvents } from "@/lib/sofascore";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -32,16 +33,16 @@ export const metadata = {
     "yalla shoot live koora",
     "مشاهدة مباريات اليوم بث مباشر",
     "يلا شوت مباشر",
-    "yallah shoot",
+    "yallah soot",
     "يلا شوط",
     "يلا شوت الجديد",
     "يلاشوط",
     "كوره لايف يلا شوت",
-    "Yallashoot",
-    "yalla shoot",
+    "Yallahsoot",
+    "yallahsoot",
   ],
   alternates: {
-    canonical: "https://www.yellashoots.com",
+    canonical: SITE_URL,
   },
 };
 
@@ -49,7 +50,7 @@ const faqData = [
   {
     question: "أين أشاهد مباريات اليوم بث مباشر مجاناً؟",
     answer:
-      "يمكنك متابعة جميع مباريات اليوم بث مباشر مجاناً عبر موقع يلا شوت yellashoots.com، الذي يجمع روابط البث المباشر لجميع المباريات في صفحة واحدة محدّثة لحظياً.",
+      "يمكنك متابعة جميع مباريات اليوم بث مباشر مجاناً عبر موقع يلا شوت الجديد yallahsoot.com، الذي يجمع روابط البث المباشر لجميع المباريات في صفحة واحدة محدّثة لحظياً.",
   },
   {
     question: "ما هي مباريات اليوم في دوري أبطال أوروبا؟",
@@ -184,7 +185,7 @@ export default async function SchedulePageV2() {
           المباريات من أبرز الدوريات العالمية كالدوري السعودي للمحترفين، دوري
           أبطال أوروبا، الدوري الإسباني، الدوري الإنجليزي الممتاز، والدوري
           المصري. يمكنك مشاهدة مباريات اليوم بث مباشر (yalla live) مجاناً وبدون تقطيع. 
-          نوفر عبر كوره لايف يلا شوت تجربة مشاهدة ممتعة عبر صفحة <a href="https://www.yellashoots.com/" className="text-emerald-500 hover:underline">مباريات اليوم</a>.
+          نوفر عبر كوره لايف يلا شوت الجديد تجربة مشاهدة ممتعة عبر صفحة <a href={`${SITE_URL}/`} className="text-emerald-500 hover:underline">مباريات اليوم</a>.
         </p>
 
         <h3 className="text-xl font-bold text-emerald-500 mb-3 mt-8">

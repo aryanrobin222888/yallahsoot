@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { fetchFromSofaScore } from "@/lib/sofascore";
 
 export const dynamic = "force-dynamic";
+import { SITE_URL } from "@/lib/siteConfig";
 
 // ─── Internal Ecosystem Config ────────────────────────────────────────────────
 const INTERNAL_SECRET = process.env.INTERNAL_API_SECRET;
@@ -17,7 +18,7 @@ const ALLOWED_ORIGINS = [
 function getCorsHeaders(origin) {
   const isAllowed = ALLOWED_ORIGINS.includes(origin || "");
   return {
-    "Access-Control-Allow-Origin": isAllowed ? origin : "https://www.yellashoots.com",
+    "Access-Control-Allow-Origin": isAllowed ? origin : SITE_URL,
     "Access-Control-Allow-Methods": "GET, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, x-internal-secret",
     "Access-Control-Max-Age": "86400",

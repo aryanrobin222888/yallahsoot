@@ -4,6 +4,7 @@ import Link from "next/link";
 import TeamTabs from "./_components/TeamTabs";
 import Logo from "@/components/ui/Logo";
 import { ArrowLeft } from "lucide-react";
+import { SITE_URL } from "@/lib/siteConfig";
 import { getArabicName } from "@/features/schedule/utils/mappers";
 
 export const dynamic = "force-dynamic";
@@ -26,9 +27,9 @@ export async function generateMetadata({ params }) {
   if (!team) return { title: "الفريق | يلا شوت" };
   const teamName = getArabicName(team.name, team.fieldTranslations);
   return {
-    title: `${teamName} - إحصائيات واللاعبون | يلا شوت`,
-    description: `تابع آخر إحصائيات نادي ${teamName} في الموسم الحالي. تشكيلة اللاعبين، نتائج المباريات السابقة، مواعيد اللقاءات القادمة، وترتيب الفريق في الدوري بالتفصيل على يلا شوت.`,
-    alternates: { canonical: `https://www.yellashoots.com/team/${team.slug}/${id}` },
+    title: `${teamName} - إحصائيات واللاعبون | يلا شوت الجديد`,
+    description: `تابع آخر إحصائيات نادي ${teamName} في الموسم الحالي. تشكيلة اللاعبين، نتائج المباريات السابقة، مواعيد اللقاءات القادمة، وترتيب الفريق في الدوري بالتفصيل على يلا شوت الجديد.`,
+    alternates: { canonical: `${SITE_URL}/team/${team.slug || 'team'}/${id}` },
   };
 }
 

@@ -12,6 +12,7 @@ import connectDB from "@/lib/db";
 import SiteArticle from "@/models/SiteArticle";
 import { pingGoogleIndex } from "@/lib/googleIndexing";
 import { pingIndexNow } from "@/lib/indexNow";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -96,12 +97,12 @@ export async function POST(req) {
 
     // ── Ping Google + Bing IndexNow فوراً عند النشر (fire-and-forget) ────────
     if (status === "PUBLISHED") {
-      const articleUrl = `https://www.yellashoots.com/news/${slug}`;
+      const articleUrl = `${SITE_URL}/news/${slug}`;
 
       pingGoogleIndex(articleUrl).catch(() => {});
       pingIndexNow(articleUrl).catch(() => {});
       // Ping Bing Sitemap أيضاً
-      fetch("https://www.bing.com/ping?sitemap=https://www.yellashoots.com/sitemap.xml").catch(() => {});
+      fetch(`https://www.bing.com/ping?sitemap=${SITE_URL}/sitemap.xml`).catch(() => {});
 
       console.log(`[Articles] ✓ نُشر مقال: ${slug} — تم إرسال الـ indexing`);
     }
@@ -158,7 +159,7 @@ export async function PATCH(req) {
 
     // Re-index إذا كان المقال منشوراً
     if (updated.status === "PUBLISHED") {
-      const articleUrl = `https://www.yellashoots.com/news/${slug}`;
+      const articleUrl = `${SITE_URL}/news/${slug}`;
       pingGoogleIndex(articleUrl).catch(() => {});
       pingIndexNow(articleUrl).catch(() => {});
     }

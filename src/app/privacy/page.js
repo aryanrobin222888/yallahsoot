@@ -2,29 +2,31 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yallahsoot.com";
+
 export const metadata = {
-  title: "سياسة الخصوصية — يلا شوت",
-  description: "سياسة الخصوصية الخاصة بموقع يلا شوت Yallashoot. تعرف على كيفية جمع وحماية معلوماتك الشخصية أثناء تصفح جدول مباريات اليوم.",
+  title: "سياسة الخصوصية — يلا شوت الجديد",
+  description: "سياسة الخصوصية الخاصة بموقع يلا شوت الجديد Yallahsoot. تعرف على كيفية جمع وحماية معلوماتك الشخصية أثناء تصفح جدول مباريات اليوم.",
   robots: {
     index: false,
     follow: true,
   },
   alternates: {
-    canonical: "https://www.yellashoots.com/privacy",
+    canonical: `${SITE_URL}/privacy`,
   },
   openGraph: {
-    title: "سياسة الخصوصية — يلا شوت",
-    description: "سياسة الخصوصية الخاصة بموقع يلا شوت (Yallashoot). تعرف على كيفية حماية معلوماتك أثناء استخدام الموقع.",
-    url: "https://www.yellashoots.com/privacy",
+    title: "سياسة الخصوصية — يلا شوت الجديد",
+    description: "سياسة الخصوصية الخاصة بموقع يلا شوت الجديد (Yallahsoot). تعرف على كيفية حماية معلوماتك أثناء استخدام الموقع.",
+    url: `${SITE_URL}/privacy`,
     images: ["/og-image.jpg"],
     type: "website",
-    siteName: "يلا شوت",
+    siteName: "يلا شوت الجديد",
     locale: "ar_AR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "سياسة الخصوصية — يلا شوت",
-    description: "سياسة الخصوصية الخاصة بموقع يلا شوت (Yallashoot). تعرف على كيفية حماية معلوماتك الشخصية.",
+    title: "سياسة الخصوصية — يلا شوت الجديد",
+    description: "سياسة الخصوصية الخاصة بموقع يلا شوت الجديد (Yallahsoot). تعرف على كيفية حماية معلوماتك الشخصية.",
     images: ["/og-image.jpg"],
   },
 };

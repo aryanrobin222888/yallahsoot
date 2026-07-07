@@ -10,6 +10,7 @@ import connectDB from "@/lib/db";
 import SiteArticle from "@/models/SiteArticle";
 import { pingGoogleIndex } from "@/lib/googleIndexing";
 import { pingIndexNow } from "@/lib/indexNow";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +53,7 @@ export async function DELETE(req, { params }) {
     }
 
     // إبلاغ Google بالحذف (URL_DELETED) + Bing
-    const articleUrl = `https://www.yellashoots.com/news/${slug}`;
+    const articleUrl = `${SITE_URL}/news/${slug}`;
     pingGoogleIndex(articleUrl, "URL_DELETED").catch(() => {});
     pingIndexNow(articleUrl).catch(() => {});
 

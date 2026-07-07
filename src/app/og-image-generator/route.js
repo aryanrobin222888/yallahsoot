@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_HOST } from "@/lib/siteConfig";
 
 export const runtime = "edge";
 
@@ -85,7 +86,7 @@ export async function GET() {
             display: "flex",
           }}
         >
-          yellashoots.com
+          {SITE_HOST}
         </div>
         <div
           style={{

@@ -2,18 +2,19 @@ import Link from "next/link";
 import connectDB from "@/lib/db";
 import SiteArticle from "@/models/SiteArticle";
 import WCArticle from "@/models/WCArticle";
+import { SITE_URL, SITE_HOST } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "أخبار ومقالات كرة القدم | يلا شوت",
+  title: "أخبار ومقالات كرة القدم | يلا شوت الجديد",
   description:
-    "تابع أحدث أخبار وتحليلات كرة القدم والدوريات الكبرى على يلا شوت. تغطية شاملة وحصرية لأهم مباريات وأخبار الملاعب العالمية.",
-  alternates: { canonical: "https://www.yellashoots.com/news" },
+    "تابع أحدث أخبار وتحليلات كرة القدم والدوريات الكبرى على يلا شوت الجديد. تغطية شاملة وحصرية لأهم مباريات وأخبار الملاعب العالمية.",
+  alternates: { canonical: `${SITE_URL}/news` },
   openGraph: {
-    title: "أخبار كرة القدم | يلا شوت",
-    description: "أحدث أخبار وتحليلات كرة القدم على يلا شوت. تغطية حصرية وشاملة لأهم البطولات.",
-    url: "https://www.yellashoots.com/news",
+    title: "أخبار كرة القدم | يلا شوت الجديد",
+    description: "أحدث أخبار وتحليلات كرة القدم على يلا شوت الجديد. تغطية حصرية وشاملة لأهم البطولات.",
+    url: `${SITE_URL}/news`,
     type: "website",
   },
 };
@@ -27,7 +28,7 @@ function tagColor(i) { return TAG_COLORS[i % TAG_COLORS.length]; }
 function cleanArticleDomains(article) {
   if (!article) return article;
   const str = JSON.stringify(article);
-  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com)/gi, "yellashoots.com");
+  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com|yellashoots\.com)/gi, SITE_HOST);
   return JSON.parse(cleanedStr);
 }
 
@@ -57,10 +58,10 @@ export default async function YallashootNewsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "أخبار كرة القدم | يلا شوت",
-    description: "أحدث أخبار وتحليلات كرة القدم على موقع يلا شوت",
-    url: "https://www.yellashoots.com/news",
-    publisher: { "@type": "Organization", name: "يلا شوت", url: "https://www.yellashoots.com" },
+    name: "أخبار كرة القدم | يلا شوت الجديد",
+    description: "أحدث أخبار وتحليلات كرة القدم على موقع يلا شوت الجديد",
+    url: `${SITE_URL}/news`,
+    publisher: { "@type": "Organization", name: "يلا شوت الجديد", url: SITE_URL },
   };
 
   return (

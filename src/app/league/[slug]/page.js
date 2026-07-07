@@ -8,6 +8,7 @@ import LeagueHeader from "@/features/league/components/LeagueHeader";
 import StandingsTable from "@/features/league/components/StandingsTable";
 import TopScorers from "@/features/league/components/TopScorers";
 import MatchCenter from "@/features/league/components/MatchCenter";
+import { SITE_URL } from "@/lib/siteConfig";
 import LeagueSEOContent from "@/features/league/components/LeagueSEOContent";
 import Footer from "@/features/schedule/components/Footer";
 import Logo from "@/components/ui/Logo";
@@ -35,17 +36,17 @@ export async function generateMetadata({ params }) {
       `ترتيب ${tournament.nameAr}`,
       `نتائج ${tournament.nameAr}`,
       `هدافو ${tournament.nameAr}`,
-      "يلا شوت",
-      "Yallashoot",
+      "يلا شوت الجديد",
+      "Yallahsoot",
     ],
     alternates: {
-      canonical: `https://www.yellashoots.com/league/${slug}`,
+      canonical: `${SITE_URL}/league/${slug}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://www.yellashoots.com/league/${slug}`,
-      siteName: "يلا شوت - Yalla Shoot",
+      url: `${SITE_URL}/league/${slug}`,
+      siteName: "يلا شوت الجديد - Yallah Soot",
       locale: "ar_AR",
       type: "website",
     },
@@ -209,13 +210,13 @@ export default async function LeaguePage({ params }) {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://www.yellashoots.com/",
+        item: `${SITE_URL}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: tournament.nameAr,
-        item: `https://www.yellashoots.com/league/${slug}`,
+        item: `${SITE_URL}/league/${slug}`,
       },
     ],
   };
@@ -226,7 +227,7 @@ export default async function LeaguePage({ params }) {
     "@type": "SportsOrganization",
     name: tournament.name,
     alternateName: tournament.nameAr,
-    url: `https://www.yellashoots.com/league/${slug}`,
+    url: `${SITE_URL}/league/${slug}`,
     sport: "Football",
     location: {
       "@type": "Place",

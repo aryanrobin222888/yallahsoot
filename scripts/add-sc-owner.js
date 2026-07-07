@@ -15,7 +15,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE_URL = "https://yellashoots.com/"; // must match Search Console property exactly
+let SITE_URL = "https://www.yallahsoot.com/"; // must match Search Console property exactly
 const SERVICE_ACCOUNT_EMAIL = "yallashoot-indexer@yallashoot-indexing.iam.gserviceaccount.com";
 const KEY_PATH = path.join(__dirname, "../google-indexing-key.json");
 
@@ -57,6 +57,23 @@ async function getAccessToken() {
 }
 
 async function main() {
+  // Try loading .env.local if present
+  try {
+    const envData = fs.readFileSync(path.join(__dirname, "../.env.local"), "utf8");
+    envData.split("\n").forEach(line => {
+      const match = line.match(/^\s*([^=]+?)\s*=\s*(.*?)\s*$/);
+      if (match) {
+         process.env[match[1]] = match[2];
+      }
+    });
+  } catch(e) {}
+
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    let rawUrl = process.env.NEXT_PUBLIC_SITE_URL.trim();
+    if (!rawUrl.endsWith("/")) rawUrl += "/";
+    SITE_URL = rawUrl;
+  }
+
   console.log("🔑 Getting access token...");
   const token = await getAccessToken();
   console.log("✅ Token obtained.");

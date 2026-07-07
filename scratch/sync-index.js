@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 // Configuration
-const SITE_URL = "https://yalashout.com";
+let SITE_URL = "https://www.yallahsoot.com";
 const KEY_PATH = path.join(__dirname, "../google-indexing-key.json");
 const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/yallashoot";
 
@@ -113,6 +113,10 @@ async function run() {
       }
     });
   } catch(e) {}
+
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    SITE_URL = process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  }
 
   console.log("Connecting to Database...");
   const uri = process.env.MONGODB_URI || MONGODB_URI;

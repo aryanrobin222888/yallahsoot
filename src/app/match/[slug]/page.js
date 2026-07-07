@@ -8,9 +8,9 @@ import Link from "next/link";
 import Footer from "@/features/schedule/components/Footer";
 import { Tv, Mic2, Trophy, CalendarClock, ArrowRight, ArrowLeft } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import TeamLogo from "@/components/ui/TeamLogo";
 import { extractIdFromSlug } from "@/lib/matchSlug";
 import { getSlugById } from "@/lib/tournamentConfig";
+import { SITE_URL } from "@/lib/siteConfig";
 
 import { fetchSofaScoreEvents, fetchFromSofaScore } from "@/lib/sofascore";
 import { syncMatchWithSofaScore } from "@/lib/matchSync";
@@ -318,8 +318,8 @@ export async function generateMetadata({ params }) {
       "كورة لايف",
       "بث مباشر بدون تقطيع",
       "مباريات اليوم بث مباشر",
-      "Yallashoot",
-      "yalla shoot",
+      "Yallahsoot",
+      "yallah soot",
       "مشاهدة مباشرة HD",
     ],
     openGraph: {
@@ -328,7 +328,7 @@ export async function generateMetadata({ params }) {
       images,
       // video.other tells social crawlers this is a video stream page
       type: "video.other",
-      siteName: "يلا شوت - Yalla Shoot",
+      siteName: "يلا شوت الجديد - Yallah Soot",
       locale: "ar_SA",
     },
     twitter: {
@@ -338,7 +338,7 @@ export async function generateMetadata({ params }) {
       images: images.map((img) => img.url),
     },
     alternates: {
-      canonical: `https://www.yellashoots.com/match/${slug}`,
+      canonical: `${SITE_URL}/match/${slug}`,
     },
     other: {
       "match-slug": slug,
@@ -551,13 +551,13 @@ export default async function MatchPage({ params }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
-    name: `${home} vs ${away} بث مباشر | يلا شوت`,
+    name: `${home} vs ${away} بث مباشر | يلا شوت الجديد`,
     sport: "Football",
-    url: `https://www.yellashoots.com/match/${slug}`,
+    url: `${SITE_URL}/match/${slug}`,
     description: dynamicDescription,
     image: [
-      match.home?.logo || "https://www.yellashoots.com/og-image.jpg",
-      match.away?.logo || "https://www.yellashoots.com/og-image.jpg",
+      match.home?.logo || `${SITE_URL}/og-image.jpg`,
+      match.away?.logo || `${SITE_URL}/og-image.jpg`,
     ].filter(Boolean),
     startDate: startDateISO,
     endDate: endDateISO,
@@ -568,8 +568,8 @@ export default async function MatchPage({ params }) {
       : "https://schema.org/EventScheduled",
     organizer: {
       "@type": "Organization",
-      name: "Yallashoot",
-      url: "https://www.yellashoots.com",
+      name: "Yallahsoot",
+      url: SITE_URL,
     },
     location: {
       "@type": "Place",
@@ -578,7 +578,7 @@ export default async function MatchPage({ params }) {
     },
     offers: {
       "@type": "Offer",
-      url: `https://www.yellashoots.com/match/${slug}`,
+      url: `${SITE_URL}/match/${slug}`,
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
@@ -637,16 +637,16 @@ export default async function MatchPage({ params }) {
   const videoObjectLd = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: `${home} vs ${away} بث مباشر — ${comp} | يلا شوت`,
-    description: `شاهد مباراة ${home} ضد ${away} بث مباشر${match.time ? ` الساعة ${match.time}` : ""} ضمن ${comp}${match.channel ? ` على قناة ${match.channel}` : ""}. بجودة HD بدون تقطيع على يلا شوت.`,
+    name: `${home} vs ${away} بث مباشر — ${comp} | يلا شوت الجديد`,
+    description: `شاهد مباراة ${home} ضد ${away} بث مباشر${match.time ? ` الساعة ${match.time}` : ""} ضمن ${comp}${match.channel ? ` على قناة ${match.channel}` : ""}. بجودة HD بدون تقطيع على يلا شوت الجديد.`,
     thumbnailUrl: [
-      match.home?.logo || "https://www.yellashoots.com/og-image.jpg",
-      match.away?.logo || "https://www.yellashoots.com/og-image.jpg",
+      match.home?.logo || `${SITE_URL}/og-image.jpg`,
+      match.away?.logo || `${SITE_URL}/og-image.jpg`,
     ].filter(Boolean),
     uploadDate: startDateISO,
     duration: "PT2H",
-    embedUrl: match.streamPageUrl || `https://www.yellashoots.com/match/${slug}`,
-    contentUrl: match.streamPageUrl || `https://www.yellashoots.com/match/${slug}`,
+    embedUrl: match.streamPageUrl || `${SITE_URL}/match/${slug}`,
+    contentUrl: match.streamPageUrl || `${SITE_URL}/match/${slug}`,
     publication: {
       "@type": "BroadcastEvent",
       isLiveBroadcast: isLive,
@@ -655,10 +655,10 @@ export default async function MatchPage({ params }) {
     },
     publisher: {
       "@type": "Organization",
-      name: "يلا شوت",
+      name: "يلا شوت الجديد",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.yellashoots.com/logo.png",
+        url: `${SITE_URL}/logo.png`,
       },
     },
   };
@@ -672,13 +672,13 @@ export default async function MatchPage({ params }) {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://www.yellashoots.com/",
+        item: `${SITE_URL}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: `بث مباشر مباراة ${home} و${away}`,
-        item: `https://www.yellashoots.com/match/${slug}`,
+        item: `${SITE_URL}/match/${slug}`,
       },
     ],
   };
@@ -693,7 +693,7 @@ export default async function MatchPage({ params }) {
         name: `ما هي القناة الناقلة لمباراة ${home} و${away}؟`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `يمكنك مشاهدة مباراة ${home} ضد ${away} عبر قناة ${match.channel || "غير محدد"} أو عبر البث المباشر على يلا شوت.`,
+          text: `يمكنك مشاهدة مباراة ${home} ضد ${away} عبر قناة ${match.channel || "غير محدد"} أو عبر البث المباشر على يلا شوت الجديد.`,
         },
       },
       {
@@ -709,7 +709,7 @@ export default async function MatchPage({ params }) {
         name: `أين أشاهد مباراة ${home} و${away} بث مباشر؟`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `يمكنك متابعة مباراة ${home} ضد ${away} بث مباشر مجاناً عبر موقع يلا شوت yellashoots.com بجودة عالية HD بدون تقطيع.`,
+          text: `يمكنك متابعة مباراة ${home} ضد ${away} بث مباشر مجاناً عبر موقع يلا شوت الجديد yallahsoot.com بجودة عالية HD بدون تقطيع.`,
         },
       },
     ],
@@ -725,7 +725,7 @@ export default async function MatchPage({ params }) {
     // Google Discover requires at minimum one image >= 1200px wide
     image: [
       article.imageUrl ||
-      `https://www.yellashoots.com/api/og?title=${encodeURIComponent(article.title)}&home=${encodeURIComponent(match.home?.logo || '')}&away=${encodeURIComponent(match.away?.logo || '')}`,
+      `${SITE_URL}/api/og?title=${encodeURIComponent(article.title)}&home=${encodeURIComponent(match.home?.logo || '')}&away=${encodeURIComponent(match.away?.logo || '')}`,
     ],
     datePublished: article.createdAt
       ? new Date(article.createdAt).toISOString()
@@ -735,23 +735,23 @@ export default async function MatchPage({ params }) {
       : startDateISO,
     author: [{
       "@type": "Organization",
-      name: "يلا شوت",
-      url: "https://www.yellashoots.com",
+      name: "يلا شوت الجديد",
+      url: SITE_URL,
     }],
     publisher: {
       "@type": "Organization",
-      name: "يلا شوت",
+      name: "يلا شوت الجديد",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.yellashoots.com/logo.png",
+        url: `${SITE_URL}/logo.png`,
         width: 200,
         height: 60,
       },
     },
-    url: `https://www.yellashoots.com/match/${slug}`,
+    url: `${SITE_URL}/match/${slug}`,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://www.yellashoots.com/match/${slug}`,
+      "@id": `${SITE_URL}/match/${slug}`,
     },
     articleSection: "كرة القدم",
     inLanguage: "ar",
@@ -775,13 +775,13 @@ export default async function MatchPage({ params }) {
           address: "المدينة, الدولة"
         },
         image: [
-          match.home?.logo || "https://www.yellashoots.com/og-image.jpg",
-          match.away?.logo || "https://www.yellashoots.com/og-image.jpg",
+          match.home?.logo || `${SITE_URL}/og-image.jpg`,
+          match.away?.logo || `${SITE_URL}/og-image.jpg`,
         ].filter(Boolean),
         organizer: {
           "@type": "Organization",
-          name: "Yallashoot",
-          url: "https://www.yellashoots.com",
+          name: "Yallahsoot",
+          url: SITE_URL,
         },
         performer: [
           {
@@ -797,7 +797,7 @@ export default async function MatchPage({ params }) {
         ],
         offers: {
           "@type": "Offer",
-          url: `https://www.yellashoots.com/match/${slug}`,
+          url: `${SITE_URL}/match/${slug}`,
           price: "0",
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",

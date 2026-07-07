@@ -2,19 +2,21 @@ import Link from "next/link";
 import { ArrowLeft, Target, Eye, Users } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yallahsoot.com";
+
 export const metadata = {
-  title: "من نحن — يلا شوت",
-  description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في تقديم جداول مباريات اليوم بث مباشر ونتائج الماتشات.",
+  title: "من نحن — يلا شوت الجديد",
+  description: "تعرف على فريق يلا شوت الجديد ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في تقديم جداول مباريات اليوم بث مباشر ونتائج الماتشات.",
   alternates: {
-    canonical: "https://www.yellashoots.com/about",
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
-    title: "من نحن — يلا شوت",
-    description: "تعرف على فريق يلا شوت ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في مباريات اليوم بث مباشر.",
-    url: "https://www.yellashoots.com/about",
+    title: "من نحن — يلا شوت الجديد",
+    description: "تعرف على فريق يلا شوت الجديد ورؤيتنا لمستقبل الإعلام الرياضي العربي. منصة متخصصة في مباريات اليوم بث مباشر.",
+    url: `${SITE_URL}/about`,
     images: ["/og-image.jpg"],
     type: "website",
-    siteName: "يلا شوت",
+    siteName: "يلا شوت الجديد",
     locale: "ar_AR",
   },
   twitter: {

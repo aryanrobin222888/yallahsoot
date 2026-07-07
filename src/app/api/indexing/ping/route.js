@@ -16,6 +16,7 @@
 
 import { NextResponse } from "next/server";
 import { pingGoogleIndex } from "@/lib/googleIndexing";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -49,10 +50,10 @@ export async function POST(req) {
     );
   }
 
-  // Validate URL is a yellashoots.com URL (prevents pinging arbitrary domains)
-  if (!url.startsWith("https://www.yellashoots.com/")) {
+  // Validate URL belongs to the configured site (prevents pinging arbitrary domains)
+  if (!url.startsWith(SITE_URL)) {
     return NextResponse.json(
-      { error: "URL must be a yellashoots.com URL" },
+      { error: `URL must belong to the configured site: ${SITE_URL}` },
       { status: 400 }
     );
   }

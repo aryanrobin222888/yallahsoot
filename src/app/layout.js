@@ -7,6 +7,8 @@ import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 
 
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yallahsoot.com";
+
 const cairo = Cairo({
   subsets: ["arabic"],
   display: "swap",
@@ -14,7 +16,7 @@ const cairo = Cairo({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://www.yellashoots.com"),
+  metadataBase: new URL(SITE_URL),
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -26,17 +28,17 @@ export const metadata = {
     ],
   },
   title: {
-    default: "يلا شوت | مباريات اليوم بث مباشر لايف | Yalla Shoot",
-    template: "%s | يلا شوت - Yalla Shoot",
+    default: "يلا شوت | مباريات اليوم بث مباشر لايف | Yallah Soot",
+    template: "%s | يلا شوت - Yallah Soot",
   },
   description:
-    "جدول مباريات اليوم بث مباشر ونتائج المباريات للدوريات العالمية والمحلية عبر يلا شوت Yalla Shoot. تغطية حصرية ومباشرة.",
+    "جدول مباريات اليوم بث مباشر ونتائج المباريات للدوريات العالمية والمحلية عبر يلا شوت الجديد Yallah Soot. تغطية حصرية ومباشرة.",
   keywords: [
-    "yalla shoot",
+    "yallah soot",
     "يلا شوت",
-    "yallashoot",
+    "yallahsoot",
     "بث مباشر مباريات اليوم",
-    "yalla shoot live",
+    "yallah soot live",
     "يلا شوت بث مباشر",
     "مباريات اليوم بث مباشر",
     "yalla live",
@@ -64,11 +66,11 @@ export const metadata = {
     "كرة القدم",
     "Live Football",
   ],
-  authors: [{ name: "Yallashoot Team" }],
-  creator: "Yallashoot",
-  publisher: "Yallashoot",
+  authors: [{ name: "Yallahsoot Team" }],
+  creator: "Yallahsoot",
+  publisher: "Yallahsoot",
   alternates: {
-    canonical: "https://www.yellashoots.com",
+    canonical: SITE_URL,
   },
   verification: {
     google: "zi3MaFlJS4uyF0iUB7pphX7skxaNQMC4rar9NErGyGE",
@@ -79,10 +81,10 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
+    title: "Yallah Soot | يلا شوت | مباريات اليوم بث مباشر لايف | yallahsoot",
     description:
-      "تابع مباريات اليوم بث مباشر ونتائج البطولات العالمية والمحلية عبر يلا شوت Yalla Shoot الجديد بدون تقطيع وبشكل حصري.",
-    url: "https://www.yellashoots.com",
+      "تابع مباريات اليوم بث مباشر ونتائج البطولات العالمية والمحلية عبر يلا شوت Yallah Soot الجديد بدون تقطيع وبشكل حصري.",
+    url: SITE_URL,
     siteName: "يلا شوت",
     locale: "ar_AR",
     type: "website",
@@ -97,9 +99,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yalla Shoot | يلا شوت | مباريات اليوم بث مباشر لايف | yallashoot",
+    title: "Yallah Soot | يلا شوت | مباريات اليوم بث مباشر لايف | yallahsoot",
     description: "تابع نتائج المباريات وجداول البطولات العالمية والمحلية وتغطية حصرية لأهم الأحداث الرياضية والبث المباشر عبر يلا شوت.",
-    site: "@Yallashoot",
+    site: "@Yallahsoot",
     images: ["/og-image-generator"],
   },
   robots: {
@@ -119,11 +121,11 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "يلا شوت",
-  alternateName: "Yallashoot",
-  url: "https://www.yellashoots.com",
+  alternateName: "Yallahsoot",
+  url: SITE_URL,
   potentialAction: {
     "@type": "SearchAction",
-    target: "https://www.yellashoots.com/?q={search_term_string}",
+    target: `${SITE_URL}/?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
 };
@@ -132,13 +134,13 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "يلا شوت",
-  alternateName: "Yallashoot",
-  url: "https://www.yellashoots.com",
-  logo: "https://www.yellashoots.com/logo.png",
+  alternateName: "Yallahsoot",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
   sameAs: [
     "https://www.facebook.com/profile.php?id=61584373584701",
     "https://t.me/+kDM7uK-Kq20wODlk",
-    "https://www.tiktok.com/@yellashoots.com",
+    "https://www.tiktok.com/@yallahsoot.com",
     "https://x.com/six1398361",
   ],
 };
@@ -155,7 +157,7 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://img.sofascore.com" />
         <link rel="dns-prefetch" href="https://flagcdn.com" />
         {/* ── Preload LCP image (logo) ── */}
-        <link rel="preload" href="/logo.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/logo.png" as="image" type="image/png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}

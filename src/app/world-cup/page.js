@@ -8,11 +8,12 @@ import WCSlider from "./_components/WCSlider";
 import WCOpeningMatch from "./_components/WCOpeningMatch";
 import NationsMarquee from "./_components/NationsMarquee";
 import WorldCupMatchesList from "./_components/WorldCupMatchesList";
+import { SITE_HOST } from "@/lib/siteConfig";
 
 function cleanArticleDomains(article) {
   if (!article) return article;
   const str = JSON.stringify(article);
-  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com)/gi, "yellashoots.com");
+  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com|yellashoots\.com)/gi, SITE_HOST);
   return JSON.parse(cleanedStr);
 }
 

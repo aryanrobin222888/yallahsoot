@@ -11,8 +11,9 @@
  * Bing IndexNow docs: https://www.bing.com/indexnow
  */
 
+import { SITE_HOST } from "./siteConfig";
+
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "0a54166f64e0492eb7c27829b8dbfa76";
-const SITE_HOST = "yellashoots.com";
 const BING_ENDPOINT = "https://www.bing.com/indexnow";
 
 /**

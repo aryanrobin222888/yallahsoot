@@ -2,6 +2,7 @@ import connectDB from "@/lib/db";
 import LiveMatch from "@/models/LiveMatch";
 import { notFound, permanentRedirect } from "next/navigation";
 import { generateMatchSlug } from "@/lib/matchSlug";
+import { SITE_URL } from "@/lib/siteConfig";
 
 // Force dynamic since match data could update
 export const dynamic = "force-dynamic";
@@ -113,7 +114,7 @@ export async function generateMetadata({ params }) {
       images: images.map((img) => img.url || img),
     },
     alternates: {
-      canonical: `https://www.yellashoots.com/match/${generateMatchSlug(match)}`,
+      canonical: `${SITE_URL}/match/${generateMatchSlug(match)}`,
     },
   };
 }

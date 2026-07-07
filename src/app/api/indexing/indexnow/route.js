@@ -24,6 +24,7 @@
 
 import { NextResponse } from "next/server";
 import { pingIndexNowBatch } from "@/lib/indexNow";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -56,11 +57,11 @@ export async function POST(req) {
     );
   }
 
-  // Validate that all URLs are yellashoots.com or www.yellashoots.com URLs (prevents abuse)
+  // Validate that all URLs match the configured SITE_URL (prevents abuse)
   for (const url of urls) {
-    if (typeof url !== "string" || (!url.startsWith("https://www.yellashoots.com/") && !url.startsWith("https://www.yellashoots.com/"))) {
+    if (typeof url !== "string" || !url.startsWith(SITE_URL)) {
       return NextResponse.json(
-        { error: `URL must be a yellashoots.com or www.yellashoots.com URL: ${url}` },
+        { error: `URL must belong to the configured site (${SITE_URL}): ${url}` },
         { status: 400 }
       );
     }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import connectDB from "@/lib/db";
 import SiteArticle from "@/models/SiteArticle";
 import WCArticle from "@/models/WCArticle";
+import { SITE_URL, SITE_HOST } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -116,22 +117,22 @@ export async function generateMetadata({ params }) {
     await connectDB();
     const { slug } = await params;
     const article = await SiteArticle.findOne({ site: "yallashoot", slug, status: "PUBLISHED" }).lean();
-    if (!article) return { title: "مقال غير موجود | يلا شوت" };
+    if (!article) return { title: "مقال غير موجود | يلا شوت الجديد" };
 
-    const imageUrl = article.imageUrl || `https://www.yellashoots.com/api/og?title=${encodeURIComponent(article.title)}`;
+    const imageUrl = article.imageUrl || `${SITE_URL}/api/og?title=${encodeURIComponent(article.title)}`;
     return {
-      title: `${article.title} | يلا شوت`,
+      title: `${article.title} | يلا شوت الجديد`,
       description: article.excerpt,
-      alternates: { canonical: `https://www.yellashoots.com/news/${article.slug}` },
+      alternates: { canonical: `${SITE_URL}/news/${article.slug}` },
       openGraph: {
         title: article.title,
         description: article.excerpt,
-        url: `https://www.yellashoots.com/news/${article.slug}`,
+        url: `${SITE_URL}/news/${article.slug}`,
         type: "article",
         publishedTime: article.publishedAt,
-        authors: [article.author || "يلا شوت"],
+        authors: [article.author || "يلا شوت الجديد"],
         images: [{ url: imageUrl, width: 1200, height: 630, alt: article.imageAlt || article.title }],
-        siteName: "يلا شوت",
+        siteName: "يلا شوت الجديد",
         locale: "ar_AR",
       },
       twitter: {
@@ -141,13 +142,13 @@ export async function generateMetadata({ params }) {
         images: [imageUrl],
       },
     };
-  } catch { return { title: "يلا شوت" }; }
+  } catch { return { title: "يلا شوت الجديد" }; }
 }
 
 function cleanArticleDomains(article) {
   if (!article) return article;
   const str = JSON.stringify(article);
-  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com)/gi, "yellashoots.com");
+  const cleanedStr = str.replace(/(yalashout\.com|yallashoot\.com|yallashoot-live\.com|yellashoots\.com)/gi, SITE_HOST);
   return JSON.parse(cleanedStr);
 }
 
@@ -183,16 +184,16 @@ export default async function YallashootArticlePage({ params }) {
 
   const related = await getRelated(slug);
   const publishedDate = new Date(article.publishedAt).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
-  const articleUrl = `https://www.yellashoots.com/news/${article.slug}`;
+  const articleUrl = `${SITE_URL}/news/${article.slug}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: article.title,
     description: article.excerpt,
-    image: article.imageUrl || `https://www.yellashoots.com/api/og?title=${encodeURIComponent(article.title)}`,
-    author: { "@type": "Organization", name: article.author || "يلا شوت", url: "https://www.yellashoots.com" },
-    publisher: { "@type": "Organization", name: "يلا شوت", url: "https://www.yellashoots.com", logo: { "@type": "ImageObject", url: "https://www.yellashoots.com/logo.png" } },
+    image: article.imageUrl || `${SITE_URL}/api/og?title=${encodeURIComponent(article.title)}`,
+    author: { "@type": "Organization", name: article.author || "يلا شوت الجديد", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "يلا شوت الجديد", url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
@@ -204,8 +205,8 @@ export default async function YallashootArticlePage({ params }) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "الرئيسية", item: "https://www.yellashoots.com" },
-      { "@type": "ListItem", position: 2, name: "أخبار كرة القدم", item: "https://www.yellashoots.com/news" },
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}` },
+      { "@type": "ListItem", position: 2, name: "أخبار كرة القدم", item: `${SITE_URL}/news` },
       { "@type": "ListItem", position: 3, name: article.title, item: articleUrl },
     ],
   };

@@ -3,6 +3,7 @@ import connectDB from "@/lib/db";
 import WCArticle from "@/models/WCArticle";
 import { pingGoogleIndex } from "@/lib/googleIndexing";
 import { pingIndexNow } from "@/lib/indexNow";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -75,7 +76,7 @@ export async function POST(req) {
 
     // ── Ping Google + Bing if article is published (fire-and-forget) ──────────
     if (status === "PUBLISHED") {
-      const articleUrl = `https://www.yellashoots.com/world-cup/news/${slug}`;
+      const articleUrl = `${SITE_URL}/world-cup/news/${slug}`;
       pingGoogleIndex(articleUrl).catch(() => {});
       pingIndexNow(articleUrl).catch(() => {});
     }
